@@ -33,10 +33,11 @@
   <v:VelaDialogHost x:Name="DialogHost">
     <v:VelaBottomSheetHost x:Name="SheetHost">
       <Panel ClipToBounds="True">
-        <v:VelaShaderBackground x:Name="Ambient" ShaderFile="SukiAmbientBubble.sksl"
-                                PrimaryColor="#0A59F7" SecondaryColor="#F7A80A"
-                                IsAnimated="False" TransitionDuration="0.55" Margin="-150"
-                                IsHitTestVisible="False" />
+        <Panel ClipToBounds="True" IsHitTestVisible="False">
+          <Image x:Name="AmbientWallpaper" Source="avares://KaMusic.Mobile/Assets/app_background_catgirl.webp"
+                 Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <Border Background="{DynamicResource AppWallpaperScrimBrush}" />
+        </Panel>
         <v:VelaSafeArea x:Name="ShellInsets" Edges="Horizontal" Background="{DynamicResource MobileAmbientTintBrush}">
           <Grid ClipToBounds="True">
             <v:VelaNavigationStack x:Name="MainNavStack" Background="Transparent">

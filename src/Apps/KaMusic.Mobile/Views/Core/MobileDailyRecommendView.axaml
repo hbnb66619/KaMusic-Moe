@@ -60,7 +60,7 @@
     <Grid x:Name="Backdrop" Grid.RowSpan="2" Background="{StaticResource DailyHeroBase}" IsHitTestVisible="False" ClipToBounds="True">
       <Canvas>
         <player:AmbientCover Width="{Binding #Backdrop.Bounds.Width}" Height="{Binding #Backdrop.Bounds.Height}"
-                             Artwork="{Binding #CenterCover.Source}" Opacity="0.72" />
+                             Artwork="{Binding $parent[views:MobileMainView].AppBackground.Source}" Opacity="0.72" />
       </Canvas>
       <Border Background="{DynamicResource VelaAccentBrush}" Opacity="0.28" IsHitTestVisible="False">
         <Border.OpacityMask>

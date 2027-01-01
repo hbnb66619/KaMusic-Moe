@@ -10,6 +10,7 @@
             <GradientStop Offset="0.56" Color="#0564748B" />
             <GradientStop Offset="1" Color="#0CF7A80A" />
           </LinearGradientBrush>
+          <SolidColorBrush x:Key="AppWallpaperScrimBrush" Color="#CCFFFFFF" />
           <SolidColorBrush x:Key="MobileAmbientCardBrush" Color="#B3FFFFFF" />
           <SolidColorBrush x:Key="MobileAmbientCardBorderBrush" Color="#140F172A" />
           <SolidColorBrush x:Key="MobileAmbientPillBrush" Color="#90FFFFFF" />
@@ -17,6 +18,7 @@
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="MobileAmbientTintBrush" Color="#1010131A" />
+          <SolidColorBrush x:Key="AppWallpaperScrimBrush" Color="#990B0A12" />
           <SolidColorBrush x:Key="MobileAmbientCardBrush" Color="#14FFFFFF" />
           <SolidColorBrush x:Key="MobileAmbientCardBorderBrush" Color="#1FFFFFFF" />
           <SolidColorBrush x:Key="MobileAmbientPillBrush" Color="#1AFFFFFF" />

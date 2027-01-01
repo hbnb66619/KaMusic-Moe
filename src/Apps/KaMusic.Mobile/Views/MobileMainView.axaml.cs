@@ -35,9 +35,6 @@ public partial class MobileMainView : UserControl
         _activeScroll = this;
         InitializeComponent();
         SizeChanged += (_, _) => UpdatePlayerInsets();
-        // ShaderFile searches the entry assembly and Vela.Glass. Both hosts load this view from a library.
-        if (VelaShaderEffect.TryFromEmbeddedResource(Ambient.ShaderFile!, out var effect, out _, typeof(MobileMainView).Assembly))
-            Ambient.ShaderCode = effect!.RawSource;
 
         MainNavStack.PropertyChanged += (_, change) =>
         {
@@ -70,6 +67,7 @@ public partial class MobileMainView : UserControl
 
     public MobileShellViewModel Shell => (MobileShellViewModel)DataContext!;
     public Image TrackCover => CoverLoader;
+    public Image AppBackground => AmbientWallpaper;
     public static FuncValueConverter<string?, string?> PlaybackCover { get; } = new(BoundedDiskCachedWebImageLoader.ForPlaybackCover);
     public static FuncValueConverter<string?, string?> ThumbnailCover { get; } = new(source => BoundedDiskCachedWebImageLoader.ForThumbnailCover(source, 192));
     public static FuncValueConverter<string?, string?> CardCover { get; } = new(source => BoundedDiskCachedWebImageLoader.ForThumbnailCover(source, 384));

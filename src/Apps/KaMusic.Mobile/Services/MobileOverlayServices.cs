@@ -41,11 +41,11 @@ public sealed class MobileActionSheetService : IMobileActionSheetService
     public void ShowSheet(Control content, VelaBottomSheetOptions? options = null, Action? onClosed = null) =>
         _host?.Show(content, options, onClosed);
 
-    internal bool TryShow(Control content, Action onClosed)
+    internal bool TryShow(Control content, Action onClosed, VelaBottomSheetOptions? options = null)
     {
         if (_host is null)
             return false;
-        _host.Show(content, onClosed: onClosed);
+        _host.Show(content, options, onClosed);
         return true;
     }
 
@@ -261,7 +261,11 @@ public sealed class MobileDialogManager(MobileActionSheetService sheets) : IKugo
             or SongBatchActionDialogViewModel;
         if (_isPlaylistSheet)
         {
-            if (!sheets.TryShow(body, Dismissed))
+            // 歌单选择弹层内容较高（标题 + 筛选框 + 列表 + 按钮），Auto 高度会把底部按钮裁掉。
+            var sheetOptions = model is AddToPlaylistDialogViewModel or MultiPlaylistSelectionDialogViewModel
+                ? new VelaBottomSheetOptions { Detents = [VelaSheetDetent.Fraction(0.78), VelaSheetDetent.Fraction(0.94)] }
+                : null;
+            if (!sheets.TryShow(body, Dismissed, sheetOptions))
             {
                 _active = null;
                 return false;

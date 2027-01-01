@@ -7,6 +7,7 @@
              xmlns:core="using:KaMusic.Mobile.Controls.Core"
              xmlns:ext="using:KaMusic.Mobile.Controls.Extended"
              xmlns:vm="using:KugouAvaloniaPlayer.ViewModels"
+             xmlns:views="using:KaMusic.Mobile.Views"
              x:Class="KaMusic.Mobile.Views.Core.MobileSingerView" x:DataType="vm:SingerViewModel"
              Background="{DynamicResource VelaSurfaceBrush}" ClipToBounds="True">
   <UserControl.Styles>
@@ -17,7 +18,7 @@
     <Grid x:Name="Backdrop" Grid.RowSpan="2" Background="#826199" IsHitTestVisible="False" ClipToBounds="True">
       <Canvas>
         <player:AmbientCover Width="{Binding #Backdrop.Bounds.Width}" Height="{Binding #Backdrop.Bounds.Height}"
-                             Artwork="{Binding #HeroImage.Source}" />
+                             Artwork="{Binding $parent[views:MobileMainView].AppBackground.Source}" />
       </Canvas>
       <Border Background="{StaticResource DetailScrim}" />
     </Grid>
