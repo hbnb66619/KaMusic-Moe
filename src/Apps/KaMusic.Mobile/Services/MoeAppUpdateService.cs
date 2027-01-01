@@ -80,7 +80,7 @@ public sealed partial class MoeAppUpdateService(
             {
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
                 using var client = clients.CreateClient(nameof(MoeAppUpdateService));
-                release = await FetchLatestReleaseAsync(client, current, timeout.Token).ConfigureAwait(false);
+                release = await FetchLatestReleaseAsync(client, current, timeout.Token);
             }
             catch (Exception ex)
             {
@@ -103,11 +103,11 @@ public sealed partial class MoeAppUpdateService(
             CanOpenRelease = false;
             _releaseUrl = release.HtmlUrl;
             UpdateMessage = $"发现新版本 {release.TagName}喵~";
-            var choice = await PromptAsync(current, release).ConfigureAwait(false);
+            var choice = await PromptAsync(current, release);
             if (choice == UpdateAction.Browser)
-                await OpenReleaseAsync().ConfigureAwait(false);
+                await OpenReleaseAsync();
             else if (choice == UpdateAction.Install)
-                return await DownloadAndInstallAsync(release).ConfigureAwait(false);
+                return await DownloadAndInstallAsync(release);
             return new(UpdateCheckState.Available, UpdateMessage ?? $"发现新版本 {release.TagName}喵~");
         }
         finally
@@ -190,8 +190,7 @@ public sealed partial class MoeAppUpdateService(
                     ? $"正在下载 {asset.Name} · {percent}%（{Megabytes(now)} / {Megabytes(total)} MB，{threads} 线程）喵~"
                     : $"正在下载 {asset.Name} · {Megabytes(now)} MB（{threads} 线程）喵~";
             });
-            PendingInstallApkPath = await DownloadAsync(client, asset, directory, threads, progress, timeout.Token)
-                .ConfigureAwait(false);
+            PendingInstallApkPath = await DownloadAsync(client, asset, directory, threads, progress, timeout.Token);
             DownloadProgress = 100;
         }
         catch (OperationCanceledException)
@@ -207,7 +206,7 @@ public sealed partial class MoeAppUpdateService(
         {
             IsDownloadingUpdate = false;
         }
-        return await InstallPendingAsync().ConfigureAwait(false);
+        return await InstallPendingAsync();
     }
 
     internal static int ResolveThreads()
@@ -363,7 +362,7 @@ public sealed partial class MoeAppUpdateService(
             return;
         try
         {
-            await InstallPendingAsync().ConfigureAwait(false);
+            await InstallPendingAsync();
         }
         finally
         {
@@ -381,7 +380,7 @@ public sealed partial class MoeAppUpdateService(
 
         try
         {
-            switch (await platform.InstallApkAsync(path).ConfigureAwait(false))
+            switch (await platform.InstallApkAsync(path))
             {
                 case ApkInstallResult.Launched:
                     PendingInstallApkPath = null;
@@ -399,7 +398,7 @@ public sealed partial class MoeAppUpdateService(
 
     public async Task OpenReleaseAsync()
     {
-        if (!await platform.OpenUrlAsync(_releaseUrl).ConfigureAwait(false))
+        if (!await platform.OpenUrlAsync(_releaseUrl))
             Report(UpdateCheckState.Failed, $"无法打开浏览器，请访问 {_releaseUrl}喵~", true);
     }
 
