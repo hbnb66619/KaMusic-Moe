@@ -221,9 +221,9 @@ public partial class PlaylistItem : ObservableObject
 
     public string SourceBadgeText => LocalKind switch
     {
-        "ImportedFolder" => "本地文件夹",
+        "ImportedFolder" => "本地文件夹喵~",
         "JellyfinLibrary" => "Jellyfin",
-        _ => "自建"
+        _ => "自建喵~"
     };
 
     public string UpdatedAtText
@@ -236,9 +236,9 @@ public partial class PlaylistItem : ObservableObject
             var localTime = UpdatedAt.Kind == DateTimeKind.Utc ? UpdatedAt.ToLocalTime() : UpdatedAt;
             var today = DateTime.Today;
             if (localTime.Date == today)
-                return $"今天 {localTime:HH:mm}";
+                return $"今天 {localTime:HH:mm}喵~";
             if (localTime.Date == today.AddDays(-1))
-                return $"昨天 {localTime:HH:mm}";
+                return $"昨天 {localTime:HH:mm}喵~";
             return localTime.Year == today.Year
                 ? localTime.ToString("MM/dd HH:mm")
                 : localTime.ToString("yyyy/MM/dd");

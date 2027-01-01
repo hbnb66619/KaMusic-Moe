@@ -18,11 +18,11 @@ namespace KugouAvaloniaPlayer.ViewModels;
 
 public partial class SingerViewModel : PageViewModelBase, IDetailLoadErrorState, IDisposable
 {
-    private const string HotSortText = "热门";
-    private const string NewSortText = "最新";
-    private const string AlbumsText = "专辑";
-    private const string DefaultDetailLoadErrorTitle = "歌曲列表加载失败";
-    private const string DefaultDetailLoadErrorMessage = "请检查网络连接后重试";
+    private const string HotSortText = "热门喵~";
+    private const string NewSortText = "最新喵~";
+    private const string AlbumsText = "专辑喵~";
+    private const string DefaultDetailLoadErrorTitle = "歌曲列表加载失败喵~";
+    private const string DefaultDetailLoadErrorMessage = "请检查网络连接后重试喵~";
     private const string DefaultSongCover = CoverAssets.Song;
     private const string DefaultCardCover = CoverAssets.Playlist;
 
@@ -141,7 +141,7 @@ public partial class SingerViewModel : PageViewModelBase, IDetailLoadErrorState,
         _ = LoadSongsAsync();
     }
 
-    public override string DisplayName => "歌手详情";
+    public override string DisplayName => "歌手详情喵~";
     public override string Icon => CoverAssets.Singer;
 
     public IReadOnlyList<string> SortOptions { get; } = [HotSortText, NewSortText, AlbumsText];
@@ -504,15 +504,15 @@ public partial class SingerViewModel : PageViewModelBase, IDetailLoadErrorState,
                 _logger.LogWarning("加载歌手专辑详情失败，albumId={AlbumId}, page={Page}, error={ErrorCode}",
                     _currentAlbumId, _currentAlbumDetailPage, response.ErrorCode);
                 MarkAlbumSongsFailure(isInitialLoad, response.ErrorCode is > 0
-                    ? $"专辑歌曲加载失败（错误码：{response.ErrorCode}）"
-                    : "服务器未返回专辑数据，请稍后重试");
+                    ? $"专辑歌曲加载失败（错误码：{response.ErrorCode}）喵~"
+                    : "服务器未返回专辑数据，请稍后重试喵~");
                 return;
             }
 
             var songs = response.Songs;
             if (songs == null)
             {
-                MarkAlbumSongsFailure(isInitialLoad, "服务器未返回专辑数据，请稍后重试");
+                MarkAlbumSongsFailure(isInitialLoad, "服务器未返回专辑数据，请稍后重试喵~");
                 return;
             }
 
@@ -621,8 +621,8 @@ public partial class SingerViewModel : PageViewModelBase, IDetailLoadErrorState,
             _messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.Created));
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("收藏成功")
-                .WithContent($"已将专辑「{AlbumDetailTitle}」收藏到我的歌单")
+                .WithTitle("收藏成功喵~")
+                .WithContent($"已将专辑「{AlbumDetailTitle}」收藏到我的歌单喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -635,7 +635,7 @@ public partial class SingerViewModel : PageViewModelBase, IDetailLoadErrorState,
             _logger.LogError(ex, "收藏歌手专辑失败，albumId={AlbumId}", _currentAlbumId);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("收藏失败")
+                .WithTitle("收藏失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()

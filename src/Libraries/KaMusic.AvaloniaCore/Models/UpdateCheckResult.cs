@@ -7,6 +7,6 @@ public sealed record UpdateCheckResult(UpdateCheckState State, string Message)
 {
     public static void RequireSuccessfulSource(int successfulSources)
     {
-        if (successfulSources == 0) throw new InvalidOperationException("所有更新源均不可用。");
+        if (successfulSources == 0) throw new InvalidOperationException("所有更新源均不可用。喵~");
     }
 }

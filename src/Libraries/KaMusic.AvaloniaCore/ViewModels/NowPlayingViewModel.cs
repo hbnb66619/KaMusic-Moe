@@ -231,12 +231,12 @@ public partial class NowPlayingViewModel : ViewModelBase, IDisposable
     public string CurrentLyricDisplayModeText =>
         NowPlayingLyricDisplayMode switch
         {
-            NowPlayingLyricDisplayMode.LyricsOnly => "仅歌词",
-            NowPlayingLyricDisplayMode.LyricsWithRomanization => "歌词 + 音译",
-            _ => "歌词 + 翻译"
+            NowPlayingLyricDisplayMode.LyricsOnly => "仅歌词喵~",
+            NowPlayingLyricDisplayMode.LyricsWithRomanization => "歌词 + 音译喵~",
+            _ => "歌词 + 翻译喵~"
         };
 
-    public string PortraitModeStatusText => IsPortraitModeEnabled ? "当前：已开启" : "当前：未开启";
+    public string PortraitModeStatusText => IsPortraitModeEnabled ? "当前：已开启喵~" : "当前：未开启喵~";
 
     public string CurrentSingerDisplayText
     {
@@ -245,9 +245,9 @@ public partial class NowPlayingViewModel : ViewModelBase, IDisposable
             var singers = Player.DisplayedPlayingSong?.Singers;
             return singers switch
             {
-                { Count: > 1 } => $"{singers.Count} 位歌手",
+                { Count: > 1 } => $"{singers.Count} 位歌手喵~",
                 { Count: 1 } => singers[0].Name,
-                _ => "当前歌手"
+                _ => "当前歌手喵~"
             };
         }
     }

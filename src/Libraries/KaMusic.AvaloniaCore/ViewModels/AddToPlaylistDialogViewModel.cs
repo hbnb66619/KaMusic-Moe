@@ -159,6 +159,6 @@ public partial class PlaylistDialogPlaylistItemViewModel : ObservableObject
     public int SongCount { get; init; }
     public bool IsLikedPlaylist { get; init; }
 
-    public string Subtitle => SongCount > 0 ? $"{SongCount} 首歌曲" : "空歌单";
-    public string BadgeText => IsLikedPlaylist ? "我喜欢" : "歌单";
+    public string Subtitle => SongCount > 0 ? $"{SongCount} 首歌曲喵~" : "空歌单喵~";
+    public string BadgeText => IsLikedPlaylist ? "我喜欢" : "歌单喵~";
 }

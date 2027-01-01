@@ -15,7 +15,7 @@ public static class KugouDialogManagerConfirmationExtensions
         string title,
         string message,
         string confirmText,
-        string cancelText = "取消")
+        string cancelText = "取消喵~")
     {
         if (dialogManager is null)
             return Task.FromResult(false);
@@ -49,7 +49,7 @@ public interface ICreatePlaylistDialogService
     Task<string?> PromptPlaylistNameAsync(string? defaultValue = null);
 
     Task<string?> PromptTextAsync(string title, string watermark, string? defaultValue = null,
-        string confirmText = "确定");
+        string confirmText = "确定喵~");
 
     Task<LocalPlaylistEditResult?> PromptLocalPlaylistEditAsync(string currentName, string? currentCoverPath);
 

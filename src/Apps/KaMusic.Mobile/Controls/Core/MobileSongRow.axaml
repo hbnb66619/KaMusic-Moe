@@ -20,7 +20,7 @@
       <Setter Property="Background" Value="{DynamicResource VelaAccentSubtleBrush}" />
     </Style>
   </UserControl.Styles>
-  <v:VelaSwipeActionItem x:Name="Swipe" LeadingActionContent="下一首播放" TrailingActionContent="喜欢 / 取消">
+  <v:VelaSwipeActionItem x:Name="Swipe" LeadingActionContent="下一首播放喵~" TrailingActionContent="喜欢 / 取消喵~">
     <Border Classes="row-frame" Classes.playing="{Binding IsPlaying}">
       <Grid ColumnDefinitions="Auto,*,44" MinHeight="64" Background="Transparent">
         <Border Width="3" Height="28" CornerRadius="1.5" HorizontalAlignment="Left" VerticalAlignment="Center"

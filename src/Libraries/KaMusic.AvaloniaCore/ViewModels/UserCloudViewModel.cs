@@ -23,8 +23,8 @@ public partial class UserCloudViewModel(
     private const int PageSize = 100;
     private const string DefaultCollectionCover = CoverAssets.Playlist;
     private const string DefaultSongCover = CoverAssets.Song;
-    private const string DefaultLoadErrorTitle = "云盘数据加载失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "云盘数据加载失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
 
     private int _currentPage = 1;
     private CancellationTokenSource? _backgroundLoadCts;
@@ -42,10 +42,10 @@ public partial class UserCloudViewModel(
     public partial bool IsLoadingMore { get; set; }
 
     [ObservableProperty]
-    public partial string Subtitle { get; set; } = "登录后可查看你的云盘歌曲";
+    public partial string Subtitle { get; set; } = "登录后可查看你的云盘歌曲喵~";
 
     [ObservableProperty]
-    public partial string Title { get; set; } = "我的云盘";
+    public partial string Title { get; set; } = "我的云盘喵~";
 
     [ObservableProperty]
     public partial bool HasLoadError { get; set; }
@@ -56,7 +56,7 @@ public partial class UserCloudViewModel(
     [ObservableProperty]
     public partial string LoadErrorMessage { get; set; } = string.Empty;
 
-    public override string DisplayName => "用户云盘";
+    public override string DisplayName => "用户云盘喵~";
     public override string Icon => "/Assets/cloud-download-svgrepo-com.svg";
 
     public AvaloniaList<SongItem> Songs { get; } = new();
@@ -91,7 +91,7 @@ public partial class UserCloudViewModel(
             _currentPage = 1;
             _hasMoreSongs = false;
             Cover = DefaultCollectionCover;
-            Subtitle = "登录后可查看你的云盘歌曲";
+            Subtitle = "登录后可查看你的云盘歌曲喵~";
             return;
         }
 
@@ -113,7 +113,7 @@ public partial class UserCloudViewModel(
                 SetLoadError(DefaultLoadErrorTitle, ex.Message);
             toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("加载云盘失败")
+                .WithTitle("加载云盘失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
@@ -144,7 +144,7 @@ public partial class UserCloudViewModel(
         catch (Exception ex)
         {
             logger.LogError(ex, "加载更多云盘歌曲失败");
-            SetLoadError("加载更多云盘歌曲失败", ex.Message);
+            SetLoadError("加载更多云盘歌曲失败喵~", ex.Message);
         }
         finally
         {
@@ -164,8 +164,8 @@ public partial class UserCloudViewModel(
             if (resetExisting)
             {
                 Cover = DefaultCollectionCover;
-                Subtitle = "暂时无法读取云盘数据";
-                SetLoadError(DefaultLoadErrorTitle, "暂时无法读取云盘数据");
+                Subtitle = "暂时无法读取云盘数据喵~";
+                SetLoadError(DefaultLoadErrorTitle, "暂时无法读取云盘数据喵~");
             }
             return false;
         }
@@ -176,10 +176,10 @@ public partial class UserCloudViewModel(
             if (resetExisting)
             {
                 Cover = DefaultCollectionCover;
-                Subtitle = "云盘数据加载失败";
+                Subtitle = "云盘数据加载失败喵~";
                 SetLoadError(
                     DefaultLoadErrorTitle,
-                    data.ErrorCode != 0 ? $"云盘数据加载失败（错误码：{data.ErrorCode}）" : "云盘数据加载失败");
+                    data.ErrorCode != 0 ? $"云盘数据加载失败（错误码：{data.ErrorCode}）喵~" : "云盘数据加载失败喵~");
             }
             logger.LogWarning("加载云盘数据失败。status={Status}, errorCode={ErrorCode}", data.Status, data.ErrorCode);
             return false;
@@ -281,7 +281,7 @@ public partial class UserCloudViewModel(
     {
         var singerName = song.Authors.Count > 0
             ? string.Join("、", song.Authors.AsValueEnumerable().Select(x => x.AuthorName).ToArray())
-            : string.IsNullOrWhiteSpace(song.AuthorName) ? "未知" : song.AuthorName;
+            : string.IsNullOrWhiteSpace(song.AuthorName) ? "未知喵~" : song.AuthorName;
 
         var singers = song.Authors.AsValueEnumerable().Select(x => new SingerLite
         {
@@ -307,11 +307,11 @@ public partial class UserCloudViewModel(
 
     private static string BuildSubtitle(UserCloudResponse response)
     {
-        var songPart = response.ListCount > 0 ? $"{response.ListCount} 首歌曲" : "云盘歌曲";
+        var songPart = response.ListCount > 0 ? $"{response.ListCount} 首歌曲喵~" : "云盘歌曲喵~";
         if (response.MaxSize <= 0)
             return songPart;
 
-        return $"{songPart} · 已用 {FormatBytes(response.UsedSize)} / {FormatBytes(response.MaxSize)}";
+        return $"{songPart} · 已用 {FormatBytes(response.UsedSize)} / {FormatBytes(response.MaxSize)}喵~";
     }
 
     private static string FormatBytes(long bytes)

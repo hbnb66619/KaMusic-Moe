@@ -69,14 +69,14 @@ public sealed record HistorySongRowItem(
     bool HasCloud = false)
 {
     public bool IsCloudOnly => !HasLocal && HasCloud;
-    public string SourceBadgeText => IsCloudOnly ? "云端" : "";
+    public string SourceBadgeText => IsCloudOnly ? "云端喵~" : "";
     public bool HasSourceBadge => IsCloudOnly;
 }
 
 /// <summary>听歌时长、环比与日期的格式化规则。</summary>
 public static class ListeningFormat
 {
-    private static readonly string[] WeekdayNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    private static readonly string[] WeekdayNames = ["周日喵~", "周一喵~", "周二喵~", "周三喵~", "周四喵~", "周五喵~", "周六喵~"];
 
     /// <summary>时长 → (数值, 单位, 小数位)：不足 1 小时用分钟，不足 100 小时用小时，再往上用天。</summary>
     public static (double Value, string Suffix, int Decimals) Duration(long milliseconds)
@@ -105,12 +105,12 @@ public static class ListeningFormat
             return (null, HistoryDeltaTone.Neutral);
 
         if (previous.Value <= 0)
-            return current > 0 ? ("新增", HistoryDeltaTone.Accent) : (null, HistoryDeltaTone.Neutral);
+            return current > 0 ? ("新增喵~", HistoryDeltaTone.Accent) : (null, HistoryDeltaTone.Neutral);
 
         var ratio = (current - previous.Value) / previous.Value;
         var percent = Math.Round(ratio * 100);
         if (percent == 0)
-            return ("持平", HistoryDeltaTone.Neutral);
+            return ("持平喵~", HistoryDeltaTone.Neutral);
 
         return percent > 0
             ? ($"+{percent:0}%", HistoryDeltaTone.Success)
@@ -120,22 +120,22 @@ public static class ListeningFormat
     public static string DayTitle(DateOnly day, DateOnly today)
     {
         if (day == DateOnly.MinValue)
-            return "较早的云端记录";
+            return "较早的云端记录喵~";
         if (day == today)
-            return "今天";
+            return "今天喵~";
         if (day == today.AddDays(-1))
-            return "昨天";
+            return "昨天喵~";
 
         var weekday = WeekdayNames[(int)day.DayOfWeek];
         return day.Year == today.Year
-            ? $"{day.Month}月{day.Day}日 {weekday}"
-            : $"{day.Year}年{day.Month}月{day.Day}日 {weekday}";
+            ? $"{day.Month}月{day.Day}日 {weekday}喵~"
+            : $"{day.Year}年{day.Month}月{day.Day}日 {weekday}喵~";
     }
 
     public static string HeatmapTooltip(DateTime date, int minutes)
     {
-        var day = $"{date.Month}月{date.Day}日 {WeekdayNames[(int)date.DayOfWeek]}";
-        return minutes <= 0 ? $"{day} · 没有听歌" : $"{day} · 约 {minutes} 分钟";
+        var day = $"{date.Month}月{date.Day}日 {WeekdayNames[(int)date.DayOfWeek]}喵~";
+        return minutes <= 0 ? $"{day} · 没有听歌喵~" : $"{day} · 约 {minutes} 分钟喵~";
     }
 
     /// <summary>热力图格子数值：实听分钟，有播放但时长为 0（迁移数据）时记 1 以便显示足迹。</summary>

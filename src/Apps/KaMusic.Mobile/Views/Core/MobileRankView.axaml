@@ -10,7 +10,7 @@
   <Grid>
     <Grid RowDefinitions="Auto,Auto,*" Margin="12,8,12,0">
       <core:MobileErrorBanner x:Name="RankErrorBanner" IsVisible="{Binding HasLoadError}" Margin="4,0,4,10"
-                              Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试"
+                              Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试喵~"
                               RetryCommand="{Binding LoadAllRanksCommand}"
                               RetryClicked="OnErrorBannerRetry" />
       <ScrollViewer Grid.Row="1" Classes="shelf" Margin="4,0,4,12" IsVisible="{Binding !!RankSections.Count}">
@@ -37,9 +37,9 @@
       <Grid Grid.Row="2" IsVisible="{Binding !RankSections.Count}">
         <v:VelaSkeleton Height="152" CornerRadius="18" VerticalAlignment="Top" IsLoading="{Binding LoadAllRanksCommand.IsRunning}"
                         IsVisible="{Binding LoadAllRanksCommand.IsRunning}" />
-        <v:VelaEmptyState Title="暂无榜单" Description="请检查网络连接后重试" IsVisible="{Binding !LoadAllRanksCommand.IsRunning}">
+        <v:VelaEmptyState Title="暂无榜单喵~" Description="请检查网络连接后重试喵~" IsVisible="{Binding !LoadAllRanksCommand.IsRunning}">
           <v:VelaEmptyState.ActionContent>
-            <Button Classes="secondary touch" Content="重新加载" Command="{Binding LoadAllRanksCommand}" />
+            <Button Classes="secondary touch" Content="重新加载喵~" Command="{Binding LoadAllRanksCommand}" />
           </v:VelaEmptyState.ActionContent>
         </v:VelaEmptyState>
       </Grid>

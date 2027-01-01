@@ -13,21 +13,21 @@
   </UserControl.Styles>
   <ScrollViewer>
     <StackPanel Classes="mobile-page" Spacing="18">
-      <v:VelaSettingsGroup Header="均衡器">
-        <v:VelaSettingsRow Title="启用均衡器" Description="关闭时使用原声" Icon="{StaticResource VelaIconSliders}">
+      <v:VelaSettingsGroup Header="均衡器喵~">
+        <v:VelaSettingsRow Title="启用均衡器喵~" Description="关闭时使用原声喵~" Icon="{StaticResource VelaIconSliders}">
           <ToggleSwitch AutomationProperties.Name="启用均衡器"
                         IsChecked="{Binding $parent[views:MobileMainView].Shell.Profile.Settings.EqualizerEnabled, Mode=TwoWay}" />
         </v:VelaSettingsRow>
-        <v:VelaSettingsRow Title="音效预设">
+        <v:VelaSettingsRow Title="音效预设喵~">
           <ComboBox x:Name="Preset" ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
                     MinWidth="140" MinHeight="44" AutomationProperties.Name="音效预设" />
         </v:VelaSettingsRow>
       </v:VelaSettingsGroup>
-      <v:VelaSettingsGroup Header="10 段均衡" Description="−15 至 +15 dB">
+      <v:VelaSettingsGroup Header="10 段均衡喵~" Description="−15 至 +15 dB喵~">
         <v:VelaSettingsGroup.HeaderAction>
           <StackPanel Orientation="Horizontal" Spacing="6">
-            <Button Classes="ghost" Content="撤销" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" />
-            <Button Classes="secondary" Content="重置" Command="{Binding ResetCommand}" />
+            <Button Classes="ghost" Content="撤销喵~" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" />
+            <Button Classes="secondary" Content="重置喵~" Command="{Binding ResetCommand}" />
           </StackPanel>
         </v:VelaSettingsGroup.HeaderAction>
         <ItemsControl x:Name="Bands" ItemsSource="{Binding Bands}" Margin="16,12,16,8">
@@ -42,16 +42,16 @@
       </v:VelaSettingsGroup>
       <StackPanel Spacing="18" x:Name="Effects" DataContext="{Binding $parent[views:MobileMainView].Shell.Profile.Settings}"
                   x:DataType="mobile:MobileSettingsViewModel">
-        <v:VelaSettingsGroup Header="LiveHouse 声场">
-          <v:VelaSettingsRow Title="空间音效" Description="调节混响和立体声声场">
+        <v:VelaSettingsGroup Header="LiveHouse 声场喵~">
+          <v:VelaSettingsRow Title="空间音效喵~" Description="调节混响和立体声声场喵~">
             <ToggleSwitch AutomationProperties.Name="空间音效" IsChecked="{Binding Surround, Mode=TwoWay}" />
           </v:VelaSettingsRow>
           <StackPanel Margin="16,12,16,8" IsEnabled="{Binding Surround}">
-            <v:VelaElasticSlider Label="混响量" Minimum="0" Maximum="100" Step="1" ValueSuffix="%"
+            <v:VelaElasticSlider Label="混响量喵~" Minimum="0" Maximum="100" Step="1" ValueSuffix="%"
                                  Value="{Binding ReverbAmount, Mode=TwoWay}" />
-            <v:VelaElasticSlider Label="混响时间" Minimum="100" Maximum="3000" Step="50" ValueSuffix=" ms"
+            <v:VelaElasticSlider Label="混响时间喵~" Minimum="100" Maximum="3000" Step="50" ValueSuffix=" ms"
                                  Value="{Binding ReverbTimeMs, Mode=TwoWay}" />
-            <v:VelaElasticSlider Label="立体声宽度" Minimum="0" Maximum="100" Step="1" ValueSuffix="%"
+            <v:VelaElasticSlider Label="立体声宽度喵~" Minimum="0" Maximum="100" Step="1" ValueSuffix="%"
                                  Value="{Binding StereoWidth, Mode=TwoWay}" />
           </StackPanel>
         </v:VelaSettingsGroup>

@@ -11,30 +11,30 @@
   </UserControl.Styles>
   <ScrollViewer>
     <StackPanel Classes="mobile-page" Spacing="20">
-      <v:VelaSettingsGroup Header="多平台推荐">
-        <v:VelaSettingsRow Title="多平台每日推荐" Description="绑定其他音乐平台账号，将每日推荐聚合到酷狗播放，失败时自动切回酷狗原生。">
+      <v:VelaSettingsGroup Header="多平台推荐喵~">
+        <v:VelaSettingsRow Title="多平台每日推荐喵~" Description="绑定其他音乐平台账号，将每日推荐聚合到酷狗播放，失败时自动切回酷狗原生。喵~">
           <ToggleSwitch MinHeight="44" AutomationProperties.Name="多平台每日推荐"
                         IsChecked="{Binding MultiPlatformDailyEnabled, Mode=TwoWay}" />
         </v:VelaSettingsRow>
       </v:VelaSettingsGroup>
 
-      <v:VelaSettingsGroup Header="平台账号" IsVisible="{Binding MultiPlatformDailyEnabled}">
+      <v:VelaSettingsGroup Header="平台账号喵~" IsVisible="{Binding MultiPlatformDailyEnabled}">
         <!-- 网易云音乐 -->
         <StackPanel Margin="16,14" Spacing="10">
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="网易云音乐" FontWeight="Medium" />
+              <TextBlock Text="网易云音乐喵~" FontWeight="Medium" />
               <TextBlock Classes="caption" Text="{Binding LocalDailyBinding.NeteaseStatusText}" />
             </StackPanel>
-            <Button Grid.Column="1" Classes="ghost" Content="解绑"
+            <Button Grid.Column="1" Classes="ghost" Content="解绑喵~"
                     Foreground="{DynamicResource VelaDangerBrush}"
                     IsVisible="{Binding LocalDailyBinding.IsNeteaseBound}"
                     Command="{Binding LocalDailyBinding.UnbindNeteaseCommand}" />
           </Grid>
           <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-            <Button Classes="secondary" HorizontalAlignment="Stretch" Content="扫码绑定"
+            <Button Classes="secondary" HorizontalAlignment="Stretch" Content="扫码绑定喵~"
                     Command="{Binding LocalDailyBinding.StartNeteaseQrCommand}" />
-            <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴 Cookie"
+            <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴 Cookie喵~"
                     Command="{Binding LocalDailyBinding.OpenNeteasePasteCommand}" />
           </Grid>
         </StackPanel>
@@ -43,20 +43,20 @@
         <StackPanel Margin="16,14" Spacing="10">
           <Grid ColumnDefinitions="*,Auto">
             <StackPanel Spacing="2">
-              <TextBlock Text="QQ 音乐" FontWeight="Medium" />
+              <TextBlock Text="QQ 音乐喵~" FontWeight="Medium" />
               <TextBlock Classes="caption" Text="{Binding LocalDailyBinding.QqMusicStatusText}" />
             </StackPanel>
-            <Button Grid.Column="1" Classes="ghost" Content="解绑"
+            <Button Grid.Column="1" Classes="ghost" Content="解绑喵~"
                     Foreground="{DynamicResource VelaDangerBrush}"
                     IsVisible="{Binding LocalDailyBinding.IsQqMusicBound}"
                     Command="{Binding LocalDailyBinding.UnbindQqMusicCommand}" />
           </Grid>
           <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
-            <Button Classes="secondary" HorizontalAlignment="Stretch" Content="微信扫码"
+            <Button Classes="secondary" HorizontalAlignment="Stretch" Content="微信扫码喵~"
                     Command="{Binding LocalDailyBinding.StartQqWeChatQrCommand}" />
-            <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="QQ 扫码"
+            <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="QQ 扫码喵~"
                     Command="{Binding LocalDailyBinding.StartQqQrCommand}" />
-            <Button Grid.Column="2" Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴 Cookie"
+            <Button Grid.Column="2" Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴 Cookie喵~"
                     Command="{Binding LocalDailyBinding.OpenQqMusicPasteCommand}" />
           </Grid>
         </StackPanel>
@@ -68,14 +68,14 @@
               <TextBlock Text="YouTube Music" FontWeight="Medium" />
               <TextBlock Classes="caption" Text="{Binding LocalDailyBinding.YtMusicStatusText}" />
             </StackPanel>
-            <Button Grid.Column="1" Classes="ghost" Content="解绑"
+            <Button Grid.Column="1" Classes="ghost" Content="解绑喵~"
                     Foreground="{DynamicResource VelaDangerBrush}"
                     IsVisible="{Binding LocalDailyBinding.IsYtMusicBound}"
                     Command="{Binding LocalDailyBinding.UnbindYtMusicCommand}" />
           </Grid>
           <TextBlock Classes="caption" TextWrapping="Wrap"
-                     Text="需当前网络可访问 Google，无法连接时将自动跳过且不影响其他平台。" />
-          <Button Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴请求头 / cURL"
+                     Text="需当前网络可访问 Google，无法连接时将自动跳过且不影响其他平台。喵~" />
+          <Button Classes="secondary" HorizontalAlignment="Stretch" Content="粘贴请求头 / cURL喵~"
                   Command="{Binding LocalDailyBinding.OpenYtMusicPasteCommand}" />
         </StackPanel>
 
@@ -97,17 +97,17 @@
                   </Border>
                   <TextBlock Classes="caption" Text="{Binding StatusText}" TextWrapping="Wrap" TextAlignment="Center" />
                   <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" Opacity="0.8"
-                             Text="单台手机可先「保存二维码」后在微信 / QQ / 网易云扫一扫相册识别；网易云也可直接复制扫码链接打开。" />
+                             Text="单台手机可先「保存二维码」后在微信 / QQ / 网易云扫一扫相册识别；网易云也可直接复制扫码链接打开。喵~" />
                   <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                    <Button Classes="primary" HorizontalAlignment="Stretch" Content="保存二维码"
+                    <Button Classes="primary" HorizontalAlignment="Stretch" Content="保存二维码喵~"
                             Command="{Binding SaveQrImageCommand}" />
-                    <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="刷新二维码"
+                    <Button Grid.Column="1" Classes="secondary" HorizontalAlignment="Stretch" Content="刷新二维码喵~"
                             Command="{Binding RefreshCommand}" />
                   </Grid>
-                  <Button Classes="secondary" HorizontalAlignment="Stretch" Content="复制网易云扫码链接"
+                  <Button Classes="secondary" HorizontalAlignment="Stretch" Content="复制网易云扫码链接喵~"
                           IsVisible="{Binding CanCopyQrUrl}"
                           Command="{Binding CopyQrUrlCommand}" />
-                  <Button Classes="ghost" HorizontalAlignment="Stretch" Content="取消扫码"
+                  <Button Classes="ghost" HorizontalAlignment="Stretch" Content="取消扫码喵~"
                           Command="{Binding CancelCommand}" />
                 </StackPanel>
               </Border>
@@ -141,9 +141,9 @@
                              Foreground="{DynamicResource VelaDangerBrush}"
                              TextWrapping="Wrap" />
                   <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                    <Button Classes="secondary" HorizontalAlignment="Stretch" Content="取消"
+                    <Button Classes="secondary" HorizontalAlignment="Stretch" Content="取消喵~"
                             Command="{Binding CancelCommand}" />
-                    <Button Grid.Column="1" Classes="primary" HorizontalAlignment="Stretch" Content="验证并绑定"
+                    <Button Grid.Column="1" Classes="primary" HorizontalAlignment="Stretch" Content="验证并绑定喵~"
                             IsEnabled="{Binding !IsSubmitting}"
                             Command="{Binding SubmitCommand}" />
                   </Grid>
@@ -154,8 +154,8 @@
         </ContentControl>
       </v:VelaSettingsGroup>
 
-      <v:VelaSettingsGroup Header="偏好与同步" IsVisible="{Binding MultiPlatformDailyEnabled}">
-        <v:VelaSettingsRow Title="默认来源" Description="也可在每日推荐页随时切换。">
+      <v:VelaSettingsGroup Header="偏好与同步喵~" IsVisible="{Binding MultiPlatformDailyEnabled}">
+        <v:VelaSettingsRow Title="默认来源喵~" Description="也可在每日推荐页随时切换。喵~">
           <ComboBox MinHeight="44" MinWidth="120" AutomationProperties.Name="默认来源"
                     ItemsSource="{Binding AvailableSources}"
                     SelectedItem="{Binding SelectedSource, Mode=TwoWay}">
@@ -167,14 +167,14 @@
           </ComboBox>
         </v:VelaSettingsRow>
         <StackPanel Margin="16,14" Spacing="10">
-          <Button Classes="primary" HorizontalAlignment="Stretch" Content="立即同步"
+          <Button Classes="primary" HorizontalAlignment="Stretch" Content="立即同步喵~"
                   IsEnabled="{Binding !LocalDailyBinding.IsSyncingNow}"
                   Command="{Binding LocalDailyBinding.SyncLocalDailyNowCommand}" />
           <TextBlock Classes="caption" TextWrapping="Wrap"
                      Text="{Binding LocalDailyBinding.SyncStatusText}"
                      IsVisible="{Binding LocalDailyBinding.HasSyncStatusText}" />
           <TextBlock Classes="caption" TextWrapping="Wrap"
-                     Text="账号凭证仅保存在本机，当日已同步内容会缓存秒开。"
+                     Text="账号凭证仅保存在本机，当日已同步内容会缓存秒开。喵~"
                      IsVisible="{Binding !LocalDailyBinding.HasSyncStatusText}" />
         </StackPanel>
       </v:VelaSettingsGroup>

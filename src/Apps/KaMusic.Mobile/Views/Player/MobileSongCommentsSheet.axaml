@@ -75,10 +75,10 @@
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
               <TextBlock Text="{Binding MetaText}" FontSize="11" VerticalAlignment="Center"
                          Foreground="{DynamicResource VelaTextMutedBrush}" TextTrimming="CharacterEllipsis" />
-              <Button Grid.Column="1" Classes="ghost cmt-action" Content="回复"
+              <Button Grid.Column="1" Classes="ghost cmt-action" Content="回复喵~"
                       Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).BeginReplyCommand}"
                       CommandParameter="{Binding}" />
-              <Button Grid.Column="2" Classes="ghost cmt-action" Content="删除"
+              <Button Grid.Column="2" Classes="ghost cmt-action" Content="删除喵~"
                       Foreground="{DynamicResource VelaDangerBrush}"
                       IsVisible="{Binding CanDelete}"
                       Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).DeleteCommentCommand}"
@@ -150,7 +150,7 @@
             </ItemsControl>
 
             <WrapPanel Orientation="Horizontal" Margin="-10,0,0,0">
-              <Button Classes="ghost cmt-action" Content="回复"
+              <Button Classes="ghost cmt-action" Content="回复喵~"
                       Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).BeginReplyCommand}"
                       CommandParameter="{Binding}" />
               <Button Classes="ghost cmt-action"
@@ -159,7 +159,7 @@
                       IsVisible="{Binding HasReplies}"
                       Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).ToggleRepliesCommand}"
                       CommandParameter="{Binding}" />
-              <Button Classes="ghost cmt-action" Content="删除"
+              <Button Classes="ghost cmt-action" Content="删除喵~"
                       Foreground="{DynamicResource VelaDangerBrush}"
                       IsVisible="{Binding CanDelete}"
                       Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).DeleteCommentCommand}"
@@ -178,7 +178,7 @@
                 <v:VelaSkeleton Height="36" IsLoading="{Binding IsLoadingReplies}" IsVisible="{Binding IsLoadingReplies}" />
                 <Button Classes="ghost cmt-action" HorizontalAlignment="Left"
                         Foreground="{DynamicResource VelaAccentBrush}"
-                        Content="加载更多回复"
+                        Content="加载更多回复喵~"
                         IsVisible="{Binding HasMoreReplies}"
                         IsEnabled="{Binding !IsLoadingReplies}"
                         Command="{Binding #CommentsSheet.((vm:SongCommentViewModel)DataContext).LoadMoreRepliesCommand}"
@@ -206,9 +206,9 @@
         <v:VelaSegmentedControl Grid.Column="1" x:Name="OrderTabs" Classes="order-pill"
                                 IsVisible="{Binding CanViewComments}"
                                 SelectedIndex="{Binding SelectedOrderIndex, Mode=TwoWay}">
-          <x:String>全部</x:String>
-          <x:String>热度</x:String>
-          <x:String>最新</x:String>
+          <x:String>全部喵~</x:String>
+          <x:String>热度喵~</x:String>
+          <x:String>最新喵~</x:String>
         </v:VelaSegmentedControl>
       </Grid>
 
@@ -216,8 +216,8 @@
       <Grid Grid.Row="1">
         <v:VelaEmptyState VerticalAlignment="Center" IsVisible="{Binding ShowUnsupported}"
                           Icon="{x:Static player:PlayerIcons.Comment}"
-                          Title="当前歌曲暂不支持评论"
-                          Description="本地音频、云盘及 Jellyfin 曲目没有酷狗评论区。" />
+                          Title="当前歌曲暂不支持评论喵~"
+                          Description="本地音频、云盘及 Jellyfin 曲目没有酷狗评论区。喵~" />
 
         <StackPanel Spacing="12" IsVisible="{Binding ShowLoading}">
           <v:VelaSkeleton IsLoading="{Binding ShowLoading}" Height="76" />
@@ -227,14 +227,14 @@
 
         <v:VelaEmptyState VerticalAlignment="Center" IsVisible="{Binding ShowError}"
                           Icon="{StaticResource VelaIconAlertCircle}"
-                          Title="评论加载失败" Description="{Binding ErrorMessage}">
-          <Button Classes="secondary" Content="重试" MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
+                          Title="评论加载失败喵~" Description="{Binding ErrorMessage}">
+          <Button Classes="secondary" Content="重试喵~" MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
                   Command="{Binding RefreshCommand}" />
         </v:VelaEmptyState>
 
         <v:VelaEmptyState VerticalAlignment="Center" IsVisible="{Binding ShowEmpty}"
                           Icon="{x:Static player:PlayerIcons.Comment}"
-                          Title="还没有评论" Description="来抢个沙发，写下第一条评论吧。" />
+                          Title="还没有评论喵~" Description="来抢个沙发，写下第一条评论吧。喵~" />
 
         <v:VelaPullToRefresh x:Name="CommentsRefresh" IsVisible="{Binding ShowList}"
                              IsRefreshing="{Binding IsLoading, Mode=OneWay}">
@@ -242,14 +242,14 @@
                         VerticalScrollBarVisibility="Auto" ScrollChanged="OnCommentsScrollChanged">
             <StackPanel Spacing="4" Margin="0,0,0,12">
               <StackPanel IsVisible="{Binding HasStarComments}" Spacing="4">
-                <TextBlock Classes="section" Text="歌手说" />
+                <TextBlock Classes="section" Text="歌手说喵~" />
                 <ItemsRepeater x:Name="StarCommentsList" ItemsSource="{Binding StarComments}"
                                ItemTemplate="{StaticResource CommentRowTemplate}">
                   <ItemsRepeater.Layout>
                     <StackLayout Orientation="Vertical" />
                   </ItemsRepeater.Layout>
                 </ItemsRepeater>
-                <TextBlock Classes="section" Text="全部评论" IsVisible="{Binding HasComments}" />
+                <TextBlock Classes="section" Text="全部评论喵~" IsVisible="{Binding HasComments}" />
               </StackPanel>
 
               <ItemsRepeater x:Name="CommentsList" ItemsSource="{Binding Comments}"
@@ -261,13 +261,13 @@
 
               <Button Classes="ghost" HorizontalAlignment="Stretch"
                       MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
-                      Content="加载更多评论"
+                      Content="加载更多评论喵~"
                       IsVisible="{Binding HasMore}" IsEnabled="{Binding !IsLoadingMore}"
                       Command="{Binding LoadMoreCommand}" />
               <TextBlock Classes="caption" HorizontalAlignment="Center" Margin="0,6"
-                         Text="正在加载更多评论…" IsVisible="{Binding IsLoadingMore}" />
+                         Text="正在加载更多评论…喵~" IsVisible="{Binding IsLoadingMore}" />
               <TextBlock Classes="caption" HorizontalAlignment="Center" Margin="0,8"
-                         Text="已经到底啦" IsVisible="{Binding ShowEndOfList}" />
+                         Text="已经到底啦喵~" IsVisible="{Binding ShowEndOfList}" />
             </StackPanel>
           </ScrollViewer>
         </v:VelaPullToRefresh>
@@ -282,7 +282,7 @@
             <TextBlock Text="{Binding ReplyBannerText}" FontSize="{DynamicResource VelaTextXs}" FontWeight="SemiBold"
                        Foreground="{DynamicResource VelaAccentBrush}" VerticalAlignment="Center"
                        TextTrimming="CharacterEllipsis" />
-            <Button Grid.Column="1" x:Name="CancelReplyButton" Classes="ghost cmt-action" Content="取消回复"
+            <Button Grid.Column="1" x:Name="CancelReplyButton" Classes="ghost cmt-action" Content="取消回复喵~"
                     IsEnabled="{Binding CanCancelReply}"
                     Command="{Binding CancelReplyCommand}" />
           </Grid>
@@ -303,7 +303,7 @@
 
           <!-- 字数计数（按 Unicode 码点数统计，超限时标红并禁用发送） -->
           <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowDraftCounter}" Margin="4,0">
-            <TextBlock Classes="caption" Text="超过 200 字上限，请精简后再发送"
+            <TextBlock Classes="caption" Text="超过 200 字上限，请精简后再发送喵~"
                        Foreground="{DynamicResource VelaDangerBrush}"
                        IsVisible="{Binding IsDraftOverLimit}" VerticalAlignment="Center" />
             <TextBlock Grid.Column="1" x:Name="DraftLengthLabel"
@@ -317,7 +317,7 @@
           <Button Classes="secondary" HorizontalAlignment="Stretch"
                   MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
                   IsVisible="{Binding !IsLoggedIn}"
-                  Content="登录酷狗账号后发表评论或回复"
+                  Content="登录酷狗账号后发表评论或回复喵~"
                   Command="{Binding RequestLoginCommand}" />
         </StackPanel>
       </Border>
@@ -331,7 +331,7 @@
       </Button>
       <Button Classes="secondary" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16"
               MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
-              MinWidth="{DynamicResource VelaMobileTouchTargetMin}" Padding="14,0" Content="关闭"
+              MinWidth="{DynamicResource VelaMobileTouchTargetMin}" Padding="14,0" Content="关闭喵~"
               Command="{Binding CloseImagePreviewCommand}" />
     </Grid>
   </Panel>

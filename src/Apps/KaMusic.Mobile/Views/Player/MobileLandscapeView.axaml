@@ -25,9 +25,9 @@
     <!-- Keep the action sheet's own actions and dismissal gestures. Four columns
          fit the entire picker above the gesture inset on a landscape phone. -->
     <DataTemplate x:Key="ThemeSheet" x:DataType="vm:NowPlayingViewModel">
-      <v:VelaActionSheet Columns="4" CancelText="取消" MaxWidth="920">
+      <v:VelaActionSheet Columns="4" CancelText="取消喵~" MaxWidth="920">
         <v:VelaActionSheet.HeaderContent>
-          <TextBlock Text="横屏主题" FontSize="{DynamicResource VelaTextLg}" FontWeight="SemiBold" />
+          <TextBlock Text="横屏主题喵~" FontSize="{DynamicResource VelaTextLg}" FontWeight="SemiBold" />
         </v:VelaActionSheet.HeaderContent>
       </v:VelaActionSheet>
     </DataTemplate>
@@ -58,7 +58,7 @@
               <Button Theme="{DynamicResource VelaIconButtonTheme}" Classes="player-icon" Command="{Binding CloseCommand}" AutomationProperties.Name="收起播放器">
                 <PathIcon Data="{x:Static player:PlayerIcons.Collapse}" Width="18" Height="12" />
               </Button>
-              <TextBlock Grid.Column="1" Text="正在播放" IsVisible="{Binding #Classic.IsVisible}" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="正在播放喵~" IsVisible="{Binding #Classic.IsVisible}" FontWeight="SemiBold" VerticalAlignment="Center" />
               <StackPanel Grid.Column="1" VerticalAlignment="Center" IsVisible="{Binding #VisualStage.IsVisible}">
                 <TextBlock Classes="track" Text="{Binding Player.CurrentPlayingSong?.DisplayTitle}" FontWeight="SemiBold" />
                 <TextBlock Classes="track" Text="{Binding Player.CurrentPlayingSong?.Singer}" FontSize="12" Opacity="0.8" />
@@ -101,7 +101,7 @@
             </StackPanel>
             <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*" ColumnSpacing="6" MaxWidth="320">
               <Button x:Name="Speed" Classes="ghost quick" Content="{Binding Player.PlaybackSpeedSelection}" AutomationProperties.Name="播放速度" />
-              <Button x:Name="Quality" Grid.Column="1" Classes="ghost quick" Content="音质" IsEnabled="{Binding !Player.IsSwitchingQuality}" />
+              <Button x:Name="Quality" Grid.Column="1" Classes="ghost quick" Content="音质喵~" IsEnabled="{Binding !Player.IsSwitchingQuality}" />
               <Button Grid.Column="2" Classes="ghost quick" Classes.liked="{Binding Player.IsLiked}"
                       Command="{Binding Player.ToggleLikeCommand}" AutomationProperties.Name="喜欢或取消喜欢">
                 <PathIcon Width="19" Height="18" Data="{Binding Player.IsLiked, Converter={x:Static player:PlayerIcons.Favorite}}" />
@@ -122,7 +122,7 @@
                               FontFamily="{Binding LyricFontFamily}" TextAlignment="Center" PrimaryFontSize="21"
                               TranslationFontSize="14" RomanizationFontSize="14" PrimaryForeground="White" PrimaryPlayedForeground="White"
                               TranslationForeground="#AAFFFFFF" TranslationPlayedForeground="White" RomanizationForeground="#CCFFFFFF" />
-            <TextBlock Text="暂无歌词" IsVisible="{Binding !Player.RenderLyricLines.Count}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.72" />
+            <TextBlock Text="暂无歌词喵~" IsVisible="{Binding !Player.RenderLyricLines.Count}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.72" />
           </Grid>
 
           <Border x:Name="Transport" Grid.Row="2" MaxWidth="580" CornerRadius="24" Padding="12,0,12,7">

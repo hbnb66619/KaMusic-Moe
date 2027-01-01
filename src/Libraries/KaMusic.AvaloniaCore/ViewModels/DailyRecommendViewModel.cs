@@ -24,8 +24,8 @@ public partial class DailyRecommendViewModel : PageViewModelBase, ILoadErrorStat
 {
     private const string DefaultCover = CoverAssets.Default;
     private const string DefaultDailySubtitle = DailyRecommendOrchestrator.DefaultNativeSubtitle;
-    private const string DefaultLoadErrorTitle = "每日推荐加载失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "每日推荐加载失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
 
     private readonly RecommendClient _discoveryClient;
     private readonly CustomDailyRecommendClient _customDailyRecommendClient;
@@ -122,7 +122,7 @@ public partial class DailyRecommendViewModel : PageViewModelBase, ILoadErrorStat
         });
     }
 
-    public override string DisplayName => "每日推荐";
+    public override string DisplayName => "每日推荐喵~";
     public override string Icon => "/Assets/Radio.svg";
 
     public PersonalFmCardViewModel PersonalFm { get; }

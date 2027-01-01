@@ -192,19 +192,19 @@ public partial class HistoryViewModel
     private string BuildDayCaption(DateOnly day, HistorySourceFilter filter)
     {
         if (day == DateOnly.MinValue)
-            return "未标注播放时间";
+            return "未标注播放时间喵~";
 
         if (filter == HistorySourceFilter.CloudOnly)
-            return "酷狗云端同步";
+            return "酷狗云端同步喵~";
 
         if (_dailyLookup.TryGetValue(day, out var daily) && daily.Plays > 0)
         {
             return daily.ListenedMs > 0
-                ? $"{daily.Plays} 次播放 · {ListeningFormat.DurationText(daily.ListenedMs)}"
-                : $"{daily.Plays} 次播放";
+                ? $"{daily.Plays} 次播放 · {ListeningFormat.DurationText(daily.ListenedMs)}喵~"
+                : $"{daily.Plays} 次播放喵~";
         }
 
-        return "云端同步";
+        return "云端同步喵~";
     }
 
     private List<SongItem> TimelineSongs()
@@ -328,8 +328,8 @@ public partial class HistoryViewModel
                 {
                     _toastManager.CreateToast()
                         .OfType(NotificationType.Warning)
-                        .WithTitle("云端删除未确认")
-                        .WithContent(cloudResult.ErrorMessage ?? "服务端未确认移除该记录，本机记录暂不删除，请稍后重试。")
+                        .WithTitle("云端删除未确认喵~")
+                        .WithContent(cloudResult.ErrorMessage ?? "服务端未确认移除该记录，本机记录暂不删除，请稍后重试。喵~")
                         .Dismiss().After(TimeSpan.FromSeconds(3))
                         .Queue();
                     return;
@@ -353,8 +353,8 @@ public partial class HistoryViewModel
             _logger.LogWarning(ex, "删除播放历史失败: songKey={SongKey}, mixSongId={MixSongId}", localSongKey, cloudMixSongId);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("删除播放历史失败")
-                .WithContent("请检查网络连接后重试。")
+                .WithTitle("删除播放历史失败喵~")
+                .WithContent("请检查网络连接后重试。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
         }

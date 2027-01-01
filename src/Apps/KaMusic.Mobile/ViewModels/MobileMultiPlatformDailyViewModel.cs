@@ -36,7 +36,7 @@ public sealed partial class MobileMultiPlatformDailyViewModel : PageViewModelBas
             });
     }
 
-    public override string DisplayName => "多平台每日推荐";
+    public override string DisplayName => "多平台每日推荐喵~";
     public override string Icon => "";
     public DailyRecommendSourceOption[] AvailableSources => DailyRecommendSourceOption.All;
     public LocalDailyBindingController LocalDailyBinding { get; }
@@ -94,7 +94,7 @@ public sealed partial class MobileMultiPlatformDailyViewModel : PageViewModelBas
         if (value && wasRemoteActive)
         {
             _toasts.CreateToast().OfType(NotificationType.Information)
-                .WithTitle("已开启多平台每日推荐，已自动关闭实验室推荐源")
+                .WithTitle("已开启多平台每日推荐，已自动关闭实验室推荐源喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3)).Queue();
         }
     }

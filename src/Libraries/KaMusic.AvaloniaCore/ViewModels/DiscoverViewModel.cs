@@ -39,7 +39,7 @@ public partial class DiscoverTopCard : ObservableObject
     [ObservableProperty]
     public partial string Title { get; set; } = "";
 
-    public string TrackCountText => $"{Songs.Count} 首精选";
+    public string TrackCountText => $"{Songs.Count} 首精选喵~";
 
     public AvaloniaList<SongItem> Songs { get; } = [];
     public AvaloniaList<SongItem> PreviewSongs { get; } = [];
@@ -78,8 +78,8 @@ public partial class DiscoverPlaylist : ObservableObject
     {
         return value switch
         {
-            >= 100_000_000 => $"{value / 100_000_000d:0.#}亿",
-            >= 10_000 => $"{value / 10_000d:0.#}万",
+            >= 100_000_000 => $"{value / 100_000_000d:0.#}亿喵~",
+            >= 10_000 => $"{value / 10_000d:0.#}万喵~",
             > 0 => value.ToString("N0", CultureInfo.CurrentCulture),
             _ => ""
         };
@@ -113,20 +113,20 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
 {
     private const string DefaultCardCover = CoverAssets.Playlist;
     private const string DefaultSongCover = CoverAssets.Song;
-    private const string DefaultLoadErrorTitle = "发现页内容加载失败";
-    private const string DefaultDetailLoadErrorTitle = "加载歌单歌曲失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "发现页内容加载失败喵~";
+    private const string DefaultDetailLoadErrorTitle = "加载歌单歌曲失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
     private const int PlaylistPageSize = 30;
     private const int PlaylistSongPageSize = 200;
 
     private static readonly DiscoverTopCardDefinition[] TopCardDefinitions =
     [
-        new(1, "私人专属好歌", "私人定制"),
-        new(2, "经典怀旧金曲", "时光金曲"),
-        new(3, "热门好歌精选", "热播精选"),
-        new(4, "小众宝藏佳作", "小众宝藏"),
-        new(5, "潮流尝鲜", "前沿新声"),
-        new(6, "VIP 专属推荐", "VIP 甄选")
+        new(1, "私人专属好歌喵~", "私人定制喵~"),
+        new(2, "经典怀旧金曲喵~", "时光金曲喵~"),
+        new(3, "热门好歌精选喵~", "热播精选喵~"),
+        new(4, "小众宝藏佳作喵~", "小众宝藏喵~"),
+        new(5, "潮流尝鲜喵~", "前沿新声喵~"),
+        new(6, "VIP 专属推荐喵~", "VIP 甄选喵~")
     ];
 
     private readonly RecommendClient _discoveryClient;
@@ -238,7 +238,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
             _ = LoadContentAsync();
     }
 
-    public override string DisplayName => "探索发现";
+    public override string DisplayName => "探索发现喵~";
     public override string Icon => "/Assets/tag-svgrepo-com.svg";
 
     public bool CanCollectSelectedPlaylist => SelectedPlaylist is not null;
@@ -416,14 +416,14 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
             var songs = data?.Songs;
             if (songs is null || songs.Count == 0)
             {
-                ShowWarning("歌单为空", $"「{playlist.Name}」中暂无可播放歌曲。");
+                ShowWarning("歌单为空喵~", $"「{playlist.Name}」中暂无可播放歌曲。喵~");
                 return;
             }
 
             var songItems = songs.AsValueEnumerable().Select(s => new SongItem
             {
                 Name = s.Name,
-                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知",
+                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知喵~",
                 Hash = s.Hash,
                 AlbumId = s.AlbumId,
                 AlbumAudioId = s.MixSongId,
@@ -439,7 +439,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "直接播放推荐歌单失败 globalId={GlobalId}", playlist.GlobalId);
-            ShowWarning("播放失败", ex.Message);
+            ShowWarning("播放失败喵~", ex.Message);
         }
     }
 
@@ -479,7 +479,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
         SelectedPlaylist = null;
         DetailTitle = card.Title;
         DetailSubtitle = string.IsNullOrWhiteSpace(card.Description)
-            ? $"{card.Songs.Count} 首歌曲"
+            ? $"{card.Songs.Count} 首歌曲喵~"
             : card.Description;
         DetailCover = string.IsNullOrWhiteSpace(card.Cover) ? DefaultCardCover : card.Cover;
 
@@ -501,7 +501,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
         SelectedPlaylist = playlist;
         SelectedTopCard = null;
         DetailTitle = playlist.Name;
-        DetailSubtitle = string.IsNullOrWhiteSpace(playlist.CreatorName) ? "推荐歌单" : $"by {playlist.CreatorName}";
+        DetailSubtitle = string.IsNullOrWhiteSpace(playlist.CreatorName) ? "推荐歌单喵~" : $"by {playlist.CreatorName}";
         DetailCover = string.IsNullOrWhiteSpace(playlist.Cover) ? DefaultCardCover : playlist.Cover;
 
         SelectedDetailSongs.Clear();
@@ -528,8 +528,8 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
                 _messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.Created));
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
-                    .WithTitle("收藏成功")
-                    .WithContent($"已将「{playlist.Name}」收藏到我的歌单")
+                    .WithTitle("收藏成功喵~")
+                    .WithContent($"已将「{playlist.Name}」收藏到我的歌单喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -540,7 +540,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
             _logger.LogWarning(ex, "收藏歌单失败 globalId={GlobalId}", playlist.GlobalId);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("收藏失败")
+                .WithTitle("收藏失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
@@ -597,7 +597,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
                     .Select(outcome => outcome.Error)
                     .FirstOrDefault(error => error is not null);
                 if (firstError is not null)
-                    _topCardsLoadError = ("探索主题加载失败", string.IsNullOrWhiteSpace(firstError.Message) ? DefaultLoadErrorMessage : firstError.Message);
+                    _topCardsLoadError = ("探索主题加载失败喵~", string.IsNullOrWhiteSpace(firstError.Message) ? DefaultLoadErrorMessage : firstError.Message);
                 return;
             }
 
@@ -669,8 +669,8 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
         {
             if (version == _playlistLoadVersion && channelVersion == _playlistsChannelVersion)
             {
-                _playlistsLoadError = ("加载推荐歌单失败", string.IsNullOrWhiteSpace(ex.Message) ? DefaultLoadErrorMessage : ex.Message);
-                ShowWarning("加载推荐歌单失败", ex.Message);
+                _playlistsLoadError = ("加载推荐歌单失败喵~", string.IsNullOrWhiteSpace(ex.Message) ? DefaultLoadErrorMessage : ex.Message);
+                ShowWarning("加载推荐歌单失败喵~", ex.Message);
             }
             _logger.LogWarning(ex, "加载推荐歌单失败 categoryId={CategoryId}", categoryId);
         }
@@ -740,7 +740,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
         {
             if (version == _playlistLoadVersion)
             {
-                _ranksLoadError = ("排行榜加载失败", string.IsNullOrWhiteSpace(ex.Message) ? DefaultLoadErrorMessage : ex.Message);
+                _ranksLoadError = ("排行榜加载失败喵~", string.IsNullOrWhiteSpace(ex.Message) ? DefaultLoadErrorMessage : ex.Message);
                 _logger.LogWarning(ex, "加载推荐排行榜失败");
             }
         }
@@ -779,7 +779,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
                 _logger.LogWarning("LoadMoreSongs returned null response. playlist={Playlist} page={Page}",
                     SelectedPlaylist.GlobalId, _songPage);
                 _songPage--;
-                SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回歌单数据，请稍后重试");
+                SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回歌单数据，请稍后重试喵~");
                 return;
             }
 
@@ -789,7 +789,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
                 if (data.ErrorCode != 0 && data.Songs.Count == 0)
                 {
                     _songPage--;
-                    SetDetailLoadError(DefaultDetailLoadErrorTitle, $"歌单歌曲加载失败（错误码：{data.ErrorCode}）");
+                    SetDetailLoadError(DefaultDetailLoadErrorTitle, $"歌单歌曲加载失败（错误码：{data.ErrorCode}）喵~");
                     return;
                 }
             }
@@ -801,7 +801,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
             var songItems = songs.AsValueEnumerable().Select(s => new SongItem
             {
                 Name = s.Name,
-                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知",
+                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知喵~",
                 Hash = s.Hash,
                 AlbumId = s.AlbumId,
                 AlbumAudioId = s.MixSongId,
@@ -822,7 +822,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
             {
                 _songPage--;
                 SetDetailLoadError(DefaultDetailLoadErrorTitle, ex.Message);
-                ShowWarning("加载歌单歌曲失败", ex.Message);
+                ShowWarning("加载歌单歌曲失败喵~", ex.Message);
             }
         }
         finally
@@ -852,7 +852,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
 
         var firstSong = songs.AsValueEnumerable().FirstOrDefault();
         card.SongSummary = firstSong == null
-            ? $"{songs.Count} 首歌曲"
+            ? $"{songs.Count} 首歌曲喵~"
             : $"{firstSong.Name} · {firstSong.Singer}";
 
         if (string.IsNullOrWhiteSpace(card.Description))
@@ -870,7 +870,7 @@ public partial class DiscoverViewModel : PageViewModelBase, ILoadErrorState, IDe
                 ? item.SingerName
                 : singers.Count > 0
                     ? singers[0].Name
-                    : "未知";
+                    : "未知喵~";
 
         return new SongItem
         {

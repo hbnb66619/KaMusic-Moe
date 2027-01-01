@@ -8,7 +8,7 @@ namespace KugouAvaloniaPlayer.Services;
 public static class AppFontService
 {
     public const string ResourceKey = "AppDefaultFontFamily";
-    public const string SystemDefaultOption = "系统默认";
+    public const string SystemDefaultOption = "系统默认喵~";
 
     public static string[] LoadSystemFontFamilies()
     {

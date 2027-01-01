@@ -32,7 +32,7 @@
               Click="OnClearQueueClick" AutomationProperties.Name="清空播放队列">
         <StackPanel Orientation="Horizontal" Spacing="6">
           <PathIcon Data="{x:Static player:PlayerIcons.Trash}" Width="16" Height="18" />
-          <TextBlock Text="清空" />
+          <TextBlock Text="清空喵~" />
         </StackPanel>
       </Button>
     </Grid>
@@ -51,11 +51,11 @@
                 MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
                 MinWidth="{DynamicResource VelaMobileTouchTargetMin}"
                 Padding="14,0" CornerRadius="{DynamicResource VelaRadiusPill}"
-                Content="撤回" Click="OnUndoClearClick" AutomationProperties.Name="撤回清空队列" />
+                Content="撤回喵~" Click="OnUndoClearClick" AutomationProperties.Name="撤回清空队列" />
       </Grid>
     </Border>
     <v:VelaEmptyState Grid.Row="3" IsVisible="{Binding !HasDisplayPlaybackQueue}" VerticalAlignment="Center"
-                      Title="队列为空" Description="选择歌曲后会显示在这里" Icon="{x:Static player:PlayerIcons.Queue}" />
+                      Title="队列为空喵~" Description="选择歌曲后会显示在这里喵~" Icon="{x:Static player:PlayerIcons.Queue}" />
     <ListBox x:Name="Queue" Grid.Row="3" ItemsSource="{Binding DisplayPlaybackQueue}" IsVisible="{Binding HasDisplayPlaybackQueue}"
              Background="Transparent" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
       <ListBox.ItemTemplate>

@@ -62,7 +62,7 @@ public partial class MobileLibraryView : UserControl
     {
         if (_localMusic is null)
         {
-            LocalBreakdown.Text = "导入本地与 Jellyfin";
+            LocalBreakdown.Text = "导入本地与 Jellyfin喵~";
             return;
         }
 
@@ -70,10 +70,10 @@ public partial class MobileLibraryView : UserControl
         var jellyfinCount = _localMusic.JellyfinPlaylistCount;
         LocalBreakdown.Text = (localCount, jellyfinCount) switch
         {
-            (> 0, > 0) => $"本地 {localCount} · Jellyfin {jellyfinCount}",
-            (0, > 0) => $"Jellyfin {jellyfinCount} 个歌单",
-            (> 0, 0) => $"本地 {localCount} 个歌单",
-            _ => _localMusic.TotalPlaylistCount > 0 ? $"{_localMusic.TotalPlaylistCount} 个歌单" : "导入本地与 Jellyfin"
+            (> 0, > 0) => $"本地 {localCount} · Jellyfin {jellyfinCount}喵~",
+            (0, > 0) => $"Jellyfin {jellyfinCount} 个歌单喵~",
+            (> 0, 0) => $"本地 {localCount} 个歌单喵~",
+            _ => _localMusic.TotalPlaylistCount > 0 ? $"{_localMusic.TotalPlaylistCount} 个歌单喵~" : "导入本地与 Jellyfin喵~"
         };
     }
 
@@ -110,16 +110,16 @@ public partial class MobileLibraryView : UserControl
                                                   item.UserPlaylistType != 0).ToArray();
         var albums = model.Items.Where(item => !item.IsLikePlaylist && item.Type == PlaylistType.Album).ToArray();
 
-        Created.Content = created.Length > 0 ? $"自建 {created.Length}" : "自建";
-        Collected.Content = collected.Length > 0 ? $"收藏 {collected.Length}" : "收藏";
-        Albums.Content = albums.Length > 0 ? $"专辑 {albums.Length}" : "专辑";
+        Created.Content = created.Length > 0 ? $"自建 {created.Length}喵~" : "自建喵~";
+        Collected.Content = collected.Length > 0 ? $"收藏 {collected.Length}喵~" : "收藏喵~";
+        Albums.Content = albums.Length > 0 ? $"专辑 {albums.Length}喵~" : "专辑喵~";
 
         var index = LibraryTabs.SelectedIndex;
         (EmptyTitle.Text, EmptySubtitle.Text) = index switch
         {
-            1 => ("还没有收藏歌单", "去发现页挑几张合拍的歌单收进曲库"),
-            2 => ("还没有收藏专辑", "在歌手或搜索页收藏喜欢的专辑"),
-            _ => ("还没有自建歌单", "把喜欢的曲风和心情整理成专属歌单")
+            1 => ("还没有收藏歌单喵~", "去发现页挑几张合拍的歌单收进曲库喵~"),
+            2 => ("还没有收藏专辑喵~", "在歌手或搜索页收藏喜欢的专辑喵~"),
+            _ => ("还没有自建歌单喵~", "把喜欢的曲风和心情整理成专属歌单喵~")
         };
 
         var playlists = index switch

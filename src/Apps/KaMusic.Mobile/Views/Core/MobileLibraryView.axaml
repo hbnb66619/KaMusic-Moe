@@ -98,7 +98,7 @@
                   <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" Padding="7,3" CornerRadius="10"
                           Background="{DynamicResource AlbumTagBgBrush}"
                           IsVisible="{Binding Type, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=Album}">
-                    <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="White" Text="专辑" />
+                    <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="White" Text="专辑喵~" />
                   </Border>
                   <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8" Background="#A60D0C18" Padding="8,3" CornerRadius="11">
                     <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{Binding Count, StringFormat='{}{0} 首'}" />
@@ -122,7 +122,7 @@
               <Border Grid.Column="1" VerticalAlignment="Center" Padding="8,3" CornerRadius="10"
                       Background="{DynamicResource AlbumRowTagBgBrush}"
                       IsVisible="{Binding Type, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=Album}">
-                <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource VelaAccentBrush}" Text="专辑" />
+                <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource VelaAccentBrush}" Text="专辑喵~" />
               </Border>
               <PathIcon Grid.Column="2" Classes="chevron" Margin="2,0,4,0" Data="{StaticResource Chevron}" />
             </Grid>
@@ -202,7 +202,7 @@
     </Style>
   </UserControl.Styles>
   <Grid>
-    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="曲库" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
+    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="曲库喵~" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
                          UseGlassChrome="True" SurfaceMaterial="LiquidGlass" ScrollEdgeStyle="SoftBlur"
                          ScrollOffset="{Binding #TabScroll.(v:VelaMobileChrome.ScrollOffset)}">
       <v:VelaNavigationBar.TrailingContent>
@@ -256,7 +256,7 @@
                     </Border>
                   </Grid>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
-                    <TextBlock Classes="section" FontSize="18" Text="我喜欢的音乐" />
+                    <TextBlock Classes="section" FontSize="18" Text="本猫喜欢的音乐" />
                     <StackPanel Orientation="Horizontal" Spacing="5"
                                 IsVisible="{Binding #Liked.CommandParameter, Converter={x:Static ObjectConverters.IsNotNull}}">
                       <PathIcon Classes="mini-play" Data="{StaticResource MiniPlay}" />
@@ -264,9 +264,9 @@
                                  Text="{Binding Count, StringFormat='{}{0} 首歌曲'}" />
                     </StackPanel>
                     <Grid IsVisible="{Binding #Liked.CommandParameter, Converter={x:Static ObjectConverters.IsNull}}">
-                      <TextBlock Classes="byline" Text="登录同步我喜欢的音乐"
+                      <TextBlock Classes="byline" Text="登录同步本猫喜欢的音乐"
                                  IsVisible="{Binding !$parent[views:MobileMainView].Shell.Profile.IsLoggedIn}" />
-                      <TextBlock Classes="byline" Text="同步我喜欢的音乐"
+                      <TextBlock Classes="byline" Text="同步本猫喜欢的音乐"
                                  IsVisible="{Binding $parent[views:MobileMainView].Shell.Profile.IsLoggedIn}" />
                     </Grid>
                   </StackPanel>
@@ -303,12 +303,12 @@
                   </Border>
                 </Grid>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                  <TextBlock Classes="source-title" Text="本地媒体" />
+                  <TextBlock Classes="source-title" Text="本地媒体喵~" />
                   <StackPanel Orientation="Horizontal" Spacing="4">
                     <PathIcon Classes="mini-play" Data="{StaticResource MiniPlay}" />
                     <TextBlock Classes="source-count" Text="{Binding LocalMusic.TotalTrackCount, StringFormat='{}{0} 首'}" />
                   </StackPanel>
-                  <TextBlock x:Name="LocalBreakdown" Classes="source-meta" Text="导入本地与 Jellyfin" />
+                  <TextBlock x:Name="LocalBreakdown" Classes="source-meta" Text="导入本地与 Jellyfin喵~" />
                 </StackPanel>
               </Grid>
             </Button>
@@ -332,17 +332,17 @@
                   </Border>
                 </Grid>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                  <TextBlock Classes="source-title" Text="音乐云盘" />
+                  <TextBlock Classes="source-title" Text="音乐云盘喵~" />
                   <StackPanel Orientation="Horizontal" Spacing="4">
                     <PathIcon Classes="mini-play" Data="{StaticResource MiniPlay}" />
                     <Grid>
                       <TextBlock Classes="source-count" Text="{Binding Cloud.Songs.Count, StringFormat='{}{0} 首'}" IsVisible="{Binding IsLoggedIn}" />
-                      <TextBlock Classes="source-count" Text="未登录" IsVisible="{Binding !IsLoggedIn}" />
+                      <TextBlock Classes="source-count" Text="未登录喵~" IsVisible="{Binding !IsLoggedIn}" />
                     </Grid>
                   </StackPanel>
                   <Grid>
-                    <TextBlock Classes="source-meta" Text="云端同步曲库" IsVisible="{Binding IsLoggedIn}" />
-                    <TextBlock Classes="source-meta" Text="登录后同步" IsVisible="{Binding !IsLoggedIn}" />
+                    <TextBlock Classes="source-meta" Text="云端同步曲库喵~" IsVisible="{Binding IsLoggedIn}" />
+                    <TextBlock Classes="source-meta" Text="登录后同步喵~" IsVisible="{Binding !IsLoggedIn}" />
                   </Grid>
                 </StackPanel>
               </Grid>
@@ -354,9 +354,9 @@
             <v:VelaSegmentedControl x:Name="LibraryTabs" AutoScrollToSelectedItem="False" HorizontalAlignment="Left"
                                     Background="{DynamicResource MobileAmbientPillBrush}"
                                     SelectedIndex="0" SelectionChanged="OnSectionChanged">
-              <v:VelaSegmentedItem x:Name="Created" Content="自建" />
-              <v:VelaSegmentedItem x:Name="Collected" Content="收藏" />
-              <v:VelaSegmentedItem x:Name="Albums" Content="专辑" />
+              <v:VelaSegmentedItem x:Name="Created" Content="自建喵~" />
+              <v:VelaSegmentedItem x:Name="Collected" Content="收藏喵~" />
+              <v:VelaSegmentedItem x:Name="Albums" Content="专辑喵~" />
             </v:VelaSegmentedControl>
             <Button Grid.Column="1" x:Name="ViewToggle" Classes="ghost circle-action"
                     AutomationProperties.Name="切换视图" Click="ToggleView">
@@ -381,13 +381,13 @@
                 </Border>
                 <TextBlock x:Name="EmptyTitle" FontSize="15" FontWeight="SemiBold" TextAlignment="Center" />
                 <TextBlock x:Name="EmptySubtitle" Classes="byline" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" />
-                <Button Classes="primary touch" Margin="0,6,0,0" HorizontalAlignment="Center" Padding="24,0" Content="登录同步歌单"
+                <Button Classes="primary touch" Margin="0,6,0,0" HorizontalAlignment="Center" Padding="24,0" Content="登录同步歌单喵~"
                         Command="{Binding $parent[views:MobileMainView].Shell.Profile.OpenLoginCommand}"
                         IsVisible="{Binding !$parent[views:MobileMainView].Shell.Profile.IsLoggedIn}" />
                 <Grid Margin="0,6,0,0" IsVisible="{Binding $parent[views:MobileMainView].Shell.Profile.IsLoggedIn}">
-                  <Button Classes="primary touch" HorizontalAlignment="Center" Padding="24,0" Content="新建歌单"
+                  <Button Classes="primary touch" HorizontalAlignment="Center" Padding="24,0" Content="新建歌单喵~"
                           IsVisible="{Binding !#LibraryTabs.SelectedIndex}" Command="{Binding ShowCreatePlaylistDialogCommand}" />
-                  <Button Classes="primary touch" HorizontalAlignment="Center" Padding="24,0" Content="去发现好歌"
+                  <Button Classes="primary touch" HorizontalAlignment="Center" Padding="24,0" Content="去发现好歌喵~"
                           IsVisible="{Binding !!#LibraryTabs.SelectedIndex}" Click="GoDiscover" />
                 </Grid>
               </StackPanel>

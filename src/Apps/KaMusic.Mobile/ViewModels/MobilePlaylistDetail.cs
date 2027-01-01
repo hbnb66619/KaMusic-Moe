@@ -21,7 +21,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
     public ICommand? LoadMore { get; }
     public int PageSize { get; }
     public ICommand? Collect { get; }
-    public string CollectLabel { get; } = "收藏歌单";
+    public string CollectLabel { get; } = "收藏歌单喵~";
     public ICommand? AddFiles { get; }
     public IReadOnlyList<string> SortOptions { get; } = [];
     public bool CanSort => SortOptions.Count > 0;
@@ -90,7 +90,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
     {
         if (Source is SingerViewModel singer)
         {
-            Title = singer.AlbumDetailTitle ?? "专辑";
+            Title = singer.AlbumDetailTitle ?? "专辑喵~";
             Subtitle = singer.AlbumDetailSubTitle ?? "";
             Artwork = LocalImageSourceHelper.ForPlayback(singer.AlbumDetailCover);
         }
@@ -105,7 +105,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
         {
             case MyPlaylistsViewModel library:
                 var playlist = library.SelectedPlaylist;
-                Title = playlist?.IsLikePlaylist == true ? "我喜欢的音乐" : playlist?.Name ?? "歌单";
+                Title = playlist?.IsLikePlaylist == true ? "本猫喜欢的音乐" : playlist?.Name ?? "歌单喵~";
                 Subtitle = playlist?.Subtitle ?? "";
                 cover = playlist?.Cover;
                 ShowHeart = playlist?.IsLikePlaylist == true && IsPlaceholder(cover);
@@ -116,7 +116,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
                 break;
             case LocalMusicLibraryViewModel local:
                 var item = local.SelectedPlaylist;
-                Title = item?.Name ?? "本地音乐";
+                Title = item?.Name ?? "本地音乐喵~";
                 Subtitle = item?.SourceBadgeText ?? "";
                 cover = item?.Cover;
                 Songs = local.SelectedPlaylistSongs;
@@ -142,7 +142,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
                 }
                 break;
             case DiscoverTagViewModel tag:
-                Title = tag.SelectedPlaylist?.Name ?? "主题歌单";
+                Title = tag.SelectedPlaylist?.Name ?? "主题歌单喵~";
                 Subtitle = tag.SelectedPlaylist is { } tagged ? Caption(tagged) : "";
                 cover = tag.SelectedPlaylist?.Cover;
                 Songs = tag.SelectedPlaylistSongs;
@@ -152,8 +152,8 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
                 PageSize = 200;
                 break;
             case RankViewModel rank:
-                Title = rank.SelectedRank?.Name ?? "排行榜";
-                Subtitle = "酷狗排行榜";
+                Title = rank.SelectedRank?.Name ?? "排行榜喵~";
+                Subtitle = "酷狗排行榜喵~";
                 cover = rank.SelectedRank?.Cover;
                 Songs = rank.SelectedRankSongs;
                 LoadMore = rank.LoadMoreCommand;
@@ -162,7 +162,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
             case SingerViewModel singer:
                 Songs = singer.AlbumSongs;
                 Collect = singer.CollectAlbumCommand;
-                CollectLabel = "收藏专辑";
+                CollectLabel = "收藏专辑喵~";
                 LoadMore = singer.LoadMoreAlbumSongsCommand;
                 PageSize = 50;
                 Refresh();
@@ -178,7 +178,7 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
                 PageSize = online.PageSize;
                 break;
             default:
-                throw new ArgumentException("无法显示此歌单", nameof(source));
+                throw new ArgumentException("无法显示此歌单喵~", nameof(source));
         }
         Artwork = ShowHeart ? null : LocalImageSourceHelper.ForPlayback(cover);
     }
@@ -192,6 +192,6 @@ public sealed partial class MobilePlaylistDetail : ObservableObject
             ? card.TrackCountText : card.Description;
 
     private static string Caption(DiscoverPlaylist playlist) =>
-        string.Join("  ·  ", new[] { playlist.CreatorName, playlist.HasPlayCount ? $"{playlist.PlayCountText} 次播放" : "" }
+        string.Join("  ·  ", new[] { playlist.CreatorName, playlist.HasPlayCount ? $"{playlist.PlayCountText} 次播放喵~" : "" }
             .Where(part => !string.IsNullOrWhiteSpace(part)));
 }

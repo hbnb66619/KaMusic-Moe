@@ -21,7 +21,7 @@ public sealed partial class MobileCustomDailySettingsViewModel(
 
     internal event Action? SettingsSaved;
 
-    public override string DisplayName => "自定义每日推荐";
+    public override string DisplayName => "自定义每日推荐喵~";
     public override string Icon => "";
     public DailyRecommendSourceOption[] AvailableCustomDailyRecommendSources => DailyRecommendSourceOption.All;
 
@@ -76,7 +76,7 @@ public sealed partial class MobileCustomDailySettingsViewModel(
         if (value && wasLocalActive)
         {
             toasts.CreateToast().OfType(NotificationType.Information)
-                .WithTitle("已开启自定义推荐源，已自动关闭多平台每日推荐")
+                .WithTitle("已开启自定义推荐源，已自动关闭多平台每日推荐喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3)).Queue();
         }
     }
@@ -128,7 +128,7 @@ public sealed partial class MobileCustomDailySettingsViewModel(
         cfg.Url = url;
         cfg.DefaultSource = sourceKey;
         SaveAndApply();
-        CustomDailyRecommendStatus = "已保存并应用到每日推荐。";
+        CustomDailyRecommendStatus = "已保存并应用到每日推荐。喵~";
         toasts.CreateToast().OfType(NotificationType.Success).WithTitle(CustomDailyRecommendStatus)
             .Dismiss().After(TimeSpan.FromSeconds(3)).Queue();
     }
@@ -139,12 +139,12 @@ public sealed partial class MobileCustomDailySettingsViewModel(
         var url = CustomDailyRecommendUrl?.Trim() ?? string.Empty;
         if (url.Length == 0)
         {
-            CustomDailyRecommendStatus = "请先填写自定义日推服务地址。";
+            CustomDailyRecommendStatus = "请先填写自定义日推服务地址。喵~";
             return;
         }
 
         IsTestingCustomDailyRecommend = true;
-        CustomDailyRecommendStatus = "正在测试连接...";
+        CustomDailyRecommendStatus = "正在测试连接...喵~";
         try
         {
             var sourceKey = CustomDailyRecommendClient.NormalizeSource(SelectedCustomDailyRecommendSource?.Key);
@@ -154,17 +154,17 @@ public sealed partial class MobileCustomDailySettingsViewModel(
             var count = response?.Songs.Count ?? 0;
             if (count == 0)
             {
-                CustomDailyRecommendStatus = $"连接成功，但返回歌曲数为 0（{response?.SubTitle ?? "请先在订阅源同步数据"}）。";
+                CustomDailyRecommendStatus = $"连接成功，但返回歌曲数为 0（{response?.SubTitle ?? "请先在订阅源同步数据喵~"}）。";
             }
             else
             {
                 var subtitle = string.IsNullOrWhiteSpace(response?.SubTitle) ? string.Empty : $"（{response.SubTitle}）";
-                CustomDailyRecommendStatus = $"连接成功：获取到 {count} 首推荐歌曲{subtitle}";
+                CustomDailyRecommendStatus = $"连接成功：获取到 {count} 首推荐歌曲{subtitle}喵~";
             }
         }
         catch (Exception ex)
         {
-            CustomDailyRecommendStatus = $"连接失败：{ex.Message}";
+            CustomDailyRecommendStatus = $"连接失败：{ex.Message}喵~";
         }
         finally
         {

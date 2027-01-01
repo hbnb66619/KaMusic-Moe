@@ -8,13 +8,13 @@ namespace KaMusic.Mobile.Controls.Core;
 public partial class MobileErrorBanner : UserControl
 {
     public static readonly StyledProperty<string> TitleProperty =
-        AvaloniaProperty.Register<MobileErrorBanner, string>(nameof(Title), "加载失败");
+        AvaloniaProperty.Register<MobileErrorBanner, string>(nameof(Title), "加载失败喵~");
 
     public static readonly StyledProperty<string?> MessageProperty =
         AvaloniaProperty.Register<MobileErrorBanner, string?>(nameof(Message));
 
     public static readonly StyledProperty<string> RetryTextProperty =
-        AvaloniaProperty.Register<MobileErrorBanner, string>(nameof(RetryText), "重试");
+        AvaloniaProperty.Register<MobileErrorBanner, string>(nameof(RetryText), "重试喵~");
 
     public static readonly StyledProperty<ICommand?> RetryCommandProperty =
         AvaloniaProperty.Register<MobileErrorBanner, ICommand?>(nameof(RetryCommand));

@@ -32,7 +32,7 @@ public sealed partial class CommentItemViewModel : ObservableObject
         SpecialId = !string.IsNullOrWhiteSpace(raw.SpecialChildId) ? raw.SpecialChildId : fallbackSpecialId;
         PoolCode = raw.PoolCode;
         UserId = raw.UserId;
-        UserName = string.IsNullOrWhiteSpace(raw.UserName) ? "匿名用户" : raw.UserName;
+        UserName = string.IsNullOrWhiteSpace(raw.UserName) ? "匿名用户喵~" : raw.UserName;
         UserPic = raw.UserPic;
         RawContent = raw.Content ?? "";
         AddTime = raw.AddTime ?? "";
@@ -109,7 +109,7 @@ public sealed partial class CommentItemViewModel : ObservableObject
     public bool IsStar { get; }
     public bool IsHot { get; }
     public bool ShowBadge => IsStar || IsHot;
-    public string BadgeText => IsStar ? "歌手说" : IsHot ? "热评" : "";
+    public string BadgeText => IsStar ? "歌手说喵~" : IsHot ? "热评喵~" : "";
     public bool IsFloorReply { get; }
     public CommentItemViewModel? RootParent { get; }
     public bool CanDelete { get; }
@@ -142,10 +142,10 @@ public sealed partial class CommentItemViewModel : ObservableObject
     public bool ShowRepliesPanel => !IsFloorReply && IsRepliesExpanded && (Replies.Count > 0 || IsLoadingReplies);
 
     public string ExpandRepliesLabel => IsLoadingReplies
-        ? "正在加载回复…"
+        ? "正在加载回复…喵~"
         : IsRepliesExpanded
-            ? "收起回复"
-            : $"展开 {Math.Max(ReplyCount, Replies.Count)} 条回复";
+            ? "收起回复喵~"
+            : $"展开 {Math.Max(ReplyCount, Replies.Count)} 条回复喵~";
 
     public static (string Body, string? QuoteAuthor, string? QuoteContent) SplitQuote(string content, bool allowQuote)
     {
@@ -169,8 +169,8 @@ public sealed partial class CommentItemViewModel : ObservableObject
         if (count < 10_000)
             return count.ToString(CultureInfo.InvariantCulture);
         if (count < 100_000)
-            return $"{count / 10_000.0:0.0}万";
-        return $"{count / 10_000}万";
+            return $"{count / 10_000.0:0.0}万喵~";
+        return $"{count / 10_000}万喵~";
     }
 
     public static string FormatBadgeCount(int count)
@@ -208,9 +208,9 @@ public sealed partial class CommentItemViewModel : ObservableObject
         var now = DateTimeOffset.Now;
         var diff = now - localTime;
         if (diff.TotalMinutes < 1 && diff.TotalSeconds >= -60)
-            return "刚刚";
+            return "刚刚喵~";
         if (diff.TotalMinutes < 60 && diff.TotalMinutes >= 1)
-            return $"{(int)diff.TotalMinutes} 分钟前";
+            return $"{(int)diff.TotalMinutes} 分钟前喵~";
         if (localTime.Date == now.Date)
             return localTime.ToString("HH:mm", CultureInfo.InvariantCulture);
         if (localTime.Year == now.Year)

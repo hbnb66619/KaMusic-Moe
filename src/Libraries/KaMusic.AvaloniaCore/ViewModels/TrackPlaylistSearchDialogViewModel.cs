@@ -30,7 +30,7 @@ public partial class TrackPlaylistSearchDialogViewModel : ObservableObject, IDis
 
         Title = song.Name;
         Artist = song.Singer;
-        Album = string.IsNullOrWhiteSpace(song.AlbumName) ? "未知专辑" : song.AlbumName;
+        Album = string.IsNullOrWhiteSpace(song.AlbumName) ? "未知专辑喵~" : song.AlbumName;
         Duration = song.DurationSeconds;
         Cover = song.Cover ?? CoverAssets.Song;
         TrackId = song.LocalTrackId;

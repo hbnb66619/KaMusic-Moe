@@ -61,10 +61,10 @@ public partial class MobileCollectionDetailView : UserControl
             if (detailError.HasDetailLoadError)
             {
                 CollectionErrorBanner.Title = string.IsNullOrWhiteSpace(detailError.DetailLoadErrorTitle)
-                    ? "歌曲列表加载失败"
+                    ? "歌曲列表加载失败喵~"
                     : detailError.DetailLoadErrorTitle;
                 CollectionErrorBanner.Message = string.IsNullOrWhiteSpace(detailError.DetailLoadErrorMessage)
-                    ? "请检查网络连接后重试"
+                    ? "请检查网络连接后重试喵~"
                     : detailError.DetailLoadErrorMessage;
                 CollectionErrorBanner.IsVisible = true;
             }
@@ -80,10 +80,10 @@ public partial class MobileCollectionDetailView : UserControl
             if (loadError.HasLoadError)
             {
                 CollectionErrorBanner.Title = string.IsNullOrWhiteSpace(loadError.LoadErrorTitle)
-                    ? "歌曲列表加载失败"
+                    ? "歌曲列表加载失败喵~"
                     : loadError.LoadErrorTitle;
                 CollectionErrorBanner.Message = string.IsNullOrWhiteSpace(loadError.LoadErrorMessage)
-                    ? "请检查网络连接后重试"
+                    ? "请检查网络连接后重试喵~"
                     : loadError.LoadErrorMessage;
                 CollectionErrorBanner.IsVisible = true;
             }
@@ -185,7 +185,7 @@ public partial class MobileCollectionDetailView : UserControl
     private void OnQueryChanged(object? sender, TextChangedEventArgs e)
     {
         Tracks.ScrollToTop();
-        Tracks.EmptyTitle = string.IsNullOrWhiteSpace(SongQuery.Text) ? "暂无歌曲" : "暂无匹配的歌曲";
+        Tracks.EmptyTitle = string.IsNullOrWhiteSpace(SongQuery.Text) ? "暂无歌曲喵~" : "暂无匹配的歌曲喵~";
     }
 
     private static IEnumerable<VelaActionSheetItem> SortActions(MobilePlaylistDetail model) =>
@@ -209,8 +209,8 @@ public partial class MobileCollectionDetailView : UserControl
         if (model.Collect is { } collect)
             actions.Add(new() { Title = model.CollectLabel, IsEnabled = collect.CanExecute(null), OnClick = () => collect.Execute(null) });
         if (model.AddFiles is { } add)
-            actions.Add(new() { Title = "添加歌曲", IsEnabled = add.CanExecute(null), OnClick = () => add.Execute(null) });
-        actions.Add(new() { Title = "批量管理", IsEnabled = Tracks.Songs?.Count > 0, Command = Tracks.ShowBatchCommand });
+            actions.Add(new() { Title = "添加歌曲喵~", IsEnabled = add.CanExecute(null), OnClick = () => add.Execute(null) });
+        actions.Add(new() { Title = "批量管理喵~", IsEnabled = Tracks.Songs?.Count > 0, Command = Tracks.ShowBatchCommand });
         Shell?.ActionSheets.ShowActionSheet(actions);
     }
 }

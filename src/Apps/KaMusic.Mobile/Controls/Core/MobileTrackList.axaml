@@ -33,14 +33,14 @@
                   Command="{Binding #Tracks.PlayAllCommand}" IsEnabled="{Binding !!#Rows.ItemCount}" AutomationProperties.Name="播放全部">
             <StackPanel Orientation="Horizontal" Spacing="7">
               <PathIcon Width="13" Height="14" Foreground="{DynamicResource VelaAccentForegroundBrush}" Data="M1 1L13 8L1 15Z" />
-              <TextBlock Text="播放全部" FontWeight="SemiBold" />
+              <TextBlock Text="播放全部喵~" FontWeight="SemiBold" />
             </StackPanel>
           </Button>
           <Button Grid.Column="1" Classes="secondary" MinHeight="44" Padding="12,8" CornerRadius="22"
                   Content="{Binding #Tracks.CollectLabel}" Command="{Binding #Tracks.CollectCommand}"
                   IsVisible="{Binding #Tracks.CollectCommand, Converter={x:Static ObjectConverters.IsNotNull}}" />
           <Button Grid.Column="2" Classes="ghost" MinHeight="44" Padding="12,8" CornerRadius="22"
-                  Content="批量" Command="{Binding #Tracks.ShowBatchCommand}" IsEnabled="{Binding !!#Rows.ItemCount}" />
+                  Content="批量喵~" Command="{Binding #Tracks.ShowBatchCommand}" IsEnabled="{Binding !!#Rows.ItemCount}" />
         </Grid>
         <StackPanel IsVisible="{Binding !#Rows.ItemCount}">
           <StackPanel x:Name="LoadingSkeletons" Margin="8,18" Spacing="14">
@@ -62,7 +62,7 @@
           </ItemsControl.ItemsPanel>
         </core:MobileSongItemsControl>
         <Button Classes="secondary" HorizontalAlignment="Stretch" CornerRadius="22" Margin="6,12" MinHeight="44"
-                Content="加载更多" Command="{Binding #Tracks.LoadMoreCommand}" IsEnabled="{Binding !#Tracks.IsLoading}">
+                Content="加载更多喵~" Command="{Binding #Tracks.LoadMoreCommand}" IsEnabled="{Binding !#Tracks.IsLoading}">
           <Button.IsVisible>
             <MultiBinding Converter="{x:Static core:MobileTrackList.CanPage}">
               <Binding Path="#Tracks.LoadedCount" />

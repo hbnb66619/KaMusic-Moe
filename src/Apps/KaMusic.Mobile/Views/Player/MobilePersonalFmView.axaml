@@ -181,7 +181,7 @@
     </Style>
   </UserControl.Styles>
   <Grid>
-    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="漫游" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
+    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="漫游喵~" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
                          UseGlassChrome="True" SurfaceMaterial="LiquidGlass" ScrollEdgeStyle="SoftBlur"
                          ScrollOffset="{Binding #TabScroll.(v:VelaMobileChrome.ScrollOffset)}">
       <v:VelaNavigationBar.TrailingContent>
@@ -234,7 +234,7 @@
                           Padding="10,6" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                       <Border Classes="signal" Classes.live="{Binding IsFmPlaying}" Width="7" Height="7" CornerRadius="4" />
-                      <TextBlock x:Name="CrateBadgeText" Text="私人漫游" FontSize="12" FontWeight="SemiBold"
+                      <TextBlock x:Name="CrateBadgeText" Text="私人漫游喵~" FontSize="12" FontWeight="SemiBold"
                                  Foreground="{DynamicResource CratePrimaryTextBrush}" />
                     </StackPanel>
                   </Border>
@@ -263,7 +263,7 @@
                           MinHeight="{DynamicResource VelaMobileTouchTargetMin}" MinWidth="{DynamicResource VelaMobileTouchTargetMin}"
                           VerticalAlignment="Center" Click="OnNextCrateTrack" IsVisible="False"
                           AutomationProperties.Name="切到下一首">
-                    <TextBlock Text="下一首正在靠近  ›" FontSize="11.5" FontWeight="Medium"
+                    <TextBlock Text="下一首正在靠近喵~›" FontSize="11.5" FontWeight="Medium"
                                Foreground="{DynamicResource CrateGoldInkBrush}" />
                   </Button>
                 </Grid>
@@ -409,7 +409,7 @@
 
                 <!-- Unified Single-Row Symmetric Transport Bar -->
                 <Grid x:Name="FmStateBar" Margin="0,6,0,2">
-                  <Button Classes="primary" Content="登录并开启漫游" Height="44" CornerRadius="22" HorizontalAlignment="Stretch"
+                  <Button Classes="primary" Content="登录并开启漫游喵~" Height="44" CornerRadius="22" HorizontalAlignment="Stretch"
                           IsVisible="{Binding ShowFmLoginState}"
                           Command="{Binding $parent[views:MobileMainView].Shell.Profile.OpenLoginCommand}" />
                   <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Height="44">
@@ -420,12 +420,12 @@
                       </MultiBinding>
                     </StackPanel.IsVisible>
                     <v:VelaSpinnerRing Width="18" Height="18" Foreground="{DynamicResource CratePrimaryTextBrush}" IsActive="{Binding IsFmLoading}" />
-                    <TextBlock Text="正在准备你的漫游列表…" Foreground="{DynamicResource CratePrimaryTextBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="正在准备你的漫游列表…喵~" Foreground="{DynamicResource CratePrimaryTextBrush}" VerticalAlignment="Center" />
                   </StackPanel>
                   <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" IsVisible="{Binding ShowFmEmptyState}">
                     <TextBlock Text="{Binding FmEmptyText}" Foreground="{DynamicResource CrateSecondaryTextBrush}"
                                FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" />
-                    <Button Grid.Column="1" Classes="ghost crate-pill" Content="重新获取" Command="{Binding RefreshPersonalFmCommand}" />
+                    <Button Grid.Column="1" Classes="ghost crate-pill" Content="重新获取喵~" Command="{Binding RefreshPersonalFmCommand}" />
                   </Grid>
                   <Grid IsEnabled="{Binding !IsFmLoading}">
                     <Grid.IsVisible>
@@ -435,7 +435,7 @@
                       </MultiBinding>
                     </Grid.IsVisible>
                     <Button Classes="primary" Height="44" CornerRadius="22" HorizontalAlignment="Stretch"
-                            IsVisible="{Binding !IsFmActive}" Command="{Binding PlayPersonalFmCommand}" Content="开启漫游" />
+                            IsVisible="{Binding !IsFmActive}" Command="{Binding PlayPersonalFmCommand}" Content="开启漫游喵~" />
                     <!-- Classic 5-Button Centered Symmetric Transport: Dislike · Prev · (Play/Pause) · Next · Like -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
                                 Spacing="12" IsVisible="{Binding IsFmActive}">
@@ -505,7 +505,7 @@
                 </MultiBinding>
               </v:VelaSkeleton.IsVisible>
             </v:VelaSkeleton>
-            <Button Classes="secondary touch" HorizontalAlignment="Stretch" Content="重新加载推荐频道"
+            <Button Classes="secondary touch" HorizontalAlignment="Stretch" Content="重新加载推荐频道喵~"
                     IsVisible="{Binding ShowTopCardsEmpty}" Command="{Binding RetryTopCardsCommand}" />
 
             <!-- Unified Single Track Stream Card (morphs cleanly between Personal Roam Queue & Selected Channel) -->
@@ -519,10 +519,10 @@
                             x:DataType="vm:DailyRecommendViewModel">
                   <Grid ColumnDefinitions="*,Auto" Margin="2,0,2,2">
                     <StackPanel Spacing="2" VerticalAlignment="Center">
-                      <TextBlock Classes="section" Text="即将播放" FontSize="17" />
-                      <TextBlock Classes="byline" FontSize="11.5" Text="根据漫游口味持续推荐 · 点选即播" />
+                      <TextBlock Classes="section" Text="即将播放喵~" FontSize="17" />
+                      <TextBlock Classes="byline" FontSize="11.5" Text="根据漫游口味持续推荐 · 点选即播喵~" />
                     </StackPanel>
-                    <Button Grid.Column="1" Classes="ghost crate-pill" Content="换一批"
+                    <Button Grid.Column="1" Classes="ghost crate-pill" Content="换一批喵~"
                             IsVisible="{Binding CanUsePersonalFm}" IsEnabled="{Binding !IsFmLoading}"
                             Command="{Binding RefreshPersonalFmCommand}" AutomationProperties.Name="换一批待播曲目" />
                   </Grid>
@@ -548,8 +548,8 @@
                   <!-- Compact prompt when personal queue is empty (never leaves an empty box) -->
                   <Grid x:Name="PersonalEmptyPrompt" ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="2,6,2,6" IsVisible="False">
                     <TextBlock x:Name="PersonalEmptyHint" Classes="byline" FontSize="12.5" TextWrapping="Wrap" VerticalAlignment="Center"
-                               Text="登录后查看私人漫游待播流，或先听精选频道" />
-                    <Button x:Name="JumpFirstChannelButton" Grid.Column="1" Classes="ghost crate-pill" Content="去听精选 ›"
+                               Text="登录后查看私人漫游待播流，或先听精选频道喵~" />
+                    <Button x:Name="JumpFirstChannelButton" Grid.Column="1" Classes="ghost crate-pill" Content="去听精选喵~›"
                             Click="OnJumpToFirstChannel" IsVisible="False" AutomationProperties.Name="切换到第一个精选频道" />
                   </Grid>
                 </StackPanel>
@@ -574,7 +574,7 @@
                         <TextBlock Classes="track" Text="{Binding ActiveTopCard?.Title}" FontSize="16.5" FontWeight="Bold" />
                         <TextBlock Classes="byline track" Text="{Binding ActiveTopCard, Converter={x:Static local:MobilePersonalFmView.ChannelCaption}}" />
                       </StackPanel>
-                      <Button Grid.Column="2" Classes="ghost more" Content="全部 ›" Padding="8,0"
+                      <Button Grid.Column="2" Classes="ghost more" Content="全部喵~›" Padding="8,0"
                               Command="{Binding OpenActiveTopCardCommand}" IsVisible="{Binding HasActiveTopCard}"
                               AutomationProperties.Name="查看全部频道歌曲" />
                       <Button Grid.Column="3" Classes="primary player-icon" AutomationProperties.Name="播放当前频道"

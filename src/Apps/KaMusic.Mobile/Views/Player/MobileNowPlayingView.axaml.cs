@@ -80,6 +80,7 @@ public partial class MobileNowPlayingView : UserControl
             _gestureHost.AddHandler(PointerMovedEvent, OnPageMove, RoutingStrategies.Tunnel);
             MobileBackgroundLifecycle.SuspendedChanged += OnBackgroundSuspendedChanged;
             MobileBackgroundLifecycle.MemoryTrimRequested += OnMemoryTrimRequested;
+            HookListenTogether();
             SetModel(DataContext as NowPlayingViewModel);
         };
         DetachedFromVisualTree += (_, _) =>
@@ -88,6 +89,7 @@ public partial class MobileNowPlayingView : UserControl
             MobileBackgroundLifecycle.MemoryTrimRequested -= OnMemoryTrimRequested;
             _gestureHost?.RemoveHandler(PointerMovedEvent, OnPageMove);
             _gestureHost = null;
+            UnhookListenTogether();
             SetModel(null);
         };
         DataContextChanged += (_, _) =>
@@ -458,16 +460,16 @@ public partial class MobileNowPlayingView : UserControl
         [
             new VelaActionSheetItem
             {
-                Title = settings.Surround ? "关闭空间音效" : "开启空间音效",
-                Subtitle = "LiveHouse 声场",
+                Title = settings.Surround ? "关闭空间音效喵~" : "开启空间音效喵~",
+                Subtitle = "LiveHouse 声场喵~",
                 OnClick = () => settings.Surround = !settings.Surround
             },
             .. AudioOutputSettings.ChannelActions(settings),
             new VelaActionSheetItem
             {
-                Title = "10 段均衡器", Icon = PlayerIcons.Equalizer, Command = shell.Profile.OpenEqualizerCommand
+                Title = "10 段均衡器喵~", Icon = PlayerIcons.Equalizer, Command = shell.Profile.OpenEqualizerCommand
             }
-        ], Header("空间音效与多声道适配"));
+        ], Header("空间音效与多声道适配喵~"));
     }
 
     private void OnSpeedClick(object? sender, RoutedEventArgs e)
@@ -480,7 +482,7 @@ public partial class MobileNowPlayingView : UserControl
             Title = speed,
             Icon = speed == player.PlaybackSpeedSelection ? PlayerIcons.Check : null,
             OnClick = () => player.SetPlaybackSpeedOptionCommand.Execute(speed)
-        }), Header("播放速度"));
+        }), Header("播放速度喵~"));
     }
 
     private void OnQualityClick(object? sender, RoutedEventArgs e)
@@ -494,7 +496,58 @@ public partial class MobileNowPlayingView : UserControl
             Title = (string)converter.Convert(quality, typeof(string), null, CultureInfo.CurrentCulture),
             Icon = quality == player.MusicQuality ? PlayerIcons.Check : null,
             OnClick = () => player.QualitySelection = quality
-        }), Header("播放音质"));
+        }), Header("播放音质喵~"));
+    }
+
+    private KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService? _listenTogether;
+
+    private void HookListenTogether()
+    {
+        var service = this.FindAncestorOfType<MobileMainView>()?.Shell.ListenTogether;
+        if (ReferenceEquals(_listenTogether, service))
+        {
+            UpdateListenTogetherVisual();
+            return;
+        }
+
+        if (_listenTogether is not null)
+            _listenTogether.Changed -= UpdateListenTogetherVisual;
+        _listenTogether = service;
+        if (service is not null)
+            service.Changed += UpdateListenTogetherVisual;
+        UpdateListenTogetherVisual();
+    }
+
+    private void UnhookListenTogether()
+    {
+        if (_listenTogether is not null)
+            _listenTogether.Changed -= UpdateListenTogetherVisual;
+        _listenTogether = null;
+    }
+
+    private void UpdateListenTogetherVisual()
+    {
+        var active = _listenTogether?.IsInRoom == true;
+        ListenTogetherButton.Classes.Set("inroom", active);
+        ListenTogetherLabel.IsVisible = active;
+    }
+
+    private void OnListenTogetherClick(object? sender, RoutedEventArgs e)
+    {
+        if (this.FindAncestorOfType<MobileMainView>()?.Shell is not { } shell)
+            return;
+
+        var sheet = new MobileListenTogetherSheet
+        {
+            Service = shell.ListenTogether,
+            DefaultNickname = shell.Profile.UserName
+        };
+        shell.ActionSheets.ShowSheet(
+            sheet,
+            new VelaBottomSheetOptions
+            {
+                Detents = [VelaSheetDetent.Fraction(0.78), VelaSheetDetent.Fraction(0.94)]
+            });
     }
 
     private void OnSleepClick(object? sender, RoutedEventArgs e)
@@ -505,11 +558,11 @@ public partial class MobileNowPlayingView : UserControl
         int[] minutes = [15, 30, 45, 60, 90];
         var options = minutes.Select(duration => new VelaActionSheetItem
         {
-            Title = $"{duration} 分钟后", OnClick = () => timer.Schedule(TimeSpan.FromMinutes(duration))
+            Title = $"{duration} 分钟后喵~", OnClick = () => timer.Schedule(TimeSpan.FromMinutes(duration))
         }).ToList();
         if (timer.IsScheduled)
-            options.Add(new VelaActionSheetItem { Title = "关闭定时", OnClick = timer.Cancel });
-        Sheets?.ShowActionSheet(options, Header(timer.IsScheduled ? $"将在 {timer.Deadline:HH:mm} 暂停" : "定时暂停"));
+            options.Add(new VelaActionSheetItem { Title = "关闭定时喵~", OnClick = timer.Cancel });
+        Sheets?.ShowActionSheet(options, Header(timer.IsScheduled ? $"将在 {timer.Deadline:HH:mm} 暂停喵~" : "定时暂停喵~"));
     }
 
     private static TextBlock Header(string title) => new() { Text = title, FontSize = 18 };

@@ -148,7 +148,7 @@
     </Style>
   </UserControl.Styles>
   <Grid>
-    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="发现" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
+    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="发现喵~" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
                          UseGlassChrome="True" SurfaceMaterial="LiquidGlass" ScrollEdgeStyle="SoftBlur"
                          ScrollOffset="{Binding #TabScroll.(v:VelaMobileChrome.ScrollOffset)}">
       <v:VelaNavigationBar.TrailingContent>
@@ -172,7 +172,7 @@
           <!-- 1. Asymmetric 2:1 Luminous Record Store Hero (+ top inline error banner) -->
           <StackPanel Spacing="16">
             <core:MobileErrorBanner x:Name="DiscoverErrorBanner" IsVisible="{Binding HasLoadError}"
-                                    Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试"
+                                    Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试喵~"
                                     RetryCommand="{Binding RefreshDiscoveryCommand}"
                                     RetryClicked="OnErrorBannerRetry" />
             <StackPanel x:Name="ForYou" Spacing="16" DataContext="{Binding $parent[views:MobileMainView].Shell.DailyRecommend}"
@@ -208,7 +208,7 @@
                         <Border CornerRadius="10" Padding="8,2.5" HorizontalAlignment="Left"
                                 Background="{DynamicResource DailySourcePillBg}"
                                 BorderBrush="{DynamicResource DailySourcePillBorder}" BorderThickness="1">
-                          <TextBlock x:Name="DailySourceLabel" Text="今日精选" FontSize="10" FontWeight="Medium"
+                          <TextBlock x:Name="DailySourceLabel" Text="今日精选喵~" FontSize="10" FontWeight="Medium"
                                      Foreground="#F0FFFFFF" VerticalAlignment="Center" />
                         </Border>
                       </StackPanel>
@@ -252,7 +252,7 @@
 
                       <!-- Bottom-left title + count/subtitle -->
                       <StackPanel Margin="14,0,56,14" Spacing="3" VerticalAlignment="Bottom">
-                        <TextBlock Text="每日推荐" Foreground="White" FontSize="20" FontWeight="Bold" />
+                        <TextBlock Text="每日推荐喵~" Foreground="White" FontSize="20" FontWeight="Bold" />
                         <TextBlock Classes="byline" Foreground="#E2FFFFFF" FontSize="12" IsVisible="{Binding !!Songs.Count}"
                                    Text="{Binding Songs.Count, StringFormat='今日为你精选 · {0} 首'}" />
                         <TextBlock Classes="byline" Foreground="#E2FFFFFF" FontSize="12" IsVisible="{Binding !Songs.Count}"
@@ -335,11 +335,11 @@
 
           <!-- 2. Curated Playlists: 1:1 Record-Sleeve Showcase (1 Big + 2 Compact) -->
           <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Classes="section" Text="推荐歌单" />
+            <TextBlock Classes="section" Text="推荐歌单喵~" />
             <v:VelaSegmentedControl Grid.Column="1" AutoScrollToSelectedItem="False"
                                     Background="{DynamicResource MobileAmbientPillBrush}"
                                     SelectedIndex="{Binding SelectedPlaylistChannelIndex, Mode=TwoWay}">
-              <v:VelaSegmentedItem Content="精选" />
+              <v:VelaSegmentedItem Content="精选喵~" />
               <v:VelaSegmentedItem Content="Hi-Res" />
             </v:VelaSegmentedControl>
           </Grid>
@@ -464,13 +464,13 @@
           </Border>
 
           <core:MobileErrorBanner x:Name="PlaylistsErrorBanner" IsVisible="{Binding ShowPlaylistsEmpty}"
-                                  Title="推荐歌单加载失败" Message="请检查网络后重试" RetryText="重试"
+                                  Title="推荐歌单加载失败喵~" Message="请检查网络后重试喵~" RetryText="重试喵~"
                                   RetryCommand="{Binding RetryPlaylistsCommand}" />
 
           <!-- 3. Rankings: Asymmetric 1-Big + 2-Small Bento + Extra Ranks Shelf -->
           <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Text="排行榜" Classes="section" />
-            <Button Grid.Column="1" Classes="ghost more" Content="全部榜单  ›" Command="{Binding OpenRanksPageCommand}" />
+            <TextBlock Text="排行榜喵~" Classes="section" />
+            <Button Grid.Column="1" Classes="ghost more" Content="全部榜单喵~›" Command="{Binding OpenRanksPageCommand}" />
           </Grid>
           <v:VelaSkeleton Height="156" CornerRadius="22" IsLoading="{Binding $self.IsVisible}">
             <v:VelaSkeleton.IsVisible>
@@ -492,7 +492,7 @@
                              VerticalAlignment="Center" />
                   <Border x:Name="RankUpdateBadge" Grid.Column="1" CornerRadius="9" Padding="7,2"
                           Background="{DynamicResource VelaAccentSubtleBrush}" VerticalAlignment="Center">
-                    <TextBlock x:Name="RankUpdateLabel" Text="今日更新" FontSize="10" FontWeight="SemiBold"
+                    <TextBlock x:Name="RankUpdateLabel" Text="今日更新喵~" FontSize="10" FontWeight="SemiBold"
                                Foreground="{DynamicResource VelaAccentStrongBrush}" />
                   </Border>
                 </Grid>
@@ -574,7 +574,7 @@
             </ItemsControl>
           </ScrollViewer>
           <core:MobileErrorBanner x:Name="RanksErrorBanner" IsVisible="{Binding ShowRanksEmpty}"
-                                  Title="排行榜加载失败" Message="请检查网络后重试" RetryText="重试"
+                                  Title="排行榜加载失败喵~" Message="请检查网络后重试喵~" RetryText="重试喵~"
                                   RetryCommand="{Binding RetryRanksCommand}" />
 
           <!-- 4. Today's Curated Spotlight + Compact Rows -->
@@ -584,8 +584,8 @@
             <StackPanel Spacing="4">
               <Grid ColumnDefinitions="Auto,44,*,Auto" Margin="4,0,0,2">
                 <StackPanel VerticalAlignment="Center" Spacing="1">
-                  <TextBlock Classes="section" Text="今日精选" FontSize="18" />
-                  <TextBlock Classes="byline" FontSize="11.5" Text="适合现在播放" />
+                  <TextBlock Classes="section" Text="今日精选喵~" FontSize="18" />
+                  <TextBlock Classes="byline" FontSize="11.5" Text="适合现在播放喵~" />
                 </StackPanel>
                 <Button x:Name="PlayAll" Grid.Column="1" Classes="ghost tile round" Command="{Binding PlaySongCommand}"
                         CommandParameter="{Binding #DailyArtwork.DataContext}" AutomationProperties.Name="播放全部">
@@ -594,7 +594,7 @@
                               Foreground="{DynamicResource VelaAccentForegroundBrush}" />
                   </Border>
                 </Button>
-                <Button x:Name="AllDaily" Grid.Column="3" Classes="ghost more" Content="全部  ›"
+                <Button x:Name="AllDaily" Grid.Column="3" Classes="ghost more" Content="全部喵~›"
                         Command="{Binding $parent[views:MobileMainView].Shell.OpenDailyRecommendCommand}" />
               </Grid>
 
@@ -647,7 +647,7 @@
 
           <!-- 5. More Curated Playlists Virtualized Shelf (Items 4..N, strict 1:1 covers) -->
           <StackPanel x:Name="MorePlaylistsShelf" Spacing="12" IsVisible="False">
-            <TextBlock Classes="section" Text="更多精选歌单" />
+            <TextBlock Classes="section" Text="更多精选歌单喵~" />
             <ScrollViewer Classes="shelf" Height="194">
               <ItemsControl x:Name="MorePlaylists" Classes="covers">
                 <ItemsControl.ItemTemplate>
@@ -674,7 +674,7 @@
             </v:VelaSkeleton.IsVisible>
           </v:VelaSkeleton>
           <StackPanel Spacing="12" IsVisible="{Binding !!#Albums.ItemCount}">
-            <TextBlock Classes="section" Text="推荐专辑" />
+            <TextBlock Classes="section" Text="推荐专辑喵~" />
             <ScrollViewer Classes="shelf" Height="194">
               <ItemsControl x:Name="Albums" Classes="covers">
                 <ItemsControl.ItemTemplate>
@@ -691,8 +691,8 @@
 
           <!-- 6. Explore Themes (Editorial Cover-Dot Pills) -->
           <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Classes="section" Text="探索主题" />
-            <Button Grid.Column="1" Classes="ghost more" Content="全部主题  ›" Command="{Binding OpenPlaylistTagsCommand}" />
+            <TextBlock Classes="section" Text="探索主题喵~" />
+            <Button Grid.Column="1" Classes="ghost more" Content="全部主题喵~›" Command="{Binding OpenPlaylistTagsCommand}" />
           </Grid>
           <ScrollViewer Classes="shelf" IsVisible="{Binding !!TopCards.Count}">
             <ItemsControl Classes="shelf" ItemsSource="{Binding TopCards}">
@@ -712,7 +712,7 @@
             </ItemsControl>
           </ScrollViewer>
           <core:MobileErrorBanner x:Name="TopCardsErrorBanner" IsVisible="{Binding ShowTopCardsEmpty}"
-                                  Title="探索主题加载失败" Message="请检查网络后重试" RetryText="重试"
+                                  Title="探索主题加载失败喵~" Message="请检查网络后重试喵~" RetryText="重试喵~"
                                   RetryCommand="{Binding RetryTopCardsCommand}" />
         </StackPanel>
       </ScrollViewer>

@@ -30,9 +30,9 @@
             <v:VelaSkeleton Grid.Column="1" Height="156" IsLoading="{Binding IsLoading}" CornerRadius="16" />
           </Grid>
           <StackPanel IsVisible="{Binding !IsLoading}">
-            <v:VelaEmptyState Title="暂无主题歌单" Description="试试其他标签或下拉刷新" IsVisible="{Binding !Playlists.Count}">
+            <v:VelaEmptyState Title="暂无主题歌单喵~" Description="试试其他标签或下拉刷新喵~" IsVisible="{Binding !Playlists.Count}">
               <v:VelaEmptyState.ActionContent>
-                <Button Classes="secondary touch" Content="重新加载" Command="{Binding LoadTagsCommand}" />
+                <Button Classes="secondary touch" Content="重新加载喵~" Command="{Binding LoadTagsCommand}" />
               </v:VelaEmptyState.ActionContent>
             </v:VelaEmptyState>
             <ItemsControl x:Name="Cards" Classes="tiles">
@@ -45,7 +45,7 @@
               </ItemsControl.ItemTemplate>
             </ItemsControl>
             <Button x:Name="More" Margin="6,8" Classes="secondary touch" HorizontalAlignment="Stretch"
-                    Content="加载更多歌单" Click="ShowMore" />
+                    Content="加载更多歌单喵~" Click="ShowMore" />
           </StackPanel>
         </StackPanel>
       </ScrollViewer>

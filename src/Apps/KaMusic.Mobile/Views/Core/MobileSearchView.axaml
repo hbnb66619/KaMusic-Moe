@@ -13,7 +13,7 @@
     <StackPanel Margin="16,8,16,4" Spacing="12">
       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
         <TextBox x:Name="Keyword" Text="{Binding SearchKeyword, Mode=TwoWay}" CornerRadius="24" MinHeight="48"
-                 PlaceholderText="歌曲、歌单、专辑或歌手" AutomationProperties.Name="搜索关键词"
+                 PlaceholderText="歌曲、歌单、专辑或歌手喵~" AutomationProperties.Name="搜索关键词"
                  text:TextInputOptions.ContentType="Search" text:TextInputOptions.ReturnKeyType="Search">
           <TextBox.KeyBindings>
             <KeyBinding Gesture="Enter" Command="{Binding SearchCommand}" />
@@ -25,16 +25,16 @@
             </Button>
           </TextBox.InnerRightContent>
         </TextBox>
-        <Button Grid.Column="1" Classes="primary touch" Content="搜索" Height="48" Command="{Binding SearchCommand}" />
+        <Button Grid.Column="1" Classes="primary touch" Content="搜索喵~" Height="48" Command="{Binding SearchCommand}" />
       </Grid>
       <v:VelaSegmentedControl Classes="tabs" x:Name="SearchTabs" SelectedIndex="{Binding SelectedSearchTypeIndex, Mode=TwoWay}">
-        <v:VelaSegmentedItem Content="单曲" />
-        <v:VelaSegmentedItem Content="歌单" />
-        <v:VelaSegmentedItem Content="专辑" />
-        <v:VelaSegmentedItem Content="歌手" />
+        <v:VelaSegmentedItem Content="单曲喵~" />
+        <v:VelaSegmentedItem Content="歌单喵~" />
+        <v:VelaSegmentedItem Content="专辑喵~" />
+        <v:VelaSegmentedItem Content="歌手喵~" />
       </v:VelaSegmentedControl>
       <core:MobileErrorBanner x:Name="SearchErrorBanner" IsVisible="{Binding HasLoadError}"
-                              Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试"
+                              Title="{Binding LoadErrorTitle}" Message="{Binding LoadErrorMessage}" RetryText="重试喵~"
                               RetryCommand="{Binding SearchCommand}"
                               RetryClicked="OnErrorBannerRetry" />
       <TextBlock Classes="byline" Text="{Binding ResultSummary}" IsVisible="{Binding HasSearched}" />
@@ -45,14 +45,14 @@
         <v:VelaSkeleton Height="52" CornerRadius="12" IsLoading="{Binding IsSearching}" />
         <v:VelaSkeleton Height="52" CornerRadius="12" IsLoading="{Binding IsSearching}" />
       </StackPanel>
-      <v:VelaEmptyState IsVisible="{Binding IsCurrentResultEmpty}" Title="没有找到匹配的结果" Description="试试其他关键词、切换分类或重新搜索">
+      <v:VelaEmptyState IsVisible="{Binding IsCurrentResultEmpty}" Title="没有找到匹配的结果喵~" Description="试试其他关键词、切换分类或重新搜索喵~">
         <v:VelaEmptyState.ActionContent>
           <Button Classes="secondary touch" MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
-                  Content="重新搜索" Command="{Binding SearchCommand}" />
+                  Content="重新搜索喵~" Command="{Binding SearchCommand}" />
         </v:VelaEmptyState.ActionContent>
       </v:VelaEmptyState>
       <Grid IsVisible="{Binding ShowInitialPrompt}" IsHitTestVisible="False">
-        <v:VelaEmptyState IsVisible="{Binding !Songs.Count}" Title="想听什么？" Description="输入歌名、歌手或专辑，开始搜索" />
+        <v:VelaEmptyState IsVisible="{Binding !Songs.Count}" Title="想听什么？喵~" Description="输入歌名、歌手或专辑，开始搜索喵~" />
       </Grid>
       <Grid IsVisible="{Binding IsSongType}">
         <core:MobileTrackList Classes="results" Songs="{Binding Songs}" IsVisible="{Binding !!Songs.Count}" />

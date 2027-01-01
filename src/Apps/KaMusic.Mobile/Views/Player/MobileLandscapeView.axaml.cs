@@ -180,7 +180,7 @@ public partial class MobileLandscapeView : UserControl
             var ink = ThemeSettingsStore.GetInt(KomaPlayback.KomaThemeId, KomaPlayback.KomaColorModeKey, 0, 0, 1) == 1;
             choices.Add(new VelaActionSheetItem
             {
-                Title = ink ? "切换到纸白版画" : "切换到暗墨版画",
+                Title = ink ? "切换到纸白版画喵~" : "切换到暗墨版画喵~",
                 OnClick = () => ThemeSettingsStore.SetInt(KomaPlayback.KomaThemeId, KomaPlayback.KomaColorModeKey, ink ? 0 : 1)
             });
         }
@@ -189,7 +189,7 @@ public partial class MobileLandscapeView : UserControl
             var latent = model.IsLatentMaterialBackground;
             choices.Add(new VelaActionSheetItem
             {
-                Title = latent ? "切换到模糊封面" : "切换到动态材质",
+                Title = latent ? "切换到模糊封面喵~" : "切换到动态材质喵~",
                 OnClick = () => model.FoliaBackgroundModeIndex = latent ? 1 : 0
             });
         }

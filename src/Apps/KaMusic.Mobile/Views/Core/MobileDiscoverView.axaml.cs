@@ -16,7 +16,7 @@ namespace KaMusic.Mobile.Views.Core;
 
 public partial class MobileDiscoverView : UserControl
 {
-    private static readonly string[] ChineseWeekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    private static readonly string[] ChineseWeekdays = ["周日喵~", "周一喵~", "周二喵~", "周三喵~", "周四喵~", "周五喵~", "周六喵~"];
 
     // AvaloniaCore uses bundled placeholder covers for missing artwork. Let the feature gradients show instead.
     public static readonly IValueConverter HeroArtwork = new FuncValueConverter<string?, string?>(cover =>
@@ -105,7 +105,7 @@ public partial class MobileDiscoverView : UserControl
     {
         DailySourceLabel.Text = daily.IsCustomDailySourceEnabled
             ? DailyRecommendSourceOption.Find(daily.SelectedDailySource).DisplayName
-            : "今日精选";
+            : "今日精选喵~";
     }
 
     private void ShowDailyPreview(DailyRecommendViewModel model)
@@ -212,8 +212,8 @@ public partial class MobileDiscoverView : UserControl
             Log.Warning(ex, "打开首页电台或心动模式失败");
             view?.Shell.ToastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("启动心动模式失败")
-                .WithContent(string.IsNullOrWhiteSpace(ex.Message) ? "请稍后重试" : ex.Message)
+                .WithTitle("启动心动模式失败喵~")
+                .WithContent(string.IsNullOrWhiteSpace(ex.Message) ? "请稍后重试喵~" : ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
         }

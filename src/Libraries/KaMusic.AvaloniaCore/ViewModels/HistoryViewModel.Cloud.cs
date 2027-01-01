@@ -53,7 +53,7 @@ public partial class HistoryViewModel
     public partial bool IsUploadingLocalToCloud { get; set; }
 
     [ObservableProperty]
-    public partial string CloudUploadButtonText { get; set; } = "同步本地到云端";
+    public partial string CloudUploadButtonText { get; set; } = "同步本地到云端喵~";
 
     public bool HasCloudGrade => !string.IsNullOrWhiteSpace(CloudGradeBadgeText);
 
@@ -152,18 +152,18 @@ public partial class HistoryViewModel
             return;
 
         IsUploadingLocalToCloud = true;
-        CloudUploadButtonText = "正在统计本地记录…";
+        CloudUploadButtonText = "正在统计本地记录…喵~";
         try
         {
             var snapshot = await _historyService.GetCloudUploadSnapshotAsync();
             if (snapshot.Uploadable.Count == 0 && snapshot.ResolvableByHash.Count == 0)
             {
                 var emptyMsg = snapshot.SkippedSongCount > 0
-                    ? $"本地 {snapshot.SkippedSongCount} 首记录均为本地/云盘/无 Hash 曲目，无可上传的酷狗在线歌曲。"
-                    : "本地暂无可同步到云端的在线播放记录。";
+                    ? $"本地 {snapshot.SkippedSongCount} 首记录均为本地/云盘/无 Hash 曲目，无可上传的酷狗在线歌曲。喵~"
+                    : "本地暂无可同步到云端的在线播放记录。喵~";
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Information)
-                    .WithTitle("无需补传")
+                    .WithTitle("无需补传喵~")
                     .WithContent(emptyMsg)
                     .Dismiss().After(TimeSpan.FromSeconds(4))
                     .Queue();
@@ -178,11 +178,11 @@ public partial class HistoryViewModel
                     Dispatcher.UIThread.Post(() => CloudUploadButtonText = stageText);
                 });
 
-            var summaryParts = new List<string>(3) { $"已同步 {result.UploadedCount} 首" };
+            var summaryParts = new List<string>(3) { $"已同步 {result.UploadedCount} 首喵~" };
             if (result.FailedCount > 0)
-                summaryParts.Add($"失败 {result.FailedCount} 首");
+                summaryParts.Add($"失败 {result.FailedCount} 首喵~");
             if (result.SkippedCount > 0)
-                summaryParts.Add($"跳过 {result.SkippedCount} 首非在线/无 ID 曲目");
+                summaryParts.Add($"跳过 {result.SkippedCount} 首非在线/无 ID 曲目喵~");
 
             var toastType = result.FailedCount == 0
                 ? NotificationType.Success
@@ -192,7 +192,7 @@ public partial class HistoryViewModel
 
             _toastManager.CreateToast()
                 .OfType(toastType)
-                .WithTitle(result.FailedCount == 0 ? "云端记录同步完成" : "云端记录同步结束")
+                .WithTitle(result.FailedCount == 0 ? "云端记录同步完成喵~" : "云端记录同步结束喵~")
                 .WithContent(string.Join("，", summaryParts))
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Queue();
@@ -205,15 +205,15 @@ public partial class HistoryViewModel
             _logger.LogWarning(ex, "批量补传本地记录到云端失败。");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("同步本地记录失败")
-                .WithContent("请检查网络连接后重试。")
+                .WithTitle("同步本地记录失败喵~")
+                .WithContent("请检查网络连接后重试。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
         }
         finally
         {
             IsUploadingLocalToCloud = false;
-            CloudUploadButtonText = "同步本地到云端";
+            CloudUploadButtonText = "同步本地到云端喵~";
         }
     }
 
@@ -224,22 +224,22 @@ public partial class HistoryViewModel
 
         if (!IsCloudLoggedIn)
         {
-            CloudStatusText = "登录后自动与酷狗概念版同步多端播放历史";
+            CloudStatusText = "登录后自动与酷狗概念版同步多端播放历史喵~";
             return;
         }
 
         if (state.IsSyncing)
         {
             CloudStatusText = state.Records.Count > 0
-                ? $"正在同步酷狗云端历史（已缓存 {state.Records.Count} 首）…"
-                : "正在同步酷狗云端历史…";
+                ? $"正在同步酷狗云端历史（已缓存 {state.Records.Count} 首）…喵~"
+                : "正在同步酷狗云端历史…喵~";
             return;
         }
 
         if (!string.IsNullOrWhiteSpace(state.LastError))
         {
             CloudStatusText = state.Records.Count > 0
-                ? $"云端同步异常（展示缓存 {state.Records.Count} 首）：{state.LastError}"
+                ? $"云端同步异常（展示缓存 {state.Records.Count} 首）：{state.LastError}喵~"
                 : state.LastError;
             return;
         }
@@ -247,15 +247,15 @@ public partial class HistoryViewModel
         if (state.Records.Count > 0)
         {
             var timeSuffix = state.LastSyncedAt.HasValue
-                ? $" · {state.LastSyncedAt.Value.ToLocalTime():HH:mm} 更新"
+                ? $" · {state.LastSyncedAt.Value.ToLocalTime():HH:mm} 更新喵~"
                 : state.IsFromCache
-                    ? " · 本地缓存"
+                    ? " · 本地缓存喵~"
                     : "";
-            CloudStatusText = $"已同步 {state.Records.Count} 首云端历史{timeSuffix}";
+            CloudStatusText = $"已同步 {state.Records.Count} 首云端历史{timeSuffix}喵~";
         }
         else
         {
-            CloudStatusText = "酷狗云端多端历史已开启 · 起播在线歌曲自动同步";
+            CloudStatusText = "酷狗云端多端历史已开启 · 起播在线歌曲自动同步喵~";
         }
     }
 
@@ -273,20 +273,20 @@ public partial class HistoryViewModel
 
         CloudGradeBadgeText = (grade.Grade, durationText) switch
         {
-            ( > 0 and var level, { Length: > 0 }) => $"Lv.{level} · 云端 {durationText}",
+            ( > 0 and var level, { Length: > 0 }) => $"Lv.{level} · 云端 {durationText}喵~",
             ( > 0 and var level, _) => $"Lv.{level}",
-            (_, { Length: > 0 }) => $"云端累计 {durationText}",
+            (_, { Length: > 0 }) => $"云端累计 {durationText}喵~",
             _ => ""
         };
 
         var tooltipParts = new List<string>(3);
         if (grade.Grade is > 0)
-            tooltipParts.Add($"酷狗听歌等级 Lv.{grade.Grade}");
+            tooltipParts.Add($"酷狗听歌等级 Lv.{grade.Grade}喵~");
         if (totalSeconds > 0)
-            tooltipParts.Add($"云端累计听歌 {durationText}");
+            tooltipParts.Add($"云端累计听歌 {durationText}喵~");
         if (grade.CurrentPoint is >= 0 && grade.NextGradePoint is > 0)
-            tooltipParts.Add($"积分 {grade.CurrentPoint}/{grade.NextGradePoint}");
-        tooltipParts.Add("在线播放每满 60 秒自动同步");
+            tooltipParts.Add($"积分 {grade.CurrentPoint}/{grade.NextGradePoint}喵~");
+        tooltipParts.Add("在线播放每满 60 秒自动同步喵~");
         CloudGradeTooltip = string.Join(" · ", tooltipParts);
     }
 }

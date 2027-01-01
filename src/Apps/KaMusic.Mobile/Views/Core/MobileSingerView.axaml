@@ -60,11 +60,11 @@
               <UniformGrid x:Name="Pills" Rows="1" Columns="2" Height="44" Margin="13,0,13,20">
                 <Button x:Name="Shuffle" Classes="ghost tile pill" Command="{Binding #Tracks.ShuffleCommand}" AutomationProperties.Name="随机播放"
                         IsEnabled="{Binding !!#Tracks.Songs.Count}">
-                  <StackPanel><PathIcon Data="{x:Static player:PlayerIcons.Shuffle}" /><TextBlock Text="随机播放" /></StackPanel>
+                  <StackPanel><PathIcon Data="{x:Static player:PlayerIcons.Shuffle}" /><TextBlock Text="随机播放喵~" /></StackPanel>
                 </Button>
                 <Button x:Name="Batch" Classes="ghost tile pill" Command="{Binding #Tracks.ShowBatchCommand}" AutomationProperties.Name="批量管理"
                         IsEnabled="{Binding !!#Tracks.Songs.Count}">
-                  <StackPanel><PathIcon Data="{StaticResource BatchIcon}" /><TextBlock Text="批量管理" /></StackPanel>
+                  <StackPanel><PathIcon Data="{StaticResource BatchIcon}" /><TextBlock Text="批量管理喵~" /></StackPanel>
                 </Button>
               </UniformGrid>
             </StackPanel>
@@ -81,7 +81,7 @@
                         <PathIcon Width="13" Height="15" Margin="2,0,0,0" Foreground="{DynamicResource VelaAccentForegroundBrush}"
                                   Data="{x:Static player:PlayerIcons.Play}" />
                       </Border>
-                      <TextBlock Text="播放全部" Foreground="{DynamicResource VelaForegroundBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                      <TextBlock Text="播放全部喵~" Foreground="{DynamicResource VelaForegroundBrush}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
                       <TextBlock Text="{Binding #Tracks.Songs.Count, StringFormat='{}{0} 首'}" Classes="byline" VerticalAlignment="Center" />
                     </StackPanel>
                   </Button>
@@ -96,7 +96,7 @@
                     <v:VelaSkeleton Height="156" Margin="6" IsLoading="{Binding IsLoadingAlbums}" CornerRadius="16" />
                   </UniformGrid>
                   <Grid IsVisible="{Binding !IsLoadingAlbums}">
-                    <v:VelaEmptyState x:Name="EmptyAlbums" Title="暂无专辑" Margin="0,18" IsVisible="{Binding !#Albums.ItemCount}" />
+                    <v:VelaEmptyState x:Name="EmptyAlbums" Title="暂无专辑喵~" Margin="0,18" IsVisible="{Binding !#Albums.ItemCount}" />
                   </Grid>
                   <ItemsControl x:Name="Albums" Classes="tiles">
                     <ItemsControl.ItemsSource>
@@ -114,7 +114,7 @@
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
-                  <Button Classes="secondary touch" Margin="6,8" HorizontalAlignment="Stretch" Content="加载更多专辑"
+                  <Button Classes="secondary touch" Margin="6,8" HorizontalAlignment="Stretch" Content="加载更多专辑喵~"
                           IsVisible="{Binding Albums.Count, Converter={x:Static core:MobileTrackList.FullAlbumPage}}"
                           IsEnabled="{Binding !IsLoadingMoreAlbums}" Command="{Binding LoadMoreAlbumsCommand}" />
                 </StackPanel>
@@ -140,7 +140,7 @@
           <TextBox x:Name="SongQuery" Grid.Column="1" IsVisible="False"
                    Height="44" MinHeight="{DynamicResource VelaMobileTouchTargetMin}" CornerRadius="22"
                    Margin="2,0" Padding="12,0" VerticalContentAlignment="Center" TextChanged="OnQueryChanged"
-                   PlaceholderText="搜索歌曲或专辑" AutomationProperties.Name="筛选歌曲或专辑" />
+                   PlaceholderText="搜索歌曲或专辑喵~" AutomationProperties.Name="筛选歌曲或专辑" />
           <Button x:Name="Search" Grid.Column="2" Classes="ghost tool overlay" Click="ToggleSearch" AutomationProperties.Name="搜索歌曲或专辑">
             <PathIcon Width="19" Height="19" Data="{DynamicResource VelaIconSearch}" />
           </Button>

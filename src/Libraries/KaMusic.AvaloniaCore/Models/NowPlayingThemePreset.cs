@@ -29,25 +29,25 @@ public static class NowPlayingThemePresetRegistry
     [
         new(
             NowPlayingThemePreset.Koma,
-            "帧画"),
+            "帧画喵~"),
         new(
             NowPlayingThemePreset.Tempera,
-            "凝彩"),
+            "凝彩喵~"),
         new(
             NowPlayingThemePreset.Lumiere,
-            "绘光"),
+            "绘光喵~"),
         new(
             NowPlayingThemePreset.Sonnet,
-            "十四行诗"),
+            "十四行诗喵~"),
         new(
             NowPlayingThemePreset.Pendolo,
-            "摆钟"),
+            "摆钟喵~"),
         new(
             NowPlayingThemePreset.Fume,
-            "浮名"),
+            "浮名喵~"),
         new(
             NowPlayingThemePreset.Standard,
-            "经典")
+            "经典喵~")
     ];
 
     public static NowPlayingThemePreset Normalize(NowPlayingThemePreset preset)

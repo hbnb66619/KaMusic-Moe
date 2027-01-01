@@ -21,8 +21,8 @@ public partial class SearchViewModel(
 {
     private const string DefaultSongCover = CoverAssets.Song;
     private const string DefaultSingerCover = CoverAssets.Singer;
-    private const string DefaultLoadErrorTitle = "搜索请求失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "搜索请求失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
 
     private int _searchVersion;
 
@@ -108,7 +108,7 @@ public partial class SearchViewModel(
     public bool HasSearchKeyword => !string.IsNullOrWhiteSpace(SearchKeyword);
 
     public string TopBarDisplayText =>
-        HasSearchKeyword ? SearchKeyword.Trim() : "搜索歌曲、歌手、歌单或专辑...";
+        HasSearchKeyword ? SearchKeyword.Trim() : "搜索歌曲、歌手、歌单或专辑...喵~";
 
     public bool ShowInitialPrompt => !HasSearched && !IsSearching;
 
@@ -128,19 +128,19 @@ public partial class SearchViewModel(
         get
         {
             if (IsSearching)
-                return "正在检索...";
+                return "正在检索...喵~";
             if (!HasSearched)
-                return "按 Enter 开始搜索";
+                return "按 Enter 开始搜索喵~";
 
             var unit = CurrentSearchType switch
             {
-                SearchType.Song => "首单曲",
-                SearchType.Playlist => "个歌单",
-                SearchType.Album => "张专辑",
-                SearchType.Singer => "位歌手",
-                _ => "条结果"
+                SearchType.Song => "首单曲喵~",
+                SearchType.Playlist => "个歌单喵~",
+                SearchType.Album => "张专辑喵~",
+                SearchType.Singer => "位歌手喵~",
+                _ => "条结果喵~"
             };
-            return $"找到 {CurrentResultCount} {unit}";
+            return $"找到 {CurrentResultCount} {unit}喵~";
         }
     }
 

@@ -23,7 +23,7 @@ public static class StaticImageBlurProcessor
         ArgumentNullException.ThrowIfNull(bitmap);
         var sourceSize = bitmap.PixelSize;
         if (sourceSize.Width <= 0 || sourceSize.Height <= 0)
-            throw new InvalidOperationException("源图片尺寸无效。");
+            throw new InvalidOperationException("源图片尺寸无效。喵~");
 
         Bitmap? scaled = null;
         var target = bitmap;
@@ -86,7 +86,7 @@ public static class StaticImageBlurProcessor
         var outputPixels = new byte[checked(outputStride * outputHeight)];
 
         using var surface = SKSurface.Create(outputInfo)
-                            ?? throw new InvalidOperationException("无法创建播放页背景模糊画布。");
+                            ?? throw new InvalidOperationException("无法创建播放页背景模糊画布。喵~");
         using var blurFilter = blurRadius > 0
             ? CreateBlurFilter(blurRadius, outputWidth, displayWidth)
             : null;
@@ -100,7 +100,7 @@ public static class StaticImageBlurProcessor
         {
             using var sourceBitmap = new SKBitmap();
             if (!sourceBitmap.InstallPixels(sourceInfo, (IntPtr)srcPtr, source.Stride))
-                throw new InvalidOperationException("无法装载源图像像素缓冲区。");
+                throw new InvalidOperationException("无法装载源图像像素缓冲区。喵~");
 
             var destination = SKRect.Create(outputWidth, outputHeight);
             surface.Canvas.Clear(SKColors.Transparent);
@@ -111,7 +111,7 @@ public static class StaticImageBlurProcessor
         fixed (byte* dstPtr = outputPixels)
         {
             if (!surface.ReadPixels(outputInfo, (IntPtr)dstPtr, outputStride, 0, 0))
-                throw new InvalidOperationException("无法读取播放页背景模糊像素。");
+                throw new InvalidOperationException("无法读取播放页背景模糊像素。喵~");
         }
 
         return new BgraPixelSnapshot(outputPixels, outputWidth, outputHeight, outputStride);
@@ -197,14 +197,14 @@ public static class StaticImageBlurProcessor
     {
         using var sourceData = SKData.CreateCopy(encodedSource);
         using var source = SKBitmap.Decode(sourceData)
-                           ?? throw new InvalidDataException("无法解码播放页背景图片。");
+                           ?? throw new InvalidDataException("无法解码播放页背景图片。喵~");
 
         var outputWidth = Math.Min(source.Width, MaxOutputWidth);
         var outputHeight = Math.Max(1, (int)Math.Round(source.Height * (double)outputWidth / source.Width));
         var imageInfo = new SKImageInfo(outputWidth, outputHeight, SKColorType.Bgra8888, SKAlphaType.Premul);
 
         using var surface = SKSurface.Create(imageInfo)
-                            ?? throw new InvalidOperationException("无法创建播放页背景模糊画布。");
+                            ?? throw new InvalidOperationException("无法创建播放页背景模糊画布。喵~");
         using var blurFilter = blurRadius > 0
             ? CreateBlurFilter(blurRadius, outputWidth, displayWidth)
             : null;
@@ -221,7 +221,7 @@ public static class StaticImageBlurProcessor
 
         using var image = surface.Snapshot();
         using var encoded = image.Encode(SKEncodedImageFormat.Png, 100)
-                            ?? throw new InvalidOperationException("无法编码播放页背景模糊图片。");
+                            ?? throw new InvalidOperationException("无法编码播放页背景模糊图片。喵~");
         return encoded.ToArray();
     }
 
@@ -238,12 +238,12 @@ public static class StaticImageBlurProcessor
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(snapshot.Pixels);
         if (snapshot.Width <= 0 || snapshot.Height <= 0)
-            throw new ArgumentOutOfRangeException(nameof(snapshot), "像素快照尺寸必须为正数。");
+            throw new ArgumentOutOfRangeException(nameof(snapshot), "像素快照尺寸必须为正数。喵~");
         var minStride = checked(snapshot.Width * 4);
         if (snapshot.Stride < minStride)
-            throw new ArgumentOutOfRangeException(nameof(snapshot), "像素快照行步长小于宽度所需字节数。");
+            throw new ArgumentOutOfRangeException(nameof(snapshot), "像素快照行步长小于宽度所需字节数。喵~");
         if (snapshot.Pixels.Length < checked((long)snapshot.Stride * snapshot.Height))
-            throw new ArgumentException("像素缓冲区长度不足。", nameof(snapshot));
+            throw new ArgumentException("像素缓冲区长度不足。喵~", nameof(snapshot));
     }
 
     private sealed class PinnedBufferFramebuffer(

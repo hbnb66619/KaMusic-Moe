@@ -71,12 +71,12 @@ public sealed class ExternalPlaylistImportService(
         {
             return new ExternalPlaylistImportResult
             {
-                ErrorMessage = "来源歌单没有可导入歌曲。"
+                ErrorMessage = "来源歌单没有可导入歌曲。喵~"
             };
         }
 
         if (string.IsNullOrWhiteSpace(targetPlaylistName))
-            return new ExternalPlaylistImportResult { ErrorMessage = "目标歌单名称不能为空。" };
+            return new ExternalPlaylistImportResult { ErrorMessage = "目标歌单名称不能为空。喵~" };
 
         try
         {
@@ -94,7 +94,7 @@ public sealed class ExternalPlaylistImportService(
                 Stage = "matching",
                 Processed = 0,
                 Total = total,
-                Message = $"正在匹配歌曲 0/{total}"
+                Message = $"正在匹配歌曲 0/{total}喵~"
             });
 
             foreach (var songName in sourceSongNames)
@@ -130,7 +130,7 @@ public sealed class ExternalPlaylistImportService(
                     Stage = "matching",
                     Processed = matchedProcessed,
                     Total = total,
-                    Message = $"正在匹配歌曲 {matchedProcessed}/{total}"
+                    Message = $"正在匹配歌曲 {matchedProcessed}/{total}喵~"
                 });
             }
 
@@ -138,7 +138,7 @@ public sealed class ExternalPlaylistImportService(
             // 紧接着的用户歌单列表接口已经能看到这个歌单。
             var target = await GetCreatedPlaylistWithRetryAsync(targetPlaylistName, cancellationToken);
             if (target == null)
-                return new ExternalPlaylistImportResult { ErrorMessage = "创建成功，但未找到目标歌单，请稍后重试。" };
+                return new ExternalPlaylistImportResult { ErrorMessage = "创建成功，但未找到目标歌单，请稍后重试。喵~" };
 
             var imported = 0;
             var addProcessed = 0;
@@ -149,7 +149,7 @@ public sealed class ExternalPlaylistImportService(
                 Stage = "adding",
                 Processed = 0,
                 Total = addTotal,
-                Message = $"正在写入歌单 0/{matchedSongs.Count}"
+                Message = $"正在写入歌单 0/{matchedSongs.Count}喵~"
             });
 
             var chunks = matchedSongs.AsValueEnumerable().Chunk(SongBatchSize).ToList();
@@ -177,7 +177,7 @@ public sealed class ExternalPlaylistImportService(
                     Stage = "adding",
                     Processed = Math.Min(addProcessed, addTotal),
                     Total = addTotal,
-                    Message = $"正在写入歌单 {Math.Min(addProcessed, matchedSongs.Count)}/{matchedSongs.Count}"
+                    Message = $"正在写入歌单 {Math.Min(addProcessed, matchedSongs.Count)}/{matchedSongs.Count}喵~"
                 });
             }
 
@@ -192,7 +192,7 @@ public sealed class ExternalPlaylistImportService(
         catch (Exception ex)
         {
             logger.LogError(ex, "导入外部歌单失败。 targetPlaylist={TargetPlaylist}", targetPlaylistName);
-            return new ExternalPlaylistImportResult { ErrorMessage = $"导入失败：{ex.Message}" };
+            return new ExternalPlaylistImportResult { ErrorMessage = $"导入失败：{ex.Message}喵~" };
         }
     }
 

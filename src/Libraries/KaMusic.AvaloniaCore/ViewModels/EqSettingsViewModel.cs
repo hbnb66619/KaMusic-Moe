@@ -27,7 +27,7 @@ public partial class EqSettingsViewModel : PageViewModelBase
     private bool _dirty;
     private bool _pendingAudio;
     private float[]? _customBeforeEdit;
-    public override string DisplayName => "均衡器";
+    public override string DisplayName => "均衡器喵~";
     public override string Icon => "";
     public event Action? CurveChanged;
     public event Action? PresetChanged;

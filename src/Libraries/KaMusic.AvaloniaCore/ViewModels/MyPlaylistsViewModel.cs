@@ -21,11 +21,11 @@ namespace KugouAvaloniaPlayer.ViewModels;
 
 public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorState, IDisposable
 {
-    private const string DefaultSortText = "默认排序";
-    private const string ArtistSortText = "按歌手排序";
-    private const string AlbumSortText = "按专辑排序";
-    private const string DefaultDetailLoadErrorTitle = "歌曲列表加载失败";
-    private const string DefaultDetailLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultSortText = "默认排序喵~";
+    private const string ArtistSortText = "按歌手排序喵~";
+    private const string AlbumSortText = "按专辑排序喵~";
+    private const string DefaultDetailLoadErrorTitle = "歌曲列表加载失败喵~";
+    private const string DefaultDetailLoadErrorMessage = "请检查网络连接后重试喵~";
     private const int UserPlaylistPageSize = 100;
     private const int PlaylistSongPageSize = 200;
     private const int MaxUserPlaylistPages = 200;
@@ -138,7 +138,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
     // 标识当前选中的歌单是否为网络歌单
     public bool IsOnlinePlaylist => SelectedPlaylist?.Type == PlaylistType.Online;
 
-    public override string DisplayName => "我的歌单";
+    public override string DisplayName => "我的歌单喵~";
     public override string Icon => "/Assets/music-player-svgrepo-com.svg";
 
     public IReadOnlyList<string> SortOptions { get; } = [DefaultSortText, ArtistSortText, AlbumSortText];
@@ -437,7 +437,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                 await RunOnUiThreadAsync(() =>
                 {
                     if (IsCurrentPlaylistLoad(playlist, loadVersion))
-                        SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回歌单数据，请稍后重试");
+                        SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回歌单数据，请稍后重试喵~");
                 });
                 return false;
             }
@@ -450,7 +450,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                     _currentPage = Math.Max(1, page - 1);
 
                 var errorMessage = data.ErrorCode is > 0
-                    ? $"歌单歌曲加载失败（错误码：{data.ErrorCode}）"
+                    ? $"歌单歌曲加载失败（错误码：{data.ErrorCode}）喵~"
                     : DefaultDetailLoadErrorMessage;
                 await RunOnUiThreadAsync(() =>
                 {
@@ -518,7 +518,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
         return songs.AsValueEnumerable().Select(s => new SongItem
         {
             Name = s.Name,
-            Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知",
+            Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知喵~",
             Hash = s.Hash,
             AlbumId = s.AlbumId,
             AlbumAudioId = s.MixSongId,
@@ -621,8 +621,8 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                 if (_currentPage > 1)
                     _currentPage--;
                 var errorMessage = response.ErrorCode is > 0
-                    ? $"专辑歌曲加载失败（错误码：{response.ErrorCode}）"
-                    : "服务器未返回专辑数据，请稍后重试";
+                    ? $"专辑歌曲加载失败（错误码：{response.ErrorCode}）喵~"
+                    : "服务器未返回专辑数据，请稍后重试喵~";
                 SetDetailLoadError(DefaultDetailLoadErrorTitle, errorMessage);
                 return;
             }
@@ -632,7 +632,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             {
                 if (_currentPage > 1)
                     _currentPage--;
-                SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回专辑数据，请稍后重试");
+                SetDetailLoadError(DefaultDetailLoadErrorTitle, "服务器未返回专辑数据，请稍后重试喵~");
                 return;
             }
 
@@ -641,7 +641,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             var songItems = songs.AsValueEnumerable().Select(s => new SongItem
             {
                 Name = s.Name,
-                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知",
+                Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知喵~",
                 Hash = s.Hash,
                 AlbumId = s.AlbumId,
                 AlbumName = s.AlbumInfo.AlbumName,
@@ -681,9 +681,9 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             return;
 
         var link = await _createPlaylistDialogService.PromptTextAsync(
-            "导入其他平台歌单",
-            "请输入网易云或QQ音乐歌单分享链接",
-            confirmText: "下一步");
+            "导入其他平台歌单喵~",
+            "请输入网易云或QQ音乐歌单分享链接喵~",
+            confirmText: "下一步喵~");
 
         if (string.IsNullOrWhiteSpace(link))
             return;
@@ -696,7 +696,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             {
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Error)
-                    .WithTitle("解析失败")
+                    .WithTitle("解析失败喵~")
                     .WithContent(parseResult.ErrorMessage)
                     .Dismiss().After(TimeSpan.FromSeconds(4))
                     .Dismiss().ByClicking()
@@ -715,7 +715,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                 Maximum = 100,
                 ShowProgressText = true
             };
-            var progressText = new TextBlock { Text = "准备导入..." };
+            var progressText = new TextBlock { Text = "准备导入...喵~" };
             var progressContent = new StackPanel
             {
                 Spacing = 8,
@@ -723,7 +723,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             };
 
             var progressToast = _toastManager.CreateToast()
-                .WithTitle("正在导入歌单...")
+                .WithTitle("正在导入歌单...喵~")
                 .WithContent(progressContent)
                 .Queue();
 
@@ -750,7 +750,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             {
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Error)
-                    .WithTitle("导入失败")
+                    .WithTitle("导入失败喵~")
                     .WithContent(importResult.ErrorMessage)
                     .Dismiss().After(TimeSpan.FromSeconds(4))
                     .Dismiss().ByClicking()
@@ -762,15 +762,15 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
 
             var preview = string.Join("、", importResult.FailedNames.AsValueEnumerable().Take(10).ToArray());
             var summary =
-                $"来源：{parseResult.SourcePlatform}\n总计 {importResult.Total} 首，匹配 {importResult.Matched} 首，成功导入 {importResult.Imported} 首。";
+                $"来源：{parseResult.SourcePlatform}\n总计 {importResult.Total} 首，匹配 {importResult.Matched} 首，成功导入 {importResult.Imported} 首。喵~";
             if (importResult.FailedNames.Count > 0)
-                summary += $"\n未命中 {importResult.FailedNames.Count} 首：{preview}";
+                summary += $"\n未命中 {importResult.FailedNames.Count} 首：{preview}喵~";
             else if (importResult.Matched == 0)
-                summary += "\n未匹配到可导入歌曲。";
+                summary += "\n未匹配到可导入歌曲。喵~";
 
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("导入完成")
+                .WithTitle("导入完成喵~")
                 .WithContent(summary)
                 .Dismiss().After(TimeSpan.FromSeconds(6))
                 .Dismiss().ByClicking()
@@ -781,7 +781,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
             _logger.LogError(ex, "导入其他平台歌单时发生异常");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("导入失败")
+                .WithTitle("导入失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -806,8 +806,8 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                 _messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.Created));
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
-                    .WithTitle("创建成功")
-                    .WithContent($"已创建歌单「{name}」")
+                    .WithTitle("创建成功喵~")
+                    .WithContent($"已创建歌单「{name}」喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -817,7 +817,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("创建失败")
+                .WithTitle("创建失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
@@ -840,11 +840,11 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
 
         var isAlbum = item.Type == PlaylistType.Album;
         var confirmed = await _dialogManager.ConfirmDestructiveAsync(
-            isAlbum ? "取消收藏专辑？" : "删除歌单？",
+            isAlbum ? "取消收藏专辑？喵~" : "删除歌单？喵~",
             isAlbum
-                ? $"确定要取消收藏专辑「{item.Name}」吗？"
-                : $"确定要删除歌单「{item.Name}」吗？删除后将无法恢复。",
-            isAlbum ? "取消收藏" : "删除歌单");
+                ? $"确定要取消收藏专辑「{item.Name}」吗？喵~"
+                : $"确定要删除歌单「{item.Name}」吗？删除后将无法恢复。喵~",
+            isAlbum ? "取消收藏喵~" : "删除歌单喵~");
         if (!confirmed || _isDisposed) return;
 
         try
@@ -857,10 +857,10 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
                     removed, item.Type, item.ListId, item.Id);
                 _ = SchedulePlaylistsRefreshAsync("DeleteOnlinePlaylist", 1500);
 
-                var successTitle = item.Type == PlaylistType.Album ? "取消收藏成功" : "删除成功";
+                var successTitle = item.Type == PlaylistType.Album ? "取消收藏成功喵~" : "删除成功喵~";
                 var successContent = item.Type == PlaylistType.Album
-                    ? $"已取消收藏专辑「{item.Name}」"
-                    : $"已删除歌单「{item.Name}」";
+                    ? $"已取消收藏专辑「{item.Name}」喵~"
+                    : $"已删除歌单「{item.Name}」喵~";
 
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
@@ -873,7 +873,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
         }
         catch (Exception ex)
         {
-            var failTitle = item.Type == PlaylistType.Album ? "取消收藏失败" : "删除失败";
+            var failTitle = item.Type == PlaylistType.Album ? "取消收藏失败喵~" : "删除失败喵~";
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
                 .WithTitle(failTitle)
@@ -938,9 +938,9 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
         if (_isDisposed || song == null || playlist?.Type != PlaylistType.Online) return;
 
         var confirmed = await _dialogManager.ConfirmDestructiveAsync(
-            "从歌单移除歌曲？",
-            $"确定要从歌单「{playlist.Name}」中移除「{song.Name}」吗？",
-            "移除");
+            "从歌单移除歌曲？喵~",
+            $"确定要从歌单「{playlist.Name}」中移除「{song.Name}」吗？喵~",
+            "移除喵~");
         if (!confirmed || _isDisposed) return;
 
         try
@@ -960,8 +960,8 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
 
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
-                    .WithTitle("移除成功")
-                    .WithContent($"已从歌单移除「{song.Name}」")
+                    .WithTitle("移除成功喵~")
+                    .WithContent($"已从歌单移除「{song.Name}」喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -971,7 +971,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDetailLoadErrorS
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("移除失败")
+                .WithTitle("移除失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()

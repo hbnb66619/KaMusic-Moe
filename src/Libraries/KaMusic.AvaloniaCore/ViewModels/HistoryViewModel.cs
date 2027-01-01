@@ -30,7 +30,7 @@ public partial class HistoryViewModel : PageViewModelBase
         ListeningRangeKind.All
     ];
 
-    private static readonly string[] RangeCaptions = ["近 7 天", "近 30 天", "今年", "全部时间"];
+    private static readonly string[] RangeCaptions = ["近 7 天喵~", "近 30 天喵~", "今年喵~", "全部时间喵~"];
 
     private readonly PlaybackHistoryService _historyService;
     private readonly CloudListeningSyncService _cloudSync;
@@ -70,7 +70,7 @@ public partial class HistoryViewModel : PageViewModelBase
         InitializeCloudSyncBindings();
     }
 
-    public override string DisplayName => "播放历史";
+    public override string DisplayName => "播放历史喵~";
     public override string Icon => "/Assets/history-svgrepo-com.svg";
 
     [ObservableProperty]
@@ -143,18 +143,18 @@ public partial class HistoryViewModel : PageViewModelBase
 
     public string TimelineEmptyTitle => CurrentSourceFilter switch
     {
-        HistorySourceFilter.CloudOnly when !string.IsNullOrWhiteSpace(CloudSyncError) => "加载酷狗云端记录失败",
-        HistorySourceFilter.CloudOnly => "这段时间云端还没有播放记录",
-        HistorySourceFilter.LocalOnly => "这段时间本机还没有播放记录",
-        _ => "这段时间还没有播放记录"
+        HistorySourceFilter.CloudOnly when !string.IsNullOrWhiteSpace(CloudSyncError) => "加载酷狗云端记录失败喵~",
+        HistorySourceFilter.CloudOnly => "这段时间云端还没有播放记录喵~",
+        HistorySourceFilter.LocalOnly => "这段时间本机还没有播放记录喵~",
+        _ => "这段时间还没有播放记录喵~"
     };
 
     public string TimelineEmptyDescription => CurrentSourceFilter switch
     {
         HistorySourceFilter.CloudOnly when !string.IsNullOrWhiteSpace(CloudSyncError) => CloudSyncError,
-        HistorySourceFilter.CloudOnly => "在本机或其他设备播放在线歌曲后，会自动同步到酷狗概念版云端；也可切换到「全部」时间范围查看更早记录。",
-        HistorySourceFilter.LocalOnly => "在本机播放歌曲后，这里会记录你的听歌足迹与统计。",
-        _ => "在本机或其他登录同一酷狗账号的设备播放在线歌曲后，记录会自动同步到这里。"
+        HistorySourceFilter.CloudOnly => "在本机或其他设备播放在线歌曲后，会自动同步到酷狗概念版云端；也可切换到「全部」时间范围查看更早记录。喵~",
+        HistorySourceFilter.LocalOnly => "在本机播放歌曲后，这里会记录你的听歌足迹与统计。喵~",
+        _ => "在本机或其他登录同一酷狗账号的设备播放在线歌曲后，记录会自动同步到这里。喵~"
     };
 
     [ObservableProperty]
@@ -245,7 +245,7 @@ public partial class HistoryViewModel : PageViewModelBase
     [ObservableProperty]
     public partial bool CanExpandRanks { get; set; }
 
-    public string ExpandRanksLabel => ShowAllRanks ? "收起" : "展开 Top 10";
+    public string ExpandRanksLabel => ShowAllRanks ? "收起喵~" : "展开 Top 10喵~";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasTopAlbums))]
@@ -254,9 +254,9 @@ public partial class HistoryViewModel : PageViewModelBase
     public bool HasTopAlbums => TopAlbums.Count > 0;
 
     /// <summary>热力图按周一开头，行标签只标一 / 三 / 五 / 日。</summary>
-    public IReadOnlyList<string> HeatmapDayLabels { get; } = ["周一", "", "周三", "", "周五", "", "周日"];
+    public IReadOnlyList<string> HeatmapDayLabels { get; } = ["周一喵~", "", "周三喵~", "", "周五喵~", "", "周日喵~"];
 
-    public Func<DateTime, string> HeatmapMonthFormatter { get; } = static date => $"{date.Month}月";
+    public Func<DateTime, string> HeatmapMonthFormatter { get; } = static date => $"{date.Month}月喵~";
 
     public Func<DateTime, int, string> HeatmapTooltipFormatter { get; } = ListeningFormat.HeatmapTooltip;
 
@@ -402,20 +402,20 @@ public partial class HistoryViewModel : PageViewModelBase
 
         var (listenedValue, listenedSuffix, listenedDecimals) = ListeningFormat.Duration(summary.ListenedMs);
         var listenedDelta = ListeningFormat.Delta(summary.ListenedMs, previous?.ListenedMs);
-        ListenedMetric = new HistoryMetric("实听时长", listenedValue, listenedSuffix, listenedDecimals,
-            listenedDelta.Text, listenedDelta.Tone, "按本机真实收听累计");
+        ListenedMetric = new HistoryMetric("实听时长喵~", listenedValue, listenedSuffix, listenedDecimals,
+            listenedDelta.Text, listenedDelta.Tone, "按本机真实收听累计喵~");
 
         var playsDelta = ListeningFormat.Delta(summary.Plays, previous?.Plays);
-        PlaysMetric = new HistoryMetric("播放次数", summary.Plays, " 次", 0, playsDelta.Text, playsDelta.Tone,
-            "每次本机起播计入");
+        PlaysMetric = new HistoryMetric("播放次数喵~", summary.Plays, " 次", 0, playsDelta.Text, playsDelta.Tone,
+            "每次本机起播计入喵~");
 
         var songsDelta = ListeningFormat.Delta(summary.DistinctSongs, previous?.DistinctSongs);
-        SongsMetric = new HistoryMetric("听过的歌", summary.DistinctSongs, " 首", 0, songsDelta.Text, songsDelta.Tone,
-            "不同歌曲数");
+        SongsMetric = new HistoryMetric("听过的歌喵~", summary.DistinctSongs, " 首", 0, songsDelta.Text, songsDelta.Tone,
+            "不同歌曲数喵~");
 
         var artistsDelta = ListeningFormat.Delta(summary.DistinctArtists, previous?.DistinctArtists);
-        ArtistsMetric = new HistoryMetric("听过的歌手", summary.DistinctArtists, " 位", 0, artistsDelta.Text,
-            artistsDelta.Tone, "不同歌手数");
+        ArtistsMetric = new HistoryMetric("听过的歌手喵~", summary.DistinctArtists, " 位", 0, artistsDelta.Text,
+            artistsDelta.Tone, "不同歌手数喵~");
 
         HeatmapWeeks = weeks;
         // 53 周时缩小格子，保证常见窗口宽度下能完整显示到今天。
@@ -428,8 +428,8 @@ public partial class HistoryViewModel : PageViewModelBase
         var activeDays = dashboard.Daily.Count(static d => d.Plays > 0);
         var activeListenedMs = dashboard.Daily.Sum(static d => d.ListenedMs);
         HeatmapCaption = activeDays > 0 && activeListenedMs > 0
-            ? $"近 {weeks} 周 · {activeDays} 天活跃 · 日均 {ListeningFormat.DurationText(activeListenedMs / activeDays)}"
-            : $"近 {weeks} 周 · {activeDays} 天有听歌";
+            ? $"近 {weeks} 周 · {activeDays} 天活跃 · 日均 {ListeningFormat.DurationText(activeListenedMs / activeDays)}喵~"
+            : $"近 {weeks} 周 · {activeDays} 天有听歌喵~";
 
         ApplyHourly(dashboard.Hourly);
         ApplyRanks(dashboard);
@@ -448,16 +448,16 @@ public partial class HistoryViewModel : PageViewModelBase
         Subtitle = filter switch
         {
             HistorySourceFilter.LocalOnly => _lastLocalPlays > 0
-                ? $"{caption} · 本机 {_lastLocalPlays} 次播放"
+                ? $"{caption} · 本机 {_lastLocalPlays} 次播放喵~"
                 : caption,
             HistorySourceFilter.CloudOnly => cloudInRange > 0
-                ? $"{caption} · 云端 {cloudInRange} 首"
+                ? $"{caption} · 云端 {cloudInRange} 首喵~"
                 : caption,
             _ => (_lastLocalPlays > 0, cloudInRange > 0) switch
             {
-                (true, true) => $"{caption} · 本机 {_lastLocalPlays} 次 · 云端 {cloudInRange} 首",
-                (true, false) => $"{caption} · 共 {_lastLocalPlays} 次播放",
-                (false, true) => $"{caption} · 云端同步 {cloudInRange} 首",
+                (true, true) => $"{caption} · 本机 {_lastLocalPlays} 次 · 云端 {cloudInRange} 首喵~",
+                (true, false) => $"{caption} · 共 {_lastLocalPlays} 次播放喵~",
+                (false, true) => $"{caption} · 云端同步 {cloudInRange} 首喵~",
                 _ => caption
             }
         };
@@ -468,8 +468,8 @@ public partial class HistoryViewModel : PageViewModelBase
         // 只有迁移来的旧数据（时长为 0）时退回按播放次数统计。
         var useMinutes = hourly.Sum(static h => h.ListenedMs) > 0;
         HourlyValueFormatter = useMinutes
-            ? static value => $"{value:0} 分钟"
-            : static value => $"{value:0} 次";
+            ? static value => $"{value:0} 分钟喵~"
+            : static value => $"{value:0} 次喵~";
         HourlyData = hourly
             .Select(h => new HistoryChartPoint(h.Hour.ToString(), useMinutes ? Math.Round(h.ListenedMs / 60_000.0) : h.Plays))
             .ToList();
@@ -480,7 +480,7 @@ public partial class HistoryViewModel : PageViewModelBase
             .ThenBy(static h => h.Hour)
             .FirstOrDefault();
         PeakHourText = (useMinutes ? peak.ListenedMs : peak.Plays) > 0
-            ? $"最常在 {peak.Hour:00}:00 – {(peak.Hour + 1) % 24:00}:00 听歌"
+            ? $"最常在 {peak.Hour:00}:00 – {(peak.Hour + 1) % 24:00}:00 听歌喵~"
             : "";
     }
 
@@ -493,7 +493,7 @@ public partial class HistoryViewModel : PageViewModelBase
                 artist.SingerId,
                 artist.Name,
                 artist.Avatar ?? artist.FallbackCover,
-                $"{artist.Plays} 次 · {artist.Songs} 首",
+                $"{artist.Plays} 次 · {artist.Songs} 首喵~",
                 artist.Plays / (double)maxArtistPlays))
             .ToList();
 
@@ -504,8 +504,8 @@ public partial class HistoryViewModel : PageViewModelBase
                 var song = ListeningTrackMapper.ToSongItem(rank.Song);
                 song.IsPlaying = current != null && song == current;
                 var detail = rank.ListenedMs > 0
-                    ? $"{rank.Plays} 次 · {ListeningFormat.DurationText(rank.ListenedMs)}"
-                    : $"{rank.Plays} 次";
+                    ? $"{rank.Plays} 次 · {ListeningFormat.DurationText(rank.ListenedMs)}喵~"
+                    : $"{rank.Plays} 次喵~";
                 return new HistoryTopSongRow(index + 1, song, detail);
             })
             .ToList();
@@ -521,7 +521,7 @@ public partial class HistoryViewModel : PageViewModelBase
                 album.Name,
                 album.ArtistText,
                 album.Cover,
-                $"{album.Plays} 次 · {album.Songs} 首"))
+                $"{album.Plays} 次 · {album.Songs} 首喵~"))
             .ToList();
     }
 

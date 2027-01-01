@@ -113,8 +113,8 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
     public PersonalFmSongPoolOption[] FmSongPoolOptions { get; } =
     [
-        new(PersonalFmSongPoolId.Taste, "根据口味"),
-        new(PersonalFmSongPoolId.Style, "根据风格")
+        new(PersonalFmSongPoolId.Taste, "根据口味喵~"),
+        new(PersonalFmSongPoolId.Style, "根据风格喵~")
     ];
 
     public bool CanUsePersonalFm
@@ -138,7 +138,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
     public bool IsHeartbeatModeSelected => SelectedFmMode == PersonalFmMode.NeteaseHeartbeat;
     public bool IsHomeHeartbeatMode => !_fmUiOptions.EnableHeartbeatInMainFm && IsNeteaseBound;
     public bool IsHomeHeartbeatPlaying => IsHomeHeartbeatActive && _player.IsPlayingAudio;
-    public string HomeFmCardTitle => IsHomeHeartbeatMode ? "心动模式" : "私人漫游";
+    public string HomeFmCardTitle => IsHomeHeartbeatMode ? "心动模式喵~" : "私人漫游喵~";
 
     public string HomeFmCardTagline
     {
@@ -149,7 +149,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
             return HomeHeartbeatPreviewSong != null
                 ? $"{HomeHeartbeatPreviewSong.Name} · {HomeHeartbeatPreviewSong.Singer}"
-                : "心动模式 · 混排";
+                : "心动模式 · 混排喵~";
         }
     }
 
@@ -162,8 +162,8 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
     public string FmModeShortLabel => PersonalFmPresentation.GetModeLabel(SelectedFmMode);
     public string FmSongPoolButtonText => PersonalFmPresentation.GetSongPoolButtonText(SelectedFmMode, SelectedFmSongPoolId);
     public string FmCardTagline => $"{PersonalFmPresentation.GetModeLabel(SelectedFmMode)} · {PersonalFmPresentation.GetSongPoolLabel(SelectedFmMode, SelectedFmSongPoolId)}";
-    public string FmDislikeTooltip => IsHeartbeatModeSelected ? "不喜欢并切下一首" : "不喜欢";
-    public string FmRefreshTooltip => IsHeartbeatModeSelected ? "下一首" : "刷新";
+    public string FmDislikeTooltip => IsHeartbeatModeSelected ? "不喜欢并切下一首喵~" : "不喜欢喵~";
+    public string FmRefreshTooltip => IsHeartbeatModeSelected ? "下一首喵~" : "刷新喵~";
 
     public string FmCardSubtitle
     {
@@ -173,7 +173,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
                 return $"{CurrentFmPreviewSong.Name} · {CurrentFmPreviewSong.Singer}";
 
             if (!CanUsePersonalFm)
-                return "登录后查看猜你喜欢和实时推荐";
+                return "登录后查看猜你喜欢和实时推荐喵~";
 
             return $"{PersonalFmPresentation.GetSubtitle(SelectedFmMode)} · {PersonalFmPresentation.GetSongPoolLabel(SelectedFmMode, SelectedFmSongPoolId)}";
         }
@@ -184,29 +184,29 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
         get
         {
             if (!CanUsePersonalFm)
-                return "登录后开启私人 FM";
+                return "登录后开启私人 FM喵~";
 
-            return IsFmLoading ? "正在为你更新专属推荐..." : "暂时没有新的私人 FM 推荐";
+            return IsFmLoading ? "正在为你更新专属推荐...喵~" : "暂时没有新的私人 FM 推荐喵~";
         }
     }
 
     public string FmActionHint =>
-        !CanUsePersonalFm ? "猜你喜欢和实时推荐需要登录状态" : "实时推荐会根据你的反馈持续更新";
+        !CanUsePersonalFm ? "猜你喜欢和实时推荐需要登录状态喵~" : "实时推荐会根据你的反馈持续更新喵~";
 
     public string FmStatusCaption
     {
         get
         {
             if (!CanUsePersonalFm)
-                return "登录后使用";
+                return "登录后使用喵~";
 
             if (IsFmLoading)
-                return "正在更新";
+                return "正在更新喵~";
 
             if (!HasPersonalFmSongs)
-                return "暂无推荐";
+                return "暂无推荐喵~";
 
-            return "实时推荐";
+            return "实时推荐喵~";
         }
     }
 
@@ -344,7 +344,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
     {
         if (!CanUsePersonalFm)
         {
-            ShowToast("请先登录", "登录后才能使用私人 FM", NotificationType.Warning);
+            ShowToast("请先登录喵~", "登录后才能使用私人 FM喵~", NotificationType.Warning);
             return;
         }
 
@@ -378,7 +378,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
         if (!CanUsePersonalFm)
         {
-            ShowToast("请先登录", "登录后才能使用心动模式", NotificationType.Warning);
+            ShowToast("请先登录喵~", "登录后才能使用心动模式喵~", NotificationType.Warning);
             return;
         }
 
@@ -402,7 +402,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
         if (!CanUsePersonalFm)
         {
-            ShowToast("请先登录", "登录后才能使用心动模式", NotificationType.Warning);
+            ShowToast("请先登录喵~", "登录后才能使用心动模式喵~", NotificationType.Warning);
             return false;
         }
 
@@ -442,7 +442,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
             {
                 var ok = await _player.DislikeCurrentPersonalFmAsync();
                 if (!ok)
-                    ShowToast("心动模式", "当前没有可跳转的下一首", NotificationType.Warning);
+                    ShowToast("心动模式喵~", "当前没有可跳转的下一首喵~", NotificationType.Warning);
                 SyncFmStateFromPlayer();
                 return;
             }
@@ -456,7 +456,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
         var success = await _player.DislikeCurrentPersonalFmAsync();
         if (!success)
-            ShowToast("私人 FM", "当前没有可跳转的下一首", NotificationType.Warning);
+            ShowToast("私人 FM喵~", "当前没有可跳转的下一首喵~", NotificationType.Warning);
 
         SyncFmStateFromPlayer();
     }
@@ -590,10 +590,10 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
 
             if (showEmptyToast && PersonalFmSongs.Count == 0)
             {
-                var title = SelectedFmMode == PersonalFmMode.NeteaseHeartbeat ? "心动模式" : "私人 FM";
+                var title = SelectedFmMode == PersonalFmMode.NeteaseHeartbeat ? "心动模式喵~" : "私人 FM喵~";
                 var msg = SelectedFmMode == PersonalFmMode.NeteaseHeartbeat
-                    ? "网易云心动模式暂时没有新的推荐"
-                    : "暂时没有新的私人 FM 推荐";
+                    ? "网易云心动模式暂时没有新的推荐喵~"
+                    : "暂时没有新的私人 FM 推荐喵~";
                 ShowToast(title, msg, NotificationType.Information);
             }
         }
@@ -604,9 +604,9 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
         {
             _logger.LogWarning(ex, "加载私人 FM 预览失败");
             if (SelectedFmMode == PersonalFmMode.NeteaseHeartbeat)
-                ShowToast("心动模式", $"加载网易云心动推荐失败：{ex.Message}", NotificationType.Warning);
+                ShowToast("心动模式喵~", $"加载网易云心动推荐失败：{ex.Message}喵~", NotificationType.Warning);
             else
-                ShowToast("私人 FM", "加载私人 FM 失败，请稍后再试", NotificationType.Error);
+                ShowToast("私人 FM喵~", "加载私人 FM 失败，请稍后再试喵~", NotificationType.Error);
         }
         finally
         {
@@ -694,7 +694,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
                                     _player.CurrentPersonalFmMode == PersonalFmMode.NeteaseHeartbeat;
 
             if (showErrorToast && HomeHeartbeatSongs.Count == 0)
-                ShowToast("心动模式", "网易云心动模式暂时没有新的推荐", NotificationType.Information);
+                ShowToast("心动模式喵~", "网易云心动模式暂时没有新的推荐喵~", NotificationType.Information);
         }
         catch (OperationCanceledException)
         {
@@ -703,7 +703,7 @@ public partial class PersonalFmCardViewModel : ObservableObject, IDisposable
         {
             _logger.LogWarning(ex, "加载移动端首页网易云心动预览失败");
             if (showErrorToast)
-                ShowToast("心动模式", $"加载网易云心动推荐失败：{ex.Message}", NotificationType.Warning);
+                ShowToast("心动模式喵~", $"加载网易云心动推荐失败：{ex.Message}喵~", NotificationType.Warning);
         }
         finally
         {

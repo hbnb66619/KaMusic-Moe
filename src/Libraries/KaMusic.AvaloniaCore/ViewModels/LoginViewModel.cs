@@ -60,7 +60,7 @@ public partial class LoginViewModel(
     internal TimeSpan CountdownInterval { get; set; } = TimeSpan.FromSeconds(1);
     internal int CountdownInitialSeconds { get; set; } = 60;
     internal Task? ActiveCountdownTask => Volatile.Read(ref _countdownTask);
-    [ObservableProperty] public partial string QrStatusMessage { get; set; } = "请使用酷狗音乐概念版App扫码";
+    [ObservableProperty] public partial string QrStatusMessage { get; set; } = "请使用酷狗音乐概念版App扫码喵~";
 
     [ObservableProperty] public partial string StatusMessage { get; set; } = "";
 
@@ -89,7 +89,7 @@ public partial class LoginViewModel(
     {
         StopQrPolling();
         var requestVersion = _qrRequestVersion;
-        QrStatusMessage = "正在获取二维码...";
+        QrStatusMessage = "正在获取二维码...喵~";
         QrCodeImageUrl = null;
         IsQrExpired = false;
 
@@ -103,12 +103,12 @@ public partial class LoginViewModel(
             {
                 _qrCodeKey = qr.Qrcode;
                 QrCodeImageUrl = qr.QrcodeImg;
-                QrStatusMessage = "请使用酷狗音乐App扫码";
+                QrStatusMessage = "请使用酷狗音乐App扫码喵~";
                 StartQrPolling();
             }
             else
             {
-                QrStatusMessage = "获取二维码失败，请重试";
+                QrStatusMessage = "获取二维码失败，请重试喵~";
                 IsQrExpired = true;
             }
         }
@@ -118,7 +118,7 @@ public partial class LoginViewModel(
                 return;
 
             logger.LogWarning(ex, "获取二维码失败");
-            QrStatusMessage = $"获取二维码出错: {ex.Message}";
+            QrStatusMessage = $"获取二维码出错: {ex.Message}喵~";
             IsQrExpired = true;
         }
     }
@@ -145,17 +145,17 @@ public partial class LoginViewModel(
 
                         if (status?.QrStatus == QrLoginStatus.WaitingForScan)
                         {
-                            Dispatcher.UIThread.Post(() => QrStatusMessage = "请使用酷狗音乐App扫码");
+                            Dispatcher.UIThread.Post(() => QrStatusMessage = "请使用酷狗音乐App扫码喵~");
                         }
                         else if (status?.QrStatus == QrLoginStatus.WaitingForConfirm)
                         {
-                            Dispatcher.UIThread.Post(() => QrStatusMessage = "扫码成功，请在手机上确认");
+                            Dispatcher.UIThread.Post(() => QrStatusMessage = "扫码成功，请在手机上确认喵~");
                         }
                         else if (status?.QrStatus == QrLoginStatus.Success)
                         {
                             Dispatcher.UIThread.Post(() =>
                             {
-                                QrStatusMessage = "登录成功";
+                                QrStatusMessage = "登录成功喵~";
                                 StopQrPolling();
 
                                 _ = Task.Run(async () =>
@@ -182,7 +182,7 @@ public partial class LoginViewModel(
                         {
                             Dispatcher.UIThread.Post(() =>
                             {
-                                QrStatusMessage = "二维码已过期，请点击刷新";
+                                QrStatusMessage = "二维码已过期，请点击刷新喵~";
                                 IsQrExpired = true;
                             });
                             StopQrPolling();
@@ -233,7 +233,7 @@ public partial class LoginViewModel(
         if (IsQrLoginSelected)
         {
             IsQrExpired = true;
-            QrStatusMessage = "请刷新二维码后重新扫码";
+            QrStatusMessage = "请刷新二维码后重新扫码喵~";
         }
     }
 
@@ -246,14 +246,14 @@ public partial class LoginViewModel(
         var uiContext = SynchronizationContext.Current;
         if (string.IsNullOrWhiteSpace(Mobile) || Mobile.Length != 11)
         {
-            await RunOnUiThreadAsync(() => StatusMessage = "请输入正确的手机号", uiContext);
+            await RunOnUiThreadAsync(() => StatusMessage = "请输入正确的手机号喵~", uiContext);
             return;
         }
 
         await RunOnUiThreadAsync(() =>
         {
             IsSendingCode = true;
-            StatusMessage = "正在发送验证码...";
+            StatusMessage = "正在发送验证码...喵~";
         }, uiContext);
 
         try
@@ -266,20 +266,20 @@ public partial class LoginViewModel(
             {
                 await RunOnUiThreadAsync(() =>
                 {
-                    StatusMessage = "验证码已发送";
+                    StatusMessage = "验证码已发送喵~";
                     StartCountdown(uiContext);
                 }, uiContext);
             }
             else
             {
                 var msg = result?.ErrorCode;
-                await RunOnUiThreadAsync(() => StatusMessage = $"发送失败: {msg}", uiContext);
+                await RunOnUiThreadAsync(() => StatusMessage = $"发送失败: {msg}喵~", uiContext);
             }
         }
         catch (Exception ex)
         {
             if (Volatile.Read(ref _disposed) == 0)
-                await RunOnUiThreadAsync(() => StatusMessage = $"发送出错: {ex.Message}", uiContext);
+                await RunOnUiThreadAsync(() => StatusMessage = $"发送出错: {ex.Message}喵~", uiContext);
         }
         finally
         {
@@ -304,18 +304,18 @@ public partial class LoginViewModel(
     {
         if (string.IsNullOrWhiteSpace(Mobile) || Mobile.Length != 11)
         {
-            StatusMessage = "请输入正确的手机号";
+            StatusMessage = "请输入正确的手机号喵~";
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Code))
         {
-            StatusMessage = "请输入验证码";
+            StatusMessage = "请输入验证码喵~";
             return;
         }
 
         IsLoggingIn = true;
-        StatusMessage = userid is null ? "正在登录..." : "正在登录所选账号...";
+        StatusMessage = userid is null ? "正在登录...喵~" : "正在登录所选账号...喵~";
         if (userid is not null)
             ClearLoginAccountChoices();
 
@@ -329,19 +329,19 @@ public partial class LoginViewModel(
             else if (result?.RequiresUserSelection == true)
             {
                 SetLoginAccountChoices(result);
-                StatusMessage = "请选择需要登录的账号";
+                StatusMessage = "请选择需要登录的账号喵~";
             }
             else
             {
                 var errorMessage = result?.FailureMessage;
                 StatusMessage = string.IsNullOrWhiteSpace(errorMessage)
-                    ? $"登录失败: {result?.ErrorCode?.ToString() ?? "未知错误"}"
-                    : $"登录失败: {errorMessage}";
+                    ? $"登录失败: {result?.ErrorCode?.ToString() ?? "未知错误喵~"}"
+                    : $"登录失败: {errorMessage}喵~";
             }
         }
         catch (Exception ex)
         {
-            StatusMessage = $"登录出错: {ex.Message}";
+            StatusMessage = $"登录出错: {ex.Message}喵~";
         }
         finally
         {
@@ -352,7 +352,7 @@ public partial class LoginViewModel(
     private async Task CompleteLoginAsync()
     {
         ClearLoginAccountChoices();
-        StatusMessage = "登录成功";
+        StatusMessage = "登录成功喵~";
 
         try
         {

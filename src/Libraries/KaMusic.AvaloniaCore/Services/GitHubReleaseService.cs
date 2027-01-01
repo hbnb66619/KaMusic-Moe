@@ -56,7 +56,7 @@ public sealed partial class GitHubReleaseService(
     ILogger<GitHubReleaseService> logger) : IGitHubReleaseService
 {
     private const string ReleasesApi = "https://api.github.com/repos/Linsxyx/KugouMusic.NET/releases";
-    private const string EmptySummaryFallback = "该版本暂未填写发布说明。";
+    private const string EmptySummaryFallback = "该版本暂未填写发布说明。喵~";
 
     public async Task<IReadOnlyList<GitHubReleaseInfo>> GetRecentReleasesAsync(
         int count,
@@ -159,7 +159,7 @@ public sealed partial class GitHubReleaseService(
     {
         return DateTimeOffset.TryParse(value, out var date)
             ? date.ToLocalTime().ToString("yyyy-MM-dd")
-            : "发布日期未知";
+            : "发布日期未知喵~";
     }
 
     public static string FormatReleaseSummary(string body) => ParseReleaseNotes(body).Summary;
@@ -238,7 +238,7 @@ public sealed partial class GitHubReleaseService(
                     {
                         capturing = true;
                         sectionLevel = level;
-                        output.Add("### 更新亮点");
+                        output.Add("### 更新亮点喵~");
                         continue;
                     }
 
@@ -354,7 +354,7 @@ public sealed partial class GitHubReleaseService(
             if (string.IsNullOrWhiteSpace(itemText) || IsRedundantVersionHeading(itemText, tagName))
                 continue;
 
-            current ??= GetOrCreateGroup(builders, "更新内容", ReleaseNoteGroupKind.General);
+            current ??= GetOrCreateGroup(builders, "更新内容喵~", ReleaseNoteGroupKind.General);
             if (!current.Value.Items.Contains(itemText, StringComparer.Ordinal))
                 current.Value.Items.Add(itemText);
         }
@@ -384,17 +384,17 @@ public sealed partial class GitHubReleaseService(
     private static (string Title, ReleaseNoteGroupKind Kind) ClassifyGroupHeading(string cleanTitle)
     {
         if (HighlightsHeadingRegex().IsMatch(cleanTitle))
-            return ("更新亮点", ReleaseNoteGroupKind.Highlights);
+            return ("更新亮点喵~", ReleaseNoteGroupKind.Highlights);
         if (BreakingGroupRegex().IsMatch(cleanTitle))
-            return ("破坏性变更", ReleaseNoteGroupKind.Breaking);
+            return ("破坏性变更喵~", ReleaseNoteGroupKind.Breaking);
         if (FeatureGroupRegex().IsMatch(cleanTitle))
-            return ("新功能", ReleaseNoteGroupKind.Features);
+            return ("新功能喵~", ReleaseNoteGroupKind.Features);
         if (FixGroupRegex().IsMatch(cleanTitle))
-            return ("问题修复", ReleaseNoteGroupKind.Fixes);
+            return ("问题修复喵~", ReleaseNoteGroupKind.Fixes);
         if (ImprovementGroupRegex().IsMatch(cleanTitle))
-            return ("性能优化与改进", ReleaseNoteGroupKind.Improvements);
+            return ("性能优化与改进喵~", ReleaseNoteGroupKind.Improvements);
         if (OtherGroupRegex().IsMatch(cleanTitle))
-            return ("其他变更", ReleaseNoteGroupKind.Other);
+            return ("其他变更喵~", ReleaseNoteGroupKind.Other);
 
         return (cleanTitle, ReleaseNoteGroupKind.General);
     }
@@ -498,42 +498,42 @@ public sealed partial class GitHubReleaseService(
     [GeneratedRegex(@"^\|.*\|$", RegexOptions.Compiled)]
     private static partial Regex MarkdownTableRowRegex();
 
-    [GeneratedRegex(@"^(?:更新亮点|版本亮点|亮点|highlights?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:更新亮点|版本亮点|亮点|highlights?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex HighlightsHeadingRegex();
 
-    [GeneratedRegex(@"^(?:更新日志|更新内容|变更内容|变更记录|what'?s\s+changed|changelog|release\s+notes?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:更新日志|更新内容|变更内容|变更记录|what'?s\s+changed|changelog|release\s+notes?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex ChangelogHeadingRegex();
 
-    [GeneratedRegex(@"^(?:下载|安装包下载|downloads?|installation|installers?|assets?|安装包|安装文件)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:下载|安装包下载|downloads?|installation|installers?|assets?|安装包|安装文件)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex DownloadHeadingRegex();
 
-    [GeneratedRegex(@"^(?:破坏性变更|不兼容变更|breaking\s+changes?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:破坏性变更|不兼容变更|breaking\s+changes?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex BreakingGroupRegex();
 
-    [GeneratedRegex(@"^(?:新功能|新增功能|新增|features?|new\s+features?|added|what'?s\s+new)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:新功能|新增功能|新增|features?|new\s+features?|added|what'?s\s+new)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FeatureGroupRegex();
 
-    [GeneratedRegex(@"^(?:问题修复|错误修复|修复|bug\s*fixes?|fixes?|fixed)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:问题修复|错误修复|修复|bug\s*fixes?|fixes?|fixed)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FixGroupRegex();
 
-    [GeneratedRegex(@"^(?:性能优化与改进|性能优化|性能改进|优化与改进|优化|改进|重构|improvements?|enhancements?|performance|refactors?|changed)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:性能优化与改进|性能优化|性能改进|优化与改进|优化|改进|重构|improvements?|enhancements?|performance|refactors?|changed)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex ImprovementGroupRegex();
 
-    [GeneratedRegex(@"^(?:其他变更|其他更新|其他|other\s+changes?|others?|misc|miscellaneous)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:其他变更|其他更新|其他|other\s+changes?|others?|misc|miscellaneous)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex OtherGroupRegex();
 
     [GeneratedRegex(@"^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex VersionOnlyHeadingRegex();
 
-    [GeneratedRegex(@"^\*{0,2}(?:Full\s+Changelog|完整变更记录)\*{0,2}\s*[:：]\s*(?:\[[^\]]+\]\((?<url>https?://[^)\s]+)\)|(?<url>https?://\S+))\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^\*{0,2}(?:Full\s+Changelog|完整变更记录)\*{0,2}\s*[:：]\s*(?:\[[^\]]+\]\((?<url>https?://[^)\s]+)\)|(?<url>https?://\S+))\s*$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FullChangelogLineRegex();
 
-    [GeneratedRegex(@"^感谢本版本贡献者\s*[:：]\s*(?<names>.+)$", RegexOptions.Compiled)]
+    [GeneratedRegex(@"^感谢本版本贡献者\s*[:：]\s*(?<names>.+)$喵~", RegexOptions.Compiled)]
     private static partial Regex ContributorsLineRegex();
 
-    [GeneratedRegex(@"^(?:提示|注|注意|Note)\s*[:：].*(?:nupkg|releases\.\*\.json|自动更新元数据|普通用户无需手动下载)", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:提示|注|注意|Note)\s*[:：].*(?:nupkg|releases\.\*\.json|自动更新元数据|普通用户无需手动下载)喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex MetadataHintLineRegex();
 
-    [GeneratedRegex(@"^[-*+]\s*(?:windows|linux|android|ios|ipados|macos|mac|osx|download|下载|安装包)[^:：]*[:：]\s*(?:\[.+?\]\(.+?\)|https?://\S+|.+\.(?:apk|ipa|exe|msi|zip|appimage|pkg|dmg|deb|rpm|tar\.gz|nupkg))\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^[-*+]\s*(?:windows|linux|android|ios|ipados|macos|mac|osx|download|下载|安装包)[^:：]*[:：]\s*(?:\[.+?\]\(.+?\)|https?://\S+|.+\.(?:apk|ipa|exe|msi|zip|appimage|pkg|dmg|deb|rpm|tar\.gz|nupkg))\s*$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex DownloadLineRegex();
 }

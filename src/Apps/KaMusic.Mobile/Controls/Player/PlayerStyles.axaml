@@ -25,6 +25,12 @@
   <Style Selector="Button.player-icon.liked PathIcon">
     <Setter Property="Foreground" Value="#FF7092" />
   </Style>
+  <Style Selector="Button.player-icon.inroom PathIcon">
+    <Setter Property="Foreground" Value="#FF7092" />
+  </Style>
+  <Style Selector="Button.player-icon.inroom TextBlock">
+    <Setter Property="Foreground" Value="#FF7092" />
+  </Style>
   <Style Selector="Button.player-icon.play PathIcon">
     <Setter Property="Foreground" Value="#241933" />
   </Style>

@@ -48,9 +48,10 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
         Search = search;
         Rank = rank;
         AudioMatch = audioMatch;
+        ListenTogether = new KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService(player);
         _messenger = messenger;
         _login = login;
-        _searchPage = new MobilePage("搜索", Search);
+        _searchPage = new MobilePage("搜索喵~", Search);
         Navigation.SetTabs(Discover, new MobilePage("漫游", daily) { PlaylistSource = Discover }, Library, Profile);
         Navigation.CurrentPageChanged += OnPageChanged;
         Player.PropertyChanged += OnPlayerChanged;
@@ -76,6 +77,7 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
     public SearchViewModel Search { get; }
     public RankViewModel Rank { get; }
     public IAudioMatchDialogService AudioMatch { get; }
+    public KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService ListenTogether { get; }
 
     public int SelectedTabIndex
     {
@@ -392,6 +394,7 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
         Player.PropertyChanged -= OnPlayerChanged;
         NowPlaying.PropertyChanged -= OnNowPlayingChanged;
         Comments.LoginRequested -= OnCommentsLoginRequested;
+        ListenTogether.Dispose();
         Comments.Dispose();
         Profile.History.Deactivate();
         Profile.Login.StopQrPolling();

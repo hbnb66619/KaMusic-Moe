@@ -133,7 +133,7 @@
     </Style>
   </UserControl.Styles>
   <Grid>
-    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="我的" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
+    <v:VelaNavigationBar x:Name="Header" ZIndex="1" Title="我的喵~" DisplayMode="LargeTitle" CollapseLayoutHeight="False"
                          UseGlassChrome="True" SurfaceMaterial="LiquidGlass" ScrollEdgeStyle="SoftBlur"
                          ScrollOffset="{Binding #TabScroll.(v:VelaMobileChrome.ScrollOffset)}">
       <v:VelaNavigationBar.TrailingContent>
@@ -173,16 +173,16 @@
                               Width="64" Height="64" Tone="Accent" Source="{Binding #Portrait.Source}" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
                   <TextBlock FontSize="20" FontWeight="Bold" Text="{Binding UserName}" TextTrimming="CharacterEllipsis" />
-                  <TextBlock Classes="caption" FontSize="12" IsVisible="{Binding !IsLoggedIn}" Text="登录同步歌单、听歌记录与云盘" />
+                  <TextBlock Classes="caption" FontSize="12" IsVisible="{Binding !IsLoggedIn}" Text="登录同步歌单、听歌记录与云盘喵~" />
                   <WrapPanel IsVisible="{Binding IsLoggedIn}">
                     <v:VelaBadge Tone="Accent" Size="Small" IsVisible="{Binding IsVip}" Content="VIP" Margin="0,0,5,0" />
                     <v:VelaBadge Tone="Accent" Size="Small" IsVisible="{Binding History.HasCloudGrade}"
                                  Content="{Binding History.CloudGradeBadgeText}" />
                   </WrapPanel>
                 </StackPanel>
-                <Button Grid.Column="2" Classes="primary" Content="登录" AutomationProperties.Name="登录酷狗音乐"
+                <Button Grid.Column="2" Classes="primary" Content="登录喵~" AutomationProperties.Name="登录酷狗音乐"
                         MinHeight="44" Padding="16,0" CornerRadius="22" Command="{Binding OpenLoginCommand}" IsVisible="{Binding !IsLoggedIn}" />
-                <Button Grid.Column="2" Classes="ghost" Content="退出登录" Padding="8,0" CornerRadius="22"
+                <Button Grid.Column="2" Classes="ghost" Content="退出登录喵~" Padding="8,0" CornerRadius="22"
                         MinHeight="44" Command="{Binding LogoutCommand}" IsVisible="{Binding IsLoggedIn}" />
               </Grid>
 
@@ -190,17 +190,17 @@
                 <Grid ColumnDefinitions="*,Auto,*,Auto,*">
                   <StackPanel Spacing="2" HorizontalAlignment="Center">
                     <TextBlock Classes="metric-value" Text="{Binding History.ListenedMetric?.DisplayValue, TargetNullValue='--'}" />
-                    <TextBlock Classes="metric-label" Text="近30天时长" />
+                    <TextBlock Classes="metric-label" Text="近30天时长喵~" />
                   </StackPanel>
                   <Border Grid.Column="1" Classes="vdivider" />
                   <StackPanel Grid.Column="2" Spacing="2" HorizontalAlignment="Center">
                     <TextBlock Classes="metric-value" Text="{Binding History.PlaysMetric?.DisplayValue, TargetNullValue='0 次'}" />
-                    <TextBlock Classes="metric-label" Text="播放次数" />
+                    <TextBlock Classes="metric-label" Text="播放次数喵~" />
                   </StackPanel>
                   <Border Grid.Column="3" Classes="vdivider" />
                   <StackPanel Grid.Column="4" Spacing="2" HorizontalAlignment="Center">
                     <TextBlock Classes="metric-value" Text="{Binding History.SongsMetric?.DisplayValue, TargetNullValue='0 首'}" />
-                    <TextBlock Classes="metric-label" Text="听过曲目" />
+                    <TextBlock Classes="metric-label" Text="听过曲目喵~" />
                   </StackPanel>
                 </Grid>
               </Border>
@@ -213,10 +213,10 @@
           <StackPanel Spacing="10">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
               <StackPanel Spacing="2" VerticalAlignment="Center">
-                <TextBlock Classes="section" FontSize="17" Text="听歌足迹" />
-                <TextBlock x:Name="FootprintSubtitle" Classes="byline" FontSize="12" Text="本机听歌足迹 · 登录后可同步云端" />
+                <TextBlock Classes="section" FontSize="17" Text="听歌足迹喵~" />
+                <TextBlock x:Name="FootprintSubtitle" Classes="byline" FontSize="12" Text="本机听歌足迹 · 登录后可同步云端喵~" />
               </StackPanel>
-              <Button Grid.Column="1" x:Name="OpenFootprint" Classes="ghost more" Content="统计  ›"
+              <Button Grid.Column="1" x:Name="OpenFootprint" Classes="ghost more" Content="统计喵~›"
                       Command="{Binding OpenHistoryCommand}" AutomationProperties.Name="播放历史与统计" />
             </Grid>
 
@@ -260,14 +260,14 @@
                     BorderBrush="{DynamicResource MobileAmbientCardBorderBrush}" BorderThickness="1">
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                 <StackPanel Spacing="2" VerticalAlignment="Center">
-                  <TextBlock FontSize="13" FontWeight="SemiBold" Text="播放几首歌，开启听歌足迹" TextTrimming="CharacterEllipsis" />
-                  <TextBlock Classes="byline" FontSize="11" Text="自动记录近30天热力图与常听歌手" TextTrimming="CharacterEllipsis" />
+                  <TextBlock FontSize="13" FontWeight="SemiBold" Text="播放几首歌，开启听歌足迹喵~" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="byline" FontSize="11" Text="自动记录近30天热力图与常听歌手喵~" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 <Button Grid.Column="1" Classes="primary"
                         MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
                         MinWidth="{DynamicResource VelaMobileTouchTargetMin}"
                         Padding="14,0" CornerRadius="{DynamicResource VelaRadiusPill}"
-                        FontSize="{DynamicResource VelaTextXs}" Content="去发现好歌" Click="GoDiscover" />
+                        FontSize="{DynamicResource VelaTextXs}" Content="去发现好歌喵~" Click="GoDiscover" />
               </Grid>
             </Border>
           </StackPanel>
@@ -290,10 +290,10 @@
               <Border Background="{DynamicResource StudioSecondaryGlowBrush}" IsHitTestVisible="False" />
               <StackPanel Margin="14,13,14,12" Spacing="10">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                  <TextBlock Classes="section" FontSize="17" Text="音频工作室" />
+                  <TextBlock Classes="section" FontSize="17" Text="音频工作室喵~" />
                   <Border Grid.Column="1" CornerRadius="12" Padding="10,4" VerticalAlignment="Center"
                           Background="{DynamicResource VelaAccentSubtleBrush}">
-                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource VelaAccentBrush}" Text="均衡器  ›" />
+                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource VelaAccentBrush}" Text="均衡器喵~›" />
                   </Border>
                 </Grid>
                 <Grid ColumnDefinitions="*,126" ColumnSpacing="10">
@@ -312,7 +312,7 @@
                     </Border>
                     <Border Classes="studio-pill" Background="{DynamicResource MobileAmbientPillBrush}"
                             IsVisible="{Binding Settings.AudioEffectsBadge, Converter={x:Static StringConverters.IsNullOrEmpty}}">
-                      <TextBlock Foreground="{DynamicResource VelaTextSecondaryBrush}" Text="自动声道" />
+                      <TextBlock Foreground="{DynamicResource VelaTextSecondaryBrush}" Text="自动声道喵~" />
                     </Border>
                   </WrapPanel>
                   <ext:MiniEqVisualizer x:Name="EqVisualizer" Grid.Column="1" Height="48" VerticalAlignment="Center"
@@ -329,8 +329,8 @@
         <Border Classes="card" Padding="8,6,8,8" IsVisible="{Binding !!#RecentSongs.ItemCount}">
           <StackPanel>
             <Grid ColumnDefinitions="*,Auto" Margin="8,0,0,2">
-              <TextBlock Classes="section" FontSize="17" Text="最近听过" />
-              <Button Grid.Column="1" Classes="ghost more" Content="全部  ›" Command="{Binding OpenHistoryCommand}" />
+              <TextBlock Classes="section" FontSize="17" Text="最近听过喵~" />
+              <Button Grid.Column="1" Classes="ghost more" Content="全部喵~›" Command="{Binding OpenHistoryCommand}" />
             </Grid>
             <ItemsControl x:Name="RecentSongs">
               <ItemsControl.ItemTemplate>
@@ -355,8 +355,8 @@
         <!-- 5. Appearance & Preferences (with 8-Color Accent Swatches) -->
         <Border Classes="card" Padding="0,12,0,2">
           <StackPanel>
-            <TextBlock Classes="section" Text="外观与偏好" FontSize="17" Margin="16,0,16,4" />
-            <v:VelaSettingsRow Title="主题外观" Icon="{StaticResource VelaIconPalette}">
+            <TextBlock Classes="section" Text="外观与偏好喵~" FontSize="17" Margin="16,0,16,4" />
+            <v:VelaSettingsRow Title="主题外观喵~" Icon="{StaticResource VelaIconPalette}">
               <v:VelaSegmentedControl ItemsSource="{Binding Settings.ThemeOptions}" AutoScrollToSelectedItem="False"
                                       Background="{DynamicResource MobileAmbientPillBrush}"
                                       SelectedIndex="{Binding Settings.ThemeIndex, Mode=TwoWay}" AutomationProperties.Name="主题外观" />
@@ -364,7 +364,7 @@
             <Border Classes="divider" Padding="16,10,16,12">
               <StackPanel Spacing="8">
                 <Grid ColumnDefinitions="*,Auto">
-                  <TextBlock FontSize="14" FontWeight="Medium" Text="主题强调色" VerticalAlignment="Center" />
+                  <TextBlock FontSize="14" FontWeight="Medium" Text="主题强调色喵~" VerticalAlignment="Center" />
                   <TextBlock Grid.Column="1" Classes="byline" FontSize="12" Text="{Binding Settings.SelectedAccent.Name}" VerticalAlignment="Center" />
                 </Grid>
                 <ItemsControl x:Name="AccentSwatches" ItemsSource="{Binding Settings.AccentOptions}">
@@ -387,12 +387,12 @@
               </StackPanel>
             </Border>
             <Border Classes="divider">
-              <v:VelaSettingsRow Title="音质与播放设置" Icon="{StaticResource VelaIconSliders}"
+              <v:VelaSettingsRow Title="音质与播放设置喵~" Icon="{StaticResource VelaIconSliders}"
                                  Description="{Binding Settings.Player.MusicQuality, Converter={StaticResource PlaybackQualityDisplayConverter}}"
                                  IsClickable="True" ShowChevron="True" Command="{Binding OpenSettingsCommand}" />
             </Border>
             <Border Classes="divider">
-              <v:VelaSettingsRow Title="检查更新" Icon="{StaticResource VelaIconInfo}" Description="{Binding Settings.VersionText}"
+              <v:VelaSettingsRow Title="检查更新喵~" Icon="{StaticResource VelaIconInfo}" Description="{Binding Settings.VersionText}"
                                  IsClickable="True" ShowChevron="True" Command="{Binding Settings.CheckForUpdatesCommand}" />
             </Border>
             <ext:UpdateStatus DataContext="{Binding Settings}" />

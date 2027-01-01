@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <ApplicationId>com.kamusic.android</ApplicationId>
-    <ApplicationTitle>KaMusic</ApplicationTitle>
+    <ApplicationTitle>猫娘音乐</ApplicationTitle>
     <Version Condition="'$(BUILD_VERSION)' != ''">$([System.Text.RegularExpressions.Regex]::Replace('$(BUILD_VERSION)', '^v', ''))</Version>
     <InformationalVersion Condition="'$(BUILD_VERSION)' != ''">$(Version)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion Condition="'$(BUILD_VERSION)' != ''">false</IncludeSourceRevisionInInformationalVersion>

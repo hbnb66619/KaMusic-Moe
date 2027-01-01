@@ -8,9 +8,9 @@
                  IsVisible="{Binding IsDownloadingUpdate}" AutomationProperties.Name="更新下载进度" />
     <TextBlock Classes="caption" Text="{Binding UpdateMessage}" TextWrapping="Wrap" />
     <WrapPanel HorizontalAlignment="Right">
-      <Button Classes="ghost" Content="浏览器打开" MinHeight="44" IsVisible="{Binding CanOpenRelease}"
+      <Button Classes="ghost" Content="浏览器打开喵~" MinHeight="44" IsVisible="{Binding CanOpenRelease}"
               Command="{Binding OpenReleaseCommand}" />
-      <Button Classes="primary" Content="继续安装" MinHeight="44" IsVisible="{Binding HasPendingInstallApk}"
+      <Button Classes="primary" Content="继续安装喵~" MinHeight="44" IsVisible="{Binding HasPendingInstallApk}"
               Command="{Binding ContinueInstallCommand}" />
     </WrapPanel>
   </StackPanel>

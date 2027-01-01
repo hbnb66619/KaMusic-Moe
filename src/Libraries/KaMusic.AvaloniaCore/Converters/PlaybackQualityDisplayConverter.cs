@@ -11,11 +11,11 @@ public sealed class PlaybackQualityDisplayConverter : IValueConverter
     {
         return value?.ToString()?.ToLowerInvariant() switch
         {
-            AudioQuality.Standard => "标准",
-            AudioQuality.High => "高品",
-            AudioQuality.Lossless => "无损",
+            AudioQuality.Standard => "标准喵~",
+            AudioQuality.High => "高品喵~",
+            AudioQuality.Lossless => "无损喵~",
             AudioQuality.HiRes => "Hi-Res",
-            null or "" => "标准",
+            null or "" => "标准喵~",
             var other => other
         };
     }

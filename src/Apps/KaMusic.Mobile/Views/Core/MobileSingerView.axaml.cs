@@ -59,8 +59,8 @@ public partial class MobileSingerView : UserControl
     {
         Tracks.ScrollToTop();
         var searching = !string.IsNullOrWhiteSpace(SongQuery.Text);
-        Tracks.EmptyTitle = searching ? "暂无匹配的歌曲" : "暂无歌曲";
-        EmptyAlbums.Title = searching ? "暂无匹配的专辑" : "暂无专辑";
+        Tracks.EmptyTitle = searching ? "暂无匹配的歌曲喵~" : "暂无歌曲喵~";
+        EmptyAlbums.Title = searching ? "暂无匹配的专辑喵~" : "暂无专辑喵~";
     }
 
     private void ShowMore(object? sender, RoutedEventArgs e)
@@ -77,7 +77,7 @@ public partial class MobileSingerView : UserControl
             }
         }).ToList();
         if (Tracks.Songs?.Count > 0)
-            actions.Add(new() { Title = "批量管理", Command = Tracks.ShowBatchCommand });
+            actions.Add(new() { Title = "批量管理喵~", Command = Tracks.ShowBatchCommand });
         Shell?.ActionSheets.ShowActionSheet(actions);
     }
 }

@@ -15,7 +15,7 @@ public partial class AudioOutputSettings : UserControl
     {
         if (DataContext is MobileSettingsViewModel settings)
             this.FindAncestorOfType<MobileMainView>()?.Shell.ActionSheets.ShowActionSheet(
-                ChannelActions(settings), new TextBlock { Text = "多声道适配", FontSize = 18 });
+                ChannelActions(settings), new TextBlock { Text = "多声道适配喵~", FontSize = 18 });
     }
 
     internal static IEnumerable<VelaActionSheetItem> ChannelActions(MobileSettingsViewModel settings) =>

@@ -121,7 +121,7 @@ public sealed class FavoritePlaylistService
     {
         if (!await _addToPlaylistDialogLock.WaitAsync(0))
         {
-            ShowToast(NotificationType.Information, "请稍候", "歌单列表正在加载中...");
+            ShowToast(NotificationType.Information, "请稍候喵~", "歌单列表正在加载中...喵~");
             return;
         }
 
@@ -133,7 +133,7 @@ public sealed class FavoritePlaylistService
 
             if (onlinePlaylists.Count == 0)
             {
-                ShowToast(NotificationType.Warning, "提示", "请先创建歌单");
+                ShowToast(NotificationType.Warning, "提示喵~", "请先创建歌单喵~");
                 return;
             }
 
@@ -164,7 +164,7 @@ public sealed class FavoritePlaylistService
     {
         if (songs.Count == 0)
         {
-            ShowToast(NotificationType.Warning, "没有可操作的歌曲", "当前详情页还没有已加载的歌曲。");
+            ShowToast(NotificationType.Warning, "没有可操作的歌曲喵~", "当前详情页还没有已加载的歌曲。喵~");
             return Task.CompletedTask;
         }
 
@@ -199,7 +199,7 @@ public sealed class FavoritePlaylistService
     {
         if (!await _addToPlaylistDialogLock.WaitAsync(0))
         {
-            ShowToast(NotificationType.Information, "请稍候", "歌单列表正在加载中...");
+            ShowToast(NotificationType.Information, "请稍候喵~", "歌单列表正在加载中...喵~");
             return;
         }
 
@@ -211,7 +211,7 @@ public sealed class FavoritePlaylistService
 
             if (onlinePlaylists.Count == 0)
             {
-                ShowToast(NotificationType.Warning, "提示", "请先创建歌单");
+                ShowToast(NotificationType.Warning, "提示喵~", "请先创建歌单喵~");
                 return;
             }
 
@@ -235,7 +235,7 @@ public sealed class FavoritePlaylistService
 
     private async Task<IReadOnlyList<UserPlaylistItem>?> EnsureOnlinePlaylistsLoadedWithProgressAsync()
     {
-        ShowProgressDialog("加载歌单", "正在获取你的歌单列表...");
+        ShowProgressDialog("加载歌单喵~", "正在获取你的歌单列表...喵~");
         OperationResult<IReadOnlyList<UserPlaylistItem>> result;
         try
         {
@@ -251,17 +251,17 @@ public sealed class FavoritePlaylistService
 
         var title = result.ErrorCode switch
         {
-            FavoriteLibraryService.ErrorCodePlaylistNotInitialized => "歌单未初始化",
-            FavoriteLibraryService.ErrorCodeTimeout => "加载超时",
-            _ => "加载失败"
+            FavoriteLibraryService.ErrorCodePlaylistNotInitialized => "歌单未初始化喵~",
+            FavoriteLibraryService.ErrorCodeTimeout => "加载超时喵~",
+            _ => "加载失败喵~"
         };
-        ShowToast(ToNotificationType(result.Severity), title, result.Message ?? "歌单列表获取失败，请稍后再试。");
+        ShowToast(ToNotificationType(result.Severity), title, result.Message ?? "歌单列表获取失败，请稍后再试。喵~");
         return null;
     }
 
     private async Task AddSongToPlaylistInnerAsync(SongItem song, string playlistId, string playlistName)
     {
-        ShowProgressDialog("正在添加", $"准备将「{song.Name}」加入「{playlistName}」...");
+        ShowProgressDialog("正在添加喵~", $"准备将「{song.Name}」加入「{playlistName}」...喵~");
         OperationResult result;
         try
         {
@@ -273,10 +273,10 @@ public sealed class FavoritePlaylistService
         }
 
         var title = result.Succeeded
-            ? "添加成功"
+            ? "添加成功喵~"
             : result.ErrorCode == FavoriteLibraryService.ErrorCodeTimeout
-                ? "添加超时"
-                : "添加失败";
+                ? "添加超时喵~"
+                : "添加失败喵~";
         ShowToast(ToNotificationType(result.Severity), title, result.Message ?? string.Empty);
     }
 
@@ -292,7 +292,7 @@ public sealed class FavoritePlaylistService
             .Select(static p => new PlaylistTarget(p.ListId, p.Name))
             .ToArray();
 
-        ShowProgressDialog("正在添加", $"准备将 {tracks.Length} 首歌曲加入 {targets.Length} 个歌单...");
+        ShowProgressDialog("正在添加喵~", $"准备将 {tracks.Length} 首歌曲加入 {targets.Length} 个歌单...喵~");
         OperationResult<BatchAddToPlaylistsResult> result;
         try
         {
@@ -305,11 +305,11 @@ public sealed class FavoritePlaylistService
 
         var title = result.ErrorCode switch
         {
-            FavoriteLibraryService.ErrorCodeNoValidTracks => "没有可添加的歌曲",
-            FavoriteLibraryService.ErrorCodeTimeout => "添加超时",
-            _ when result.Succeeded && result.Severity == OperationSeverity.Warning => "部分成功",
-            _ when result.Succeeded => "添加成功",
-            _ => "添加失败"
+            FavoriteLibraryService.ErrorCodeNoValidTracks => "没有可添加的歌曲喵~",
+            FavoriteLibraryService.ErrorCodeTimeout => "添加超时喵~",
+            _ when result.Succeeded && result.Severity == OperationSeverity.Warning => "部分成功喵~",
+            _ when result.Succeeded => "添加成功喵~",
+            _ => "添加失败喵~"
         };
         ShowToast(ToNotificationType(result.Severity), title, result.Message ?? string.Empty);
     }

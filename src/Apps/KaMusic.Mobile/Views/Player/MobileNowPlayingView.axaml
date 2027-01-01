@@ -130,7 +130,7 @@
                             AutomationProperties.Name="播放速度" Click="OnSpeedClick" />
                   </StackPanel>
                 </Grid>
-                <Grid x:Name="Utilities" Grid.Row="2" ColumnDefinitions="*,*,*,*,*" Margin="0,10,0,2">
+                <Grid x:Name="Utilities" Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*" Margin="0,10,0,2">
                   <Button Classes="ghost player-icon" Classes.liked="{Binding Player.IsLiked}"
                           Command="{Binding Player.ToggleLikeCommand}" AutomationProperties.Name="喜欢或取消喜欢">
                     <PathIcon Width="23" Height="21" Data="{Binding Player.IsLiked, Converter={x:Static player:PlayerIcons.Favorite}}" />
@@ -163,6 +163,14 @@
                           Command="{Binding AddCurrentSongToPlaylistCommand}" IsEnabled="{Binding CanAddCurrentSongToPlaylist}">
                     <Path Width="23" Height="21" Stretch="Uniform" Stroke="White" StrokeThickness="1.8" StrokeLineCap="Round"
                           Data="M1 3H20 M1 10H12 M1 17H9 M18 13V23 M13 18H23" />
+                  </Button>
+                  <Button x:Name="ListenTogetherButton" Grid.Column="5" Classes="ghost player-icon"
+                          AutomationProperties.Name="一起听" Click="OnListenTogetherClick">
+                    <StackPanel Spacing="1">
+                      <PathIcon Width="26" Height="24" Data="{x:Static player:PlayerIcons.Together}" />
+                      <TextBlock x:Name="ListenTogetherLabel" Text="房间中" IsVisible="False" FontSize="9"
+                                 HorizontalAlignment="Center" />
+                    </StackPanel>
                   </Button>
                 </Grid>
                 <v:VelaElasticSlider x:Name="ProgressSlider" Grid.Row="3" Classes="seek slim" Minimum="0"
@@ -222,7 +230,7 @@
                       </MultiBinding>
                     </lyrics:LyricView.IsActive>
                   </lyrics:LyricView>
-                  <TextBlock Text="暂无歌词" IsVisible="{Binding !Player.RenderLyricLines.Count}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.72" />
+                  <TextBlock Text="暂无歌词喵~" IsVisible="{Binding !Player.RenderLyricLines.Count}" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.72" />
                   <StackPanel x:Name="LyricsBar" Grid.Row="1" HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
                     <Border Width="40" Height="40" CornerRadius="20" ClipToBounds="True" Background="#24FFFFFF"
                             v:VelaExpandableSheet.IsSharedAnchor="{Binding #NowPlaying.IsLyricsPageActive}">

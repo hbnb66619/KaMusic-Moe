@@ -77,7 +77,7 @@ internal sealed class MobileSilkStage : UserControl
                 ReportFirstFrame();
                 diagnostic.IsVisible = fume.LastError is not null || fume.FrameStatistics.SubmittedFrames == 0;
                 if (diagnostic.IsVisible)
-                    text.Text = fume.LastError ?? "浮名尚未获得 OpenGL 渲染上下文。请尝试切换播放主题。";
+                    text.Text = fume.LastError ?? "浮名尚未获得 OpenGL 渲染上下文。请尝试切换播放主题。喵~";
             };
         }
         _surface.InitializationFailed += (_, e) => Log.Warning(e.Exception, "{Theme} GL failure {Error}", _theme, e.Message);

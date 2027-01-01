@@ -165,7 +165,7 @@ public partial class MobilePersonalFmView : UserControl
         try
         {
             _channelOptions.Clear();
-            _channelOptions.Add(new RoamChannelOption("私人漫游", null));
+            _channelOptions.Add(new RoamChannelOption("私人漫游喵~", null));
             if (_discover is not null)
             {
                 foreach (var card in _discover.TopCards)
@@ -368,7 +368,7 @@ public partial class MobilePersonalFmView : UserControl
 
         if (inPersonal)
         {
-            CrateBadgeText.Text = "私人漫游";
+            CrateBadgeText.Text = "私人漫游喵~";
             FmModeControlsHost.IsVisible = true;
             FmStatusText.IsVisible = true;
             ChannelStatusText.IsVisible = false;
@@ -440,8 +440,8 @@ public partial class MobilePersonalFmView : UserControl
             {
                 var hasChannels = (_discover?.TopCards.Count ?? 0) > 0;
                 PersonalEmptyHint.Text = _daily?.ShowFmLoginState == true
-                    ? (hasChannels ? "登录后解锁私人漫游待播流，也可先听精选频道" : "登录后开启私人漫游待播流")
-                    : "当前暂无待播曲目，点右上角换一批试试";
+                    ? (hasChannels ? "登录后解锁私人漫游待播流，也可先听精选频道喵~" : "登录后开启私人漫游待播流喵~")
+                    : "当前暂无待播曲目，点右上角换一批试试喵~";
                 JumpFirstChannelButton.IsVisible = hasChannels;
             }
             return;

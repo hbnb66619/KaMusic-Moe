@@ -97,7 +97,7 @@ public partial class MobileApp : Application
     }
 
     protected virtual Window CreateDesktopWindow(MobileMainView view) =>
-        new() { Content = view, Width = 393, Height = 852, Title = "KaMusic" };
+        new() { Content = view, Width = 393, Height = 852, Title = "猫娘音乐" };
 
     private void EnsureEnvironmentInitialized()
     {
@@ -620,7 +620,7 @@ public partial class MobileApp : Application
         catch (Exception error)
         {
             Log.Error(error, "移动端音频或媒体会话初始化失败");
-            toastManager?.CreateToast().WithTitle("音频初始化失败，播放可能受限")
+            toastManager?.CreateToast().WithTitle("音频初始化失败，播放可能受限喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(4)).Queue();
         }
         if (headless)

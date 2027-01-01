@@ -89,20 +89,20 @@
   </UserControl.DataTemplates>
   <Grid Margin="16,8,16,12" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
     <v:VelaSegmentedControl x:Name="Tabs" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
-      <x:String>播放记录</x:String>
-      <x:String>听歌统计</x:String>
+      <x:String>播放记录喵~</x:String>
+      <x:String>听歌统计喵~</x:String>
     </v:VelaSegmentedControl>
     <v:VelaSegmentedControl Grid.Row="1" x:Name="Sources" SelectedIndex="{Binding SelectedSourceIndex, Mode=TwoWay}"
                             IsVisible="{Binding IsTimelineTab}">
-      <x:String>全部</x:String>
-      <x:String>本机</x:String>
-      <x:String>云端</x:String>
+      <x:String>全部喵~</x:String>
+      <x:String>本机喵~</x:String>
+      <x:String>云端喵~</x:String>
     </v:VelaSegmentedControl>
     <v:VelaSegmentedControl Grid.Row="2" x:Name="Ranges" SelectedIndex="{Binding SelectedRangeIndex, Mode=TwoWay}">
-      <x:String>近7天</x:String>
-      <x:String>近30天</x:String>
-      <x:String>今年</x:String>
-      <x:String>全部</x:String>
+      <x:String>近7天喵~</x:String>
+      <x:String>近30天喵~</x:String>
+      <x:String>今年喵~</x:String>
+      <x:String>全部喵~</x:String>
     </v:VelaSegmentedControl>
 
     <!-- 播放记录：首次/云端同步加载态 -->
@@ -114,10 +114,10 @@
 
     <!-- 播放记录：云端筛选未登录 -->
     <v:VelaEmptyState Grid.Row="3" VerticalAlignment="Center" IsVisible="{Binding ShowCloudNeedLogin}"
-                      Title="登录后查看云端记录" Description="登录酷狗账号后，PC 与手机的播放历史会自动同步融合。"
+                      Title="登录后查看云端记录喵~" Description="登录酷狗账号后，PC 与手机的播放历史会自动同步融合。喵~"
                       Icon="{StaticResource VelaIconUser}">
       <v:VelaEmptyState.ActionContent>
-        <Button Classes="primary" Content="登录酷狗音乐" MinHeight="44"
+        <Button Classes="primary" Content="登录酷狗音乐喵~" MinHeight="44"
                 Command="{Binding $parent[views:MobileMainView].Shell.Profile.OpenLoginCommand}" />
       </v:VelaEmptyState.ActionContent>
     </v:VelaEmptyState>
@@ -127,7 +127,7 @@
                       Icon="{StaticResource VelaIconCalendar}" Title="{Binding TimelineEmptyTitle}"
                       Description="{Binding TimelineEmptyDescription}">
       <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-        <Button Classes="secondary" Content="刷新" MinHeight="44" Command="{Binding #TimelineRefresh.RefreshCommand}" />
+        <Button Classes="secondary" Content="刷新喵~" MinHeight="44" Command="{Binding #TimelineRefresh.RefreshCommand}" />
         <Button Classes="ghost" Content="{Binding CloudUploadButtonText}" MinHeight="44"
                 IsVisible="{Binding CanSyncCloud}" IsEnabled="{Binding !IsUploadingLocalToCloud}"
                 Command="{Binding UploadLocalHistoryToCloudCommand}" />
@@ -149,13 +149,13 @@
                 Command="{Binding UploadLocalHistoryToCloudCommand}">
           <TextBlock Text="{Binding CloudUploadButtonText}" TextTrimming="CharacterEllipsis" />
         </Button>
-        <Button Grid.Column="2" Classes="primary" Content="播放全部" MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
+        <Button Grid.Column="2" Classes="primary" Content="播放全部喵~" MinHeight="{DynamicResource VelaMobileTouchTargetMin}"
                 Command="{Binding PlayAllCommand}" IsEnabled="{Binding CanPlayAll}" />
       </Grid>
       <v:VelaPullToRefresh x:Name="TimelineRefresh" Grid.Row="2" IsRefreshing="{Binding IsLoading, Mode=OneWay}">
         <ListBox x:Name="Timeline" Classes="records" ItemsSource="{Binding TimelineItems}" Tag="{Binding PlaySongCommand}" />
       </v:VelaPullToRefresh>
-      <Button Grid.Row="3" Classes="ghost" Content="加载更早记录" IsVisible="{Binding HasMoreTimeline}"
+      <Button Grid.Row="3" Classes="ghost" Content="加载更早记录喵~" IsVisible="{Binding HasMoreTimeline}"
               MinHeight="44" HorizontalAlignment="Stretch" Command="{Binding LoadMoreCommand}" />
     </Grid>
 
@@ -165,9 +165,9 @@
       <v:VelaSkeleton IsLoading="{Binding ShowStatsLoading}" Height="72" />
     </StackPanel>
     <v:VelaEmptyState Grid.Row="3" IsVisible="{Binding ShowStatsEmpty}" VerticalAlignment="Center"
-                      Icon="{StaticResource VelaIconCalendar}" Title="这段时间本机还没有听歌统计"
-                      Description="在本机播放歌曲后，这里会统计实听时长、活跃日历与常听排行。">
-      <Button Classes="secondary" Content="刷新" MinHeight="44" Command="{Binding #TimelineRefresh.RefreshCommand}" />
+                      Icon="{StaticResource VelaIconCalendar}" Title="这段时间本机还没有听歌统计喵~"
+                      Description="在本机播放歌曲后，这里会统计实听时长、活跃日历与常听排行。喵~">
+      <Button Classes="secondary" Content="刷新喵~" MinHeight="44" Command="{Binding #TimelineRefresh.RefreshCommand}" />
     </v:VelaEmptyState>
     <ScrollViewer Grid.Row="3" IsVisible="{Binding ShowStatsContent}">
       <StackPanel Spacing="12" Margin="2,4,2,20">
@@ -179,7 +179,7 @@
           <ContentControl Grid.Row="1" Content="{Binding SongsMetric}" />
           <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding ArtistsMetric}" />
         </Grid>
-        <TextBlock Classes="section" Text="听歌足迹" />
+        <TextBlock Classes="section" Text="听歌足迹喵~" />
         <TextBlock Classes="caption" Text="{Binding HeatmapCaption}" />
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
                       ScrollChanged="OnHeatmapScrollChanged">
@@ -187,14 +187,14 @@
                                       Weeks="{Binding HeatmapWeeks}" CellSize="{Binding HeatmapCellSize}"
                                       CellGap="{Binding HeatmapCellGap}" FirstDayOfWeek="Monday"
                                       DayLabels="{Binding HeatmapDayLabels}" MonthLabelFormatter="{Binding HeatmapMonthFormatter}"
-                                      TooltipFormatter="{Binding HeatmapTooltipFormatter}" HoverHintText="轻触查看每天的听歌时长" />
+                                      TooltipFormatter="{Binding HeatmapTooltipFormatter}" HoverHintText="轻触查看每天的听歌时长喵~" />
         </ScrollViewer>
-        <TextBlock Classes="section" Text="听歌时段" />
+        <TextBlock Classes="section" Text="听歌时段喵~" />
         <TextBlock Classes="caption" Text="{Binding PeakHourText}" IsVisible="{Binding PeakHourText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         <charts:VelaBarChart Height="220" LabelStride="3"
                              Data="{Binding HourlyData, Converter={x:Static ext:HistoryChartAdapter.Hours}}"
                              ValueFormatter="{Binding HourlyValueFormatter}" AxisLabelFormatter="{Binding HourlyAxisFormatter}" />
-        <TextBlock Classes="section" Text="常听歌手" IsVisible="{Binding !!VisibleTopArtists.Count}" />
+        <TextBlock Classes="section" Text="常听歌手喵~" IsVisible="{Binding !!VisibleTopArtists.Count}" />
         <ItemsControl ItemsSource="{Binding VisibleTopArtists}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:HistoryArtistRow">
@@ -211,7 +211,7 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Classes="section" Text="常听歌曲" IsVisible="{Binding !!VisibleTopSongs.Count}" />
+        <TextBlock Classes="section" Text="常听歌曲喵~" IsVisible="{Binding !!VisibleTopSongs.Count}" />
         <ItemsControl ItemsSource="{Binding VisibleTopSongs}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:HistoryTopSongRow">
@@ -231,7 +231,7 @@
         </ItemsControl>
         <Button Classes="secondary" HorizontalAlignment="Stretch" MinHeight="44" IsVisible="{Binding CanExpandRanks}"
                 Content="{Binding ExpandRanksLabel}" Command="{Binding ToggleExpandRanksCommand}" />
-        <TextBlock Classes="section" Text="常听专辑" IsVisible="{Binding HasTopAlbums}" />
+        <TextBlock Classes="section" Text="常听专辑喵~" IsVisible="{Binding HasTopAlbums}" />
         <ItemsControl ItemsSource="{Binding TopAlbums}" IsVisible="{Binding HasTopAlbums}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate>

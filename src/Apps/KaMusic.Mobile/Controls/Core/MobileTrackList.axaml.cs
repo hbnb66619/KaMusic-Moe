@@ -18,11 +18,11 @@ public partial class MobileTrackList : UserControl
     public static readonly StyledProperty<bool> IsLoadingProperty =
         AvaloniaProperty.Register<MobileTrackList, bool>(nameof(IsLoading));
     public static readonly StyledProperty<string> EmptyTitleProperty =
-        AvaloniaProperty.Register<MobileTrackList, string>(nameof(EmptyTitle), "暂无歌曲");
+        AvaloniaProperty.Register<MobileTrackList, string>(nameof(EmptyTitle), "暂无歌曲喵~");
     public static readonly StyledProperty<ICommand?> CollectCommandProperty =
         AvaloniaProperty.Register<MobileTrackList, ICommand?>(nameof(CollectCommand));
     public static readonly StyledProperty<string> CollectLabelProperty =
-        AvaloniaProperty.Register<MobileTrackList, string>(nameof(CollectLabel), "收藏");
+        AvaloniaProperty.Register<MobileTrackList, string>(nameof(CollectLabel), "收藏喵~");
     public static readonly StyledProperty<ICommand?> LoadMoreCommandProperty =
         AvaloniaProperty.Register<MobileTrackList, ICommand?>(nameof(LoadMoreCommand));
     public static readonly StyledProperty<int?> LoadedCountProperty =

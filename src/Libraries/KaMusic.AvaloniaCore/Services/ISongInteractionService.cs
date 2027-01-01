@@ -63,8 +63,8 @@ public sealed class SongInteractionService(
         if (singer is null || string.IsNullOrWhiteSpace(singer.Name)) {
             toastManager.CreateToast()
                         .OfType(NotificationType.Warning)
-                        .WithTitle("搜索失败")
-                        .WithContent("该歌手不存在")
+                        .WithTitle("搜索失败喵~")
+                        .WithContent("该歌手不存在喵~")
                         .Dismiss()
                         .ByClicking()
                         .Dismiss()
@@ -78,8 +78,8 @@ public sealed class SongInteractionService(
         if (results == null || results.Count == 0) {
             toastManager.CreateToast()
                         .OfType(NotificationType.Warning)
-                        .WithTitle("搜索失败")
-                        .WithContent("未找到匹配的歌手")
+                        .WithTitle("搜索失败喵~")
+                        .WithContent("未找到匹配的歌手喵~")
                         .Dismiss()
                         .ByClicking()
                         .Dismiss()
@@ -97,7 +97,7 @@ public sealed class SongInteractionService(
         if (string.IsNullOrWhiteSpace(song.LocalFilePath) ||
             !LocalMediaAccess.Exists(song.LocalFilePath))
         {
-            ShowToast(NotificationType.Warning, "匹配失败", "只有本地音频文件支持歌词匹配");
+            ShowToast(NotificationType.Warning, "匹配失败喵~", "只有本地音频文件支持歌词匹配喵~");
             return;
         }
 
@@ -108,7 +108,7 @@ public sealed class SongInteractionService(
             var results = await searchClient.SearchAsync(keyword, pageSize: 30);
             if (results.Count == 0)
             {
-                ShowToast(NotificationType.Warning, "搜索失败", "未找到匹配的在线歌曲");
+                ShowToast(NotificationType.Warning, "搜索失败喵~", "未找到匹配的在线歌曲喵~");
                 return;
             }
 
@@ -118,7 +118,7 @@ public sealed class SongInteractionService(
 
             if (selection.Action == LocalLyricMatchAction.Embed && LocalMediaAccess.IsContentUri(song.LocalFilePath))
             {
-                ShowToast(NotificationType.Warning, "无法内嵌歌词", "此音频文档为只读，请选择临时歌词。");
+                ShowToast(NotificationType.Warning, "无法内嵌歌词喵~", "此音频文档为只读，请选择临时歌词。喵~");
                 return;
             }
 
@@ -126,15 +126,15 @@ public sealed class SongInteractionService(
             {
                 ShowToast(
                     NotificationType.Error,
-                    "内嵌失败",
-                    $"文件没有写权限，请修改权限后重试：{Path.GetFileName(song.LocalFilePath)}");
+                    "内嵌失败喵~",
+                    $"文件没有写权限，请修改权限后重试：{Path.GetFileName(song.LocalFilePath)}喵~");
                 return;
             }
 
             var lyric = await lyricsService.DownloadOnlineLyricAsync(selection.Song.Hash, selection.Song.Name);
             if (lyric is null)
             {
-                ShowToast(NotificationType.Warning, "匹配失败", "所选歌曲没有可用歌词");
+                ShowToast(NotificationType.Warning, "匹配失败喵~", "所选歌曲没有可用歌词喵~");
                 return;
             }
 
@@ -143,7 +143,7 @@ public sealed class SongInteractionService(
                 song.TemporaryLyricHash = selection.Song.Hash;
                 song.TemporaryLyricName = selection.Song.Name;
                 await playbackCommands.ReloadLyricsAsync(song);
-                ShowToast(NotificationType.Success, "匹配成功", "本次运行将使用所选在线歌词");
+                ShowToast(NotificationType.Success, "匹配成功喵~", "本次运行将使用所选在线歌词喵~");
                 return;
             }
 
@@ -151,8 +151,8 @@ public sealed class SongInteractionService(
             {
                 ShowToast(
                     NotificationType.Warning,
-                    "内嵌失败",
-                    "当前播放的歌曲不能写入内嵌歌词，请切换到其他歌曲后重试");
+                    "内嵌失败喵~",
+                    "当前播放的歌曲不能写入内嵌歌词，请切换到其他歌曲后重试喵~");
                 return;
             }
 
@@ -160,18 +160,18 @@ public sealed class SongInteractionService(
             song.TemporaryLyricHash = "";
             song.TemporaryLyricName = "";
             await playbackCommands.ReloadLyricsAsync(song);
-            ShowToast(NotificationType.Success, "写入成功", "歌词已内嵌到本地音频文件");
+            ShowToast(NotificationType.Success, "写入成功喵~", "歌词已内嵌到本地音频文件喵~");
         }
         catch (Exception ex) when (IsPermissionDenied(ex))
         {
             ShowToast(
                 NotificationType.Error,
-                "内嵌失败",
-                $"文件没有写权限，请修改权限后重试：{Path.GetFileName(song.LocalFilePath)}");
+                "内嵌失败喵~",
+                $"文件没有写权限，请修改权限后重试：{Path.GetFileName(song.LocalFilePath)}喵~");
         }
         catch (Exception ex)
         {
-            ShowToast(NotificationType.Error, "歌词匹配失败", ex.Message);
+            ShowToast(NotificationType.Error, "歌词匹配失败喵~", ex.Message);
         }
     }
 

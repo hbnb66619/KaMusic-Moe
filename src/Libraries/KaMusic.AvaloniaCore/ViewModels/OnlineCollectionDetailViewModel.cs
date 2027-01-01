@@ -18,8 +18,8 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
 {
     private const string DefaultSongCover = CoverAssets.Song;
     private const string DefaultCardCover = CoverAssets.Playlist;
-    private const string DefaultLoadErrorTitle = "歌曲列表加载失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "歌曲列表加载失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
     private const int PlaylistSongPageSize = 200;
     private const int AlbumSongPageSize = 50;
 
@@ -89,7 +89,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
     public bool HasCollectionId => _detailType == DetailType.Album
         ? _albumId > 0 && !string.IsNullOrWhiteSpace(DetailTitle)
         : !string.IsNullOrWhiteSpace(_playlistGlobalId);
-    public string CollectTooltip => _detailType == DetailType.Album ? "收藏专辑" : "收藏歌单";
+    public string CollectTooltip => _detailType == DetailType.Album ? "收藏专辑喵~" : "收藏歌单喵~";
 
     private OnlineCollectionDetailViewModel(
         PlaylistClient playlistClient,
@@ -145,7 +145,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
             DetailType.Playlist,
             item.GlobalId,
             item.Name,
-            $"{item.SongCount} 首歌曲 - {item.CreatorName}",
+            $"{item.SongCount} 首歌曲 - {item.CreatorName}喵~",
             string.IsNullOrWhiteSpace(item.Cover) ? DefaultCardCover : item.Cover,
             item.GlobalId,
             item.Name,
@@ -232,7 +232,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                 {
                     _logger.LogWarning("Playlist detail response is null. detailId={DetailId} page={Page}",
                         _detailId, _currentPage);
-                    MarkPageFailure(isInitialLoad, "服务器未返回歌单数据，请稍后重试");
+                    MarkPageFailure(isInitialLoad, "服务器未返回歌单数据，请稍后重试喵~");
                     return;
                 }
 
@@ -241,7 +241,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                     _logger.LogError("Error : {ErrorCode}", data.ErrorCode);
                     if (data.ErrorCode != 0 && data.Songs.Count == 0)
                     {
-                        MarkPageFailure(isInitialLoad, $"歌曲列表加载失败（错误码：{data.ErrorCode}）");
+                        MarkPageFailure(isInitialLoad, $"歌曲列表加载失败（错误码：{data.ErrorCode}）喵~");
                         return;
                     }
                 }
@@ -254,7 +254,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                 {
                     var singerName = s.Singers.Count > 0
                         ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray())
-                        : "未知";
+                        : "未知喵~";
                     return new SongItem
                     {
                         Name = s.Name,
@@ -280,7 +280,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
 
                 if (songs == null)
                 {
-                    MarkPageFailure(isInitialLoad, "服务器未返回专辑数据，请稍后重试");
+                    MarkPageFailure(isInitialLoad, "服务器未返回专辑数据，请稍后重试喵~");
                     return;
                 }
 
@@ -291,7 +291,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                 {
                     var singerName = s.Singers.Count > 0
                         ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray())
-                        : "未知";
+                        : "未知喵~";
 
                     return new SongItem
                     {
@@ -382,8 +382,8 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                 _messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.Created));
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
-                    .WithTitle("收藏成功")
-                    .WithContent($"已将「{_playlistName}」收藏到我的歌单")
+                    .WithTitle("收藏成功喵~")
+                    .WithContent($"已将「{_playlistName}」收藏到我的歌单喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -394,7 +394,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
             _logger.LogError(ex, "收藏歌单失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("收藏失败")
+                .WithTitle("收藏失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
@@ -419,8 +419,8 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
                 _messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.Created));
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Success)
-                    .WithTitle("收藏成功")
-                    .WithContent($"已将专辑「{DetailTitle}」收藏到我的歌单")
+                    .WithTitle("收藏成功喵~")
+                    .WithContent($"已将专辑「{DetailTitle}」收藏到我的歌单喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -431,7 +431,7 @@ public partial class OnlineCollectionDetailViewModel : PageViewModelBase, ILoadE
             _logger.LogError(ex, "收藏专辑失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("收藏失败")
+                .WithTitle("收藏失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()

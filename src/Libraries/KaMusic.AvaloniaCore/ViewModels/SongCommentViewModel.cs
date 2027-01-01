@@ -196,7 +196,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
     public bool HasCommentCount => CanViewComments && TotalCount > 0;
     public string CommentCountBadgeText => CommentItemViewModel.FormatBadgeCount(TotalCount);
-    public string HeaderTitle => TotalCount > 0 ? $"评论 ({CommentItemViewModel.FormatCompactCount(TotalCount)})" : "评论";
+    public string HeaderTitle => TotalCount > 0 ? $"评论 ({CommentItemViewModel.FormatCompactCount(TotalCount)})喵~" : "评论喵~";
     public MusicCommentOrder CurrentOrder => (MusicCommentOrder)Math.Clamp(SelectedOrderIndex, 0, 2);
 
     public bool ShowUnsupported => !CanViewComments;
@@ -207,19 +207,19 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
     public bool ShowEndOfList => ShowList && HasLoadedOnce && !IsLoading && !IsLoadingMore && !HasMore;
 
     public bool IsReplying => ReplyTarget is not null;
-    public string ReplyBannerText => ReplyTarget is null ? "" : $"回复 @{ReplyTarget.UserName}";
+    public string ReplyBannerText => ReplyTarget is null ? "" : $"回复 @{ReplyTarget.UserName}喵~";
     public bool CanCompose => CanViewComments && IsLoggedIn;
     public bool IsComposerInputEnabled => CanCompose && !IsSubmitting;
     public bool CanCancelReply => IsReplying && !IsSubmitting;
     public bool IsDraftOverLimit => CommentClient.CountCharacters(DraftText) > CommentClient.MaxCommentLength;
     public bool ShowDraftCounter => IsLoggedIn && !string.IsNullOrEmpty(DraftText);
     public bool CanSubmit => CanCompose && !IsSubmitting && !IsDraftOverLimit && !string.IsNullOrWhiteSpace(DraftText);
-    public string SubmitButtonText => IsSubmitting ? "发送中…" : IsReplying ? "回复" : "发送";
+    public string SubmitButtonText => IsSubmitting ? "发送中…喵~" : IsReplying ? "回复喵~" : "发送喵~";
     public string ComposerPlaceholder => !IsLoggedIn
-        ? "登录酷狗账号后可发表评论"
+        ? "登录酷狗账号后可发表评论喵~"
         : ReplyTarget is not null
-            ? $"回复 @{ReplyTarget.UserName}..."
-            : "发一条友善的评论...";
+            ? $"回复 @{ReplyTarget.UserName}...喵~"
+            : "发一条友善的评论...喵~";
     public string DraftLengthText => $"{CommentClient.CountCharacters(DraftText)}/{CommentClient.MaxCommentLength}";
     public bool HasPreviewImage => !string.IsNullOrWhiteSpace(PreviewImageUrl);
 
@@ -480,7 +480,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
             if (string.IsNullOrWhiteSpace(mixSongId))
             {
-                ErrorMessage = "当前歌曲缺少酷狗曲目标识，暂时无法加载评论。";
+                ErrorMessage = "当前歌曲缺少酷狗曲目标识，暂时无法加载评论。喵~";
                 HasMore = false;
                 HasLoadedOnce = true;
                 return;
@@ -499,7 +499,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
             if (!response.IsSuccess && response.Comments.Count == 0 && response.HotComments.Count == 0 && response.StarComments.Count == 0)
             {
                 if (reset)
-                    ErrorMessage = string.IsNullOrWhiteSpace(response.Msg) ? "加载评论失败，请稍后重试。" : response.Msg;
+                    ErrorMessage = string.IsNullOrWhiteSpace(response.Msg) ? "加载评论失败，请稍后重试。喵~" : response.Msg;
                 HasMore = false;
                 HasLoadedOnce = true;
                 return;
@@ -574,7 +574,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
             _logger.LogWarning(ex, "加载歌曲评论失败: mixSongId={MixSongId}, order={Order}, page={Page}",
                 _resolvedMixSongId, order, nextPage);
             if (reset)
-                ErrorMessage = "加载评论失败，请检查网络连接后重试。";
+                ErrorMessage = "加载评论失败，请检查网络连接后重试。喵~";
             HasMore = false;
             HasLoadedOnce = true;
         }
@@ -705,7 +705,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
             _logger.LogWarning(ex, "加载楼层回复失败: tid={Tid}, page={Page}", tid, nextPage);
             if (reset && root.Replies.Count == 0)
                 root.IsRepliesExpanded = false;
-            ShowToast(NotificationType.Warning, "加载回复失败", "请稍后重试。");
+            ShowToast(NotificationType.Warning, "加载回复失败喵~", "请稍后重试。喵~");
         }
         finally
         {
@@ -722,7 +722,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
         if (!IsLoggedIn)
         {
             LoginRequested?.Invoke(this, EventArgs.Empty);
-            ShowToast(NotificationType.Information, "请先登录", "登录酷狗账号后才能回复评论。");
+            ShowToast(NotificationType.Information, "请先登录喵~", "登录酷狗账号后才能回复评论。喵~");
             return;
         }
 
@@ -760,7 +760,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
         if (!IsLoggedIn)
         {
             LoginRequested?.Invoke(this, EventArgs.Empty);
-            ShowToast(NotificationType.Information, "请先登录", "登录酷狗账号后才能发表评论。");
+            ShowToast(NotificationType.Information, "请先登录喵~", "登录酷狗账号后才能发表评论。喵~");
             return;
         }
 
@@ -771,7 +771,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
         if (CommentClient.CountCharacters(content) > CommentClient.MaxCommentLength)
         {
-            ShowToast(NotificationType.Warning, "字数超出限制", $"评论最多 {CommentClient.MaxCommentLength} 字，请精简后再发送。");
+            ShowToast(NotificationType.Warning, "字数超出限制喵~", $"评论最多 {CommentClient.MaxCommentLength} 字，请精简后再发送。喵~");
             return;
         }
 
@@ -827,7 +827,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
                 if (!result.Accepted)
                 {
-                    ShowToast(NotificationType.Warning, "回复未发送", result.ErrorMessage ?? "服务端拒绝了该回复，请稍后重试。");
+                    ShowToast(NotificationType.Warning, "回复未发送喵~", result.ErrorMessage ?? "服务端拒绝了该回复，请稍后重试。喵~");
                     return;
                 }
 
@@ -835,14 +835,14 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
                     DraftText = "";
                 ResetReplyTarget();
                 root.IsRepliesExpanded = true;
-                ShowToast(NotificationType.Success, "回复已提交", "展示结果以平台审核为准。");
+                ShowToast(NotificationType.Success, "回复已提交喵~", "展示结果以平台审核为准。喵~");
                 refreshFloorRoot = root;
             }
             else
             {
                 if (string.IsNullOrWhiteSpace(mixSongId))
                 {
-                    ShowToast(NotificationType.Warning, "无法发表评论", "当前歌曲缺少酷狗曲目标识。");
+                    ShowToast(NotificationType.Warning, "无法发表评论喵~", "当前歌曲缺少酷狗曲目标识。喵~");
                     return;
                 }
 
@@ -857,13 +857,13 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
                 if (!result.Accepted)
                 {
-                    ShowToast(NotificationType.Warning, "发表评论失败", result.ErrorMessage ?? "服务端未接受该评论，请稍后重试。");
+                    ShowToast(NotificationType.Warning, "发表评论失败喵~", result.ErrorMessage ?? "服务端未接受该评论，请稍后重试。喵~");
                     return;
                 }
 
                 if (string.Equals(DraftText, originalDraft, StringComparison.Ordinal))
                     DraftText = "";
-                ShowToast(NotificationType.Success, "评论已提交", "展示结果以平台审核为准。");
+                ShowToast(NotificationType.Success, "评论已提交喵~", "展示结果以平台审核为准。喵~");
                 shouldRefreshMainComments = true;
             }
         }
@@ -872,7 +872,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
             if (IsCurrentSubmission())
             {
                 _logger.LogWarning(ex, "发送评论/回复失败。");
-                ShowToast(NotificationType.Error, "发送失败", "请检查网络连接后重试。");
+                ShowToast(NotificationType.Error, "发送失败喵~", "请检查网络连接后重试。喵~");
             }
         }
         finally
@@ -914,11 +914,11 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
         try
         {
             var confirmed = await _dialogManager.ConfirmDestructiveAsync(
-                item.IsFloorReply ? "删除回复？" : "删除评论？",
+                item.IsFloorReply ? "删除回复？喵~" : "删除评论？喵~",
                 item.IsFloorReply
-                    ? "确定要删除这条回复吗？删除后将无法恢复。"
-                    : "确定要删除这条评论吗？删除后将无法恢复。",
-                item.IsFloorReply ? "删除回复" : "删除评论");
+                    ? "确定要删除这条回复吗？删除后将无法恢复。喵~"
+                    : "确定要删除这条评论吗？删除后将无法恢复。喵~",
+                item.IsFloorReply ? "删除回复喵~" : "删除评论喵~");
             if (!confirmed || !IsCurrentScope())
                 return;
 
@@ -935,7 +935,7 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
 
             if (!result.Accepted)
             {
-                ShowToast(NotificationType.Warning, "删除失败", result.ErrorMessage ?? "服务端未确认删除该评论，请稍后重试。");
+                ShowToast(NotificationType.Warning, "删除失败喵~", result.ErrorMessage ?? "服务端未确认删除该评论，请稍后重试。喵~");
                 return;
             }
 
@@ -964,14 +964,14 @@ public sealed partial class SongCommentViewModel : ViewModelBase, IDisposable
             }
 
             shouldScheduleListRefresh = true;
-            ShowToast(NotificationType.Success, "评论已删除", "已从酷狗评论区移除。");
+            ShowToast(NotificationType.Success, "评论已删除喵~", "已从酷狗评论区移除。喵~");
         }
         catch (Exception ex)
         {
             if (IsCurrentScope())
             {
                 _logger.LogWarning(ex, "删除评论失败: commentId={CommentId}", commentId);
-                ShowToast(NotificationType.Error, "删除失败", "请检查网络连接后重试。");
+                ShowToast(NotificationType.Error, "删除失败喵~", "请检查网络连接后重试。喵~");
             }
         }
         finally

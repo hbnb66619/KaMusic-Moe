@@ -46,9 +46,9 @@ public sealed class LoginInitializationService(
             await Dispatcher.UIThread.InvokeAsync(() =>
                 toastManager.CreateToast()
                     .OfType(NotificationType.Error)
-                    .WithTitle("登录初始化失败")
+                    .WithTitle("登录初始化失败喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
-                    .WithContent("登录初始化失败，请重新登录或检查网络连接")
+                    .WithContent("登录初始化失败，请重新登录或检查网络连接喵~")
                     .Queue());
             loginClient.LogOutAsync();
             return LoginInitializationResult.FailedResult;

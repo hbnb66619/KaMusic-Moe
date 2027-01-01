@@ -12,14 +12,14 @@ namespace KaMusic.Mobile.Views.Core;
 
 public partial class MobileDailyRecommendView : UserControl
 {
-    private static readonly string[] ChineseWeekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    private static readonly string[] ChineseWeekdays = ["星期日喵~", "星期一喵~", "星期二喵~", "星期三喵~", "星期四喵~", "星期五喵~", "星期六喵~"];
 
     public static readonly IMultiValueConverter SubtitleWithCount = new FuncMultiValueConverter<object, string>(values =>
     {
         var items = values.ToArray();
-        var subtitle = items.ElementAtOrDefault(0) as string ?? "今天为你精选的好音乐";
+        var subtitle = items.ElementAtOrDefault(0) as string ?? "今天为你精选的好音乐喵~";
         var count = items.ElementAtOrDefault(1) is int n ? n : 0;
-        return count > 0 ? $"{subtitle} · {count} 首" : subtitle;
+        return count > 0 ? $"{subtitle} · {count} 首喵~" : subtitle;
     });
 
     private readonly ImmersiveDetailScrollController _scrollChrome;
@@ -94,7 +94,7 @@ public partial class MobileDailyRecommendView : UserControl
         {
             new()
             {
-                Title = "刷新每日推荐",
+                Title = "刷新每日推荐喵~",
                 OnClick = () =>
                 {
                     if (model.RefreshDailyRecommendationsCommand.CanExecute(null))
@@ -106,13 +106,13 @@ public partial class MobileDailyRecommendView : UserControl
         {
             items.Add(new()
             {
-                Title = "随机播放全部",
+                Title = "随机播放全部喵~",
                 Icon = PlayerIcons.Shuffle,
                 OnClick = () => Tracks.ShuffleCommand.Execute(null)
             });
             items.Add(new()
             {
-                Title = "批量管理",
+                Title = "批量管理喵~",
                 OnClick = () => Tracks.ShowBatchCommand.Execute(null)
             });
         }

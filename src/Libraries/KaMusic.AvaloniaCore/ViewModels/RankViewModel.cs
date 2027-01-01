@@ -37,9 +37,9 @@ public sealed class RankSection
 public partial class RankViewModel : PageViewModelBase, ILoadErrorState, IDetailLoadErrorState
 {
     private const string DefaultCover = CoverAssets.Default;
-    private const string DefaultLoadErrorTitle = "获取排行榜失败";
-    private const string DefaultDetailLoadErrorTitle = "排行榜歌曲加载失败";
-    private const string DefaultLoadErrorMessage = "请检查网络连接后重试";
+    private const string DefaultLoadErrorTitle = "获取排行榜失败喵~";
+    private const string DefaultDetailLoadErrorTitle = "排行榜歌曲加载失败喵~";
+    private const string DefaultLoadErrorMessage = "请检查网络连接后重试喵~";
     private readonly ILogger<RankViewModel> _logger;
     private readonly INavigationService _navigationService;
     private readonly RankClient _rankClient;
@@ -91,7 +91,7 @@ public partial class RankViewModel : PageViewModelBase, ILoadErrorState, IDetail
             _ = LoadAllRanks();
     }
 
-    public override string DisplayName => "排行榜";
+    public override string DisplayName => "排行榜喵~";
     public override string Icon => "/Assets/headphones-with-music-note-svgrepo-com.svg";
 
     public AvaloniaList<RankItem> Ranks { get; } = new();
@@ -217,7 +217,7 @@ public partial class RankViewModel : PageViewModelBase, ILoadErrorState, IDetail
             SetLoadError(DefaultLoadErrorTitle, ex.Message);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Warning)
-                .WithTitle("获取排行榜失败")
+                .WithTitle("获取排行榜失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
@@ -311,7 +311,7 @@ public partial class RankViewModel : PageViewModelBase, ILoadErrorState, IDetail
                 var songItems = response.RankSongLists.AsValueEnumerable().Select(s => new SongItem
                 {
                     Name = s.Name,
-                    Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知",
+                    Singer = s.Singers.Count > 0 ? string.Join("、", s.Singers.AsValueEnumerable().Select(x => x.Name).ToArray()) : "未知喵~",
                     Hash = s.Hash,
                     AlbumId = s.AlbumId.ToString(),
                     AlbumAudioId = s.AlbumAudioId,
@@ -365,12 +365,12 @@ public partial class RankViewModel : PageViewModelBase, ILoadErrorState, IDetail
     {
         return classify switch
         {
-            1 => "星耀榜",
-            2 => "地区榜",
-            3 => "特色榜",
-            4 => "全球榜",
-            5 => "曲风榜",
-            _ => "其他榜单"
+            1 => "星耀榜喵~",
+            2 => "地区榜喵~",
+            3 => "特色榜喵~",
+            4 => "全球榜喵~",
+            5 => "曲风榜喵~",
+            _ => "其他榜单喵~"
         };
     }
 }

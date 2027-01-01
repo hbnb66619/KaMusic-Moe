@@ -13,7 +13,7 @@ public class CountdownTextConverter : IValueConverter
             if (countdown > 0)
                 return $"{countdown}s";
 
-        return "发送验证码";
+        return "发送验证码喵~";
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

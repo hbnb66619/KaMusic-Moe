@@ -11,10 +11,10 @@ public sealed record AudioChannelModeOption(AudioChannelMode Mode, string Label)
 {
     public static AudioChannelModeOption[] Options { get; } =
     [
-        new(AudioChannelMode.Auto, "自动适配设备"),
-        new(AudioChannelMode.HeadphoneSpatial, "耳机空间环绕 (3D)"),
-        new(AudioChannelMode.ForceStereo, "强制立体声 (2.0)"),
-        new(AudioChannelMode.Passthrough, "多声道直出")
+        new(AudioChannelMode.Auto, "自动适配设备喵~"),
+        new(AudioChannelMode.HeadphoneSpatial, "耳机空间环绕 (3D)喵~"),
+        new(AudioChannelMode.ForceStereo, "强制立体声 (2.0)喵~"),
+        new(AudioChannelMode.Passthrough, "多声道直出喵~")
     ];
 
     public static AudioChannelModeOption Find(AudioChannelMode mode)
@@ -378,11 +378,11 @@ public sealed record DailyRecommendSourceOption(string Key, string DisplayName, 
 {
     public static readonly DailyRecommendSourceOption[] All =
     [
-        new("all", "全部聚合", "全部"),
-        new("netease", "网易云", "网易云"),
-        new("qqmusic", "QQ 音乐", "QQ 音乐"),
+        new("all", "全部聚合喵~", "全部喵~"),
+        new("netease", "网易云喵~", "网易云喵~"),
+        new("qqmusic", "QQ 音乐喵~", "QQ 音乐喵~"),
         new("ytmusic", "YTMusic", "YT Music"),
-        new("kugou", "酷狗原生", "酷狗")
+        new("kugou", "酷狗原生喵~", "酷狗喵~")
     ];
 
     public static DailyRecommendSourceOption Find(string? key)

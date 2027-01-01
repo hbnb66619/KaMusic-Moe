@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:player="using:KaMusic.Mobile.Controls.Player"
+             x:Class="KaMusic.Mobile.Views.Player.MobileListenTogetherSheet">
+  <UserControl.Styles>
+    <Style Selector="TextBox.room">
+      <Setter Property="MinHeight" Value="50" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="Background" Value="{DynamicResource VelaSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+    </Style>
+    <Style Selector="Button.wide">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="50" />
+      <Setter Property="Height" Value="50" />
+      <Setter Property="CornerRadius" Value="25" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" Margin="16,8,16,12" RowSpacing="10">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+      <PathIcon Width="26" Height="24" Data="{x:Static player:PlayerIcons.Together}" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="1" Text="一起听喵~" FontSize="{DynamicResource VelaTextXl}" FontWeight="Bold"
+                 VerticalAlignment="Center" />
+    </Grid>
+
+    <!-- 未加入房间：大厅 -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel x:Name="LobbyPanel" Spacing="10">
+        <TextBlock Text="异地的猫友们进同一个房间，就能同步听同一首歌喵~。房间里的每个人都可以切歌、暂停、拖动进度。"
+                   TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+        <TextBox x:Name="NicknameBox" Classes="room" PlaceholderText="给自己起个昵称喵~" MaxLength="12"
+                 AutomationProperties.Name="一起听昵称" />
+        <Button x:Name="CreateRoomButton" Classes="wide primary" Content="创建房间喵~" Click="OnCreateRoomClick"
+                AutomationProperties.Name="创建一起听房间" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+          <TextBox x:Name="RoomCodeBox" Classes="room" PlaceholderText="朋友的 6 位房间码喵~" MaxLength="8"
+                   AutomationProperties.Name="房间码" />
+          <Button x:Name="JoinRoomButton" Grid.Column="1" Classes="wide secondary" Content="加入喵~"
+                  MinWidth="92" Padding="18,0" Click="OnJoinRoomClick" AutomationProperties.Name="加入一起听房间" />
+        </Grid>
+        <TextBlock x:Name="LobbyStatusText" FontSize="13" TextWrapping="Wrap" IsVisible="False"
+                   Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+        <TextBlock Text="需要两台手机都装好「猫娘音乐」喵~，房间通过公共服务器中转，掉线会自动重连。"
+                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource VelaTextMutedBrush}" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- 已加入房间 -->
+    <ScrollViewer x:Name="RoomPanel" Grid.Row="1" IsVisible="False" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="10">
+        <Border CornerRadius="{DynamicResource VelaRadiusItem}" Padding="14,10" Background="{DynamicResource VelaAccentSubtleBrush}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <StackPanel Spacing="2">
+              <TextBlock Text="房间码喵~（念给或发给朋友）" FontSize="12" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+              <TextBlock x:Name="RoomCodeText" FontSize="30" FontWeight="Bold" LetterSpacing="4"
+                         Foreground="{DynamicResource VelaAccentStrongBrush}" />
+            </StackPanel>
+            <Button x:Name="CopyCodeButton" Grid.Column="1" Classes="secondary" Content="复制喵~"
+                    VerticalAlignment="Center" MinHeight="44" Padding="14,0" Click="OnCopyCodeClick"
+                    AutomationProperties.Name="复制房间码" />
+          </Grid>
+        </Border>
+
+        <TextBlock x:Name="RoomStatusText" FontSize="13" TextWrapping="Wrap"
+                   Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+
+        <Border CornerRadius="{DynamicResource VelaRadiusItem}" Padding="12,10"
+                Background="{DynamicResource VelaSurfaceMutedBrush}">
+          <StackPanel Spacing="2">
+            <TextBlock Text="房间里正在听喵~" FontSize="12" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+            <TextBlock x:Name="RoomSongText" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis" MaxLines="2" />
+          </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="MembersTitle" FontSize="14" FontWeight="SemiBold" />
+        <StackPanel x:Name="MemberListPanel" Spacing="6" />
+
+        <Button x:Name="LeaveButton" Classes="wide secondary" Content="离开房间喵~" Margin="0,6,0,0"
+                Click="OnLeaveClick" AutomationProperties.Name="离开一起听房间" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

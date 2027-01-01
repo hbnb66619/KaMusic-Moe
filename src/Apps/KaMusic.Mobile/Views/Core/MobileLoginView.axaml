@@ -22,7 +22,7 @@
       <Setter Property="BorderBrush" Value="{DynamicResource VelaAccentBrush}" />
     </Style>
     <Style Selector="Button#SendCode">
-      <Setter Property="Content" Value="获取验证码" />
+      <Setter Property="Content" Value="获取验证码喵~" />
       <Setter Property="Foreground" Value="{DynamicResource VelaAccentStrongBrush}" />
       <Style Selector="^:disabled">
         <Setter Property="Content" Value="{Binding Countdown, Converter={StaticResource CountdownTextConverter}}" />
@@ -67,20 +67,20 @@
               <PathIcon Width="32" Height="36" Foreground="White" Data="{x:Static icons:MobileIcons.MusicNote}" />
             </Border>
           </Border>
-          <TextBlock Text="登录酷狗音乐" TextAlignment="Center" FontSize="25" FontWeight="Bold" Margin="0,18,0,6" />
-          <TextBlock Classes="caption" Text="同步你的歌单、收藏、云盘与每日推荐" TextAlignment="Center" FontSize="13" />
+          <TextBlock Text="登录酷狗音乐喵~" TextAlignment="Center" FontSize="25" FontWeight="Bold" Margin="0,18,0,6" />
+          <TextBlock Classes="caption" Text="同步你的歌单、收藏、云盘与每日推荐喵~" TextAlignment="Center" FontSize="13" />
           <Border Margin="0,30,0,0" CornerRadius="26" Padding="18,18,18,22" BoxShadow="0 10 30 0 #10000000"
                   Background="{DynamicResource MobileAmbientCardBrush}" BorderBrush="{DynamicResource MobileAmbientCardBorderBrush}"
                   BorderThickness="1">
             <StackPanel Spacing="22">
               <v:VelaSegmentedControl x:Name="LoginModes" Classes="tabs" CornerRadius="16"
                                       SelectedIndex="{Binding SelectedLoginModeIndex, Mode=TwoWay}">
-                <v:VelaSegmentedItem Content="扫码登录" />
-                <v:VelaSegmentedItem Content="手机号登录" />
+                <v:VelaSegmentedItem Content="扫码登录喵~" />
+                <v:VelaSegmentedItem Content="手机号登录喵~" />
               </v:VelaSegmentedControl>
 
               <StackPanel IsVisible="{Binding !IsQrLoginSelected}" Spacing="14">
-                <TextBox x:Name="Phone" Text="{Binding Mobile, Mode=TwoWay}" PlaceholderText="请输入 11 位手机号"
+                <TextBox x:Name="Phone" Text="{Binding Mobile, Mode=TwoWay}" PlaceholderText="请输入 11 位手机号喵~"
                          MaxLength="11" text:TextInputOptions.ContentType="Digits" text:TextInputOptions.ReturnKeyType="Next"
                          KeyDown="OnPhoneKeyDown" AutomationProperties.Name="手机号">
                   <TextBox.InnerLeftContent>
@@ -90,7 +90,7 @@
                     </StackPanel>
                   </TextBox.InnerLeftContent>
                 </TextBox>
-                <TextBox x:Name="Code" Text="{Binding Code, Mode=TwoWay}" PlaceholderText="请输入短信验证码"
+                <TextBox x:Name="Code" Text="{Binding Code, Mode=TwoWay}" PlaceholderText="请输入短信验证码喵~"
                          Padding="16,0,4,0" text:TextInputOptions.ContentType="Digits" text:TextInputOptions.IsSensitive="True"
                          text:TextInputOptions.ReturnKeyType="Done" AutomationProperties.Name="短信验证码">
                   <TextBox.InnerRightContent>
@@ -110,7 +110,7 @@
                         IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                   <TextBlock Text="{Binding StatusMessage}" FontSize="13" TextWrapping="Wrap" />
                 </Border>
-                <Button Classes="primary" Classes.loading="{Binding IsLoggingIn}" Content="登录" Margin="0,8,0,0"
+                <Button Classes="primary" Classes.loading="{Binding IsLoggingIn}" Content="登录喵~" Margin="0,8,0,0"
                         HorizontalAlignment="Stretch" Height="52" CornerRadius="26" FontSize="16" FontWeight="SemiBold"
                         IsVisible="{Binding !HasLoginAccountChoices}" IsEnabled="{Binding !IsLoggingIn}" Command="{Binding LoginCommand}" />
                 <ItemsControl ItemsSource="{Binding LoginAccountChoices}" IsVisible="{Binding HasLoginAccountChoices}">
@@ -158,7 +158,7 @@
                               AutomationProperties.Name="二维码已失效，点击刷新">
                         <StackPanel Spacing="10" HorizontalAlignment="Center">
                           <PathIcon Width="30" Height="30" Foreground="#353342" Data="{StaticResource RefreshIcon}" />
-                          <TextBlock Text="二维码已失效" FontWeight="Bold" FontSize="16" Foreground="#353342" />
+                          <TextBlock Text="二维码已失效喵~" FontWeight="Bold" FontSize="16" Foreground="#353342" />
                         </StackPanel>
                       </Button>
                     </Grid>
@@ -167,19 +167,19 @@
                 <StackPanel Spacing="5">
                   <TextBlock Text="{Binding QrStatusMessage}" TextWrapping="Wrap" TextAlignment="Center"
                              FontSize="15" FontWeight="SemiBold" />
-                  <TextBlock Text="打开酷狗音乐 App，扫一扫确认登录" Classes="caption" FontSize="13" TextAlignment="Center" />
+                  <TextBlock Text="打开酷狗音乐 App，扫一扫确认登录喵~" Classes="caption" FontSize="13" TextAlignment="Center" />
                 </StackPanel>
                 <Button Classes="touch" HorizontalAlignment="Center" Padding="22,0" Command="{Binding RefreshQrCodeCommand}"
                         Background="{DynamicResource VelaAccentSubtleBrush}" BorderThickness="0" Foreground="{DynamicResource VelaAccentStrongBrush}">
                   <StackPanel Orientation="Horizontal" Spacing="8">
                     <PathIcon Width="16" Height="16" Data="{StaticResource RefreshIcon}" Foreground="{DynamicResource VelaAccentStrongBrush}" />
-                    <TextBlock Text="刷新二维码" FontWeight="SemiBold" />
+                    <TextBlock Text="刷新二维码喵~" FontWeight="SemiBold" />
                   </StackPanel>
                 </Button>
               </StackPanel>
             </StackPanel>
           </Border>
-          <TextBlock Text="登录信息仅保存在本地设备，用于酷狗账号鉴权与数据同步" FontSize="12" Margin="4,20,4,0"
+          <TextBlock Text="登录信息仅保存在本地设备，用于酷狗账号鉴权与数据同步喵~" FontSize="12" Margin="4,20,4,0"
                      Foreground="{DynamicResource VelaTextMutedBrush}" TextAlignment="Center" TextWrapping="Wrap" />
         </StackPanel>
       </ScrollViewer>

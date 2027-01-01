@@ -15,7 +15,7 @@ public sealed partial class MobileProfileViewModel(
     KgSessionManager session, IMessenger messenger, LoginViewModel login, HistoryViewModel history, EqSettingsViewModel equalizer,
     UserCloudViewModel cloud, LocalMusicLibraryViewModel local, MobileSettingsViewModel settings) : PageViewModelBase
 {
-    public override string DisplayName => "我的";
+    public override string DisplayName => "我的喵~";
     public override string Icon => "";
     public LoginViewModel Login { get; } = login;
     public HistoryViewModel History { get; } = history;
@@ -26,7 +26,7 @@ public sealed partial class MobileProfileViewModel(
 
     [ObservableProperty] public partial bool IsLoggedIn { get; set; }
     [ObservableProperty] public partial bool IsVip { get; private set; }
-    [ObservableProperty] public partial string UserName { get; set; } = "未登录";
+    [ObservableProperty] public partial string UserName { get; set; } = "未登录喵~";
     [ObservableProperty] public partial string? UserAvatar { get; set; }
 
     // The timeline includes day headers and can repeat a track on different days.
@@ -74,7 +74,7 @@ public sealed partial class MobileProfileViewModel(
         var changed = IsLoggedIn != loggedIn;
         IsLoggedIn = loggedIn;
         IsVip = loggedIn && int.TryParse(session.Session.VipType, out var vipType) && vipType > 0;
-        UserName = account?.UserName ?? (loggedIn ? "已登录" : "未登录");
+        UserName = account?.UserName ?? (loggedIn ? "已登录喵~" : "未登录喵~");
         UserAvatar = account?.UserAvatar;
         if (changed)
             UpdateHistoryActivity();
@@ -91,9 +91,9 @@ public sealed partial class MobileProfileViewModel(
     private async Task LogoutAsync()
     {
         var confirmed = await dialogs.ConfirmDestructiveAsync(
-            "退出当前账户？",
-            "退出后可重新登录，本地音乐记录和个人设置会保留。",
-            "退出登录");
+            "退出当前账户？喵~",
+            "退出后可重新登录，本地音乐记录和个人设置会保留。喵~",
+            "退出登录喵~");
         if (!confirmed)
             return;
 

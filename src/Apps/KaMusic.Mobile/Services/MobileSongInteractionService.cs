@@ -23,21 +23,21 @@ public sealed partial class MobileSongInteractionService(
             : string.Join("、", resolvedSingers.Select(s => s.Name));
         var actions = new List<VelaActionSheetItem>
         {
-            new() { Title = "下一首播放", OnClick = () => ((IPlaybackCommands)player).AddToNext(song) },
-            new() { Title = liked ? "取消喜欢" : "加入我喜欢", OnClick = () => _ = ToggleFavoriteAsync(song, liked) },
-            new() { Title = "添加到歌单", OnClick = () => _ = ShowAddToPlaylistDialogAsync(song) },
+            new() { Title = "下一首播放喵~", OnClick = () => ((IPlaybackCommands)player).AddToNext(song) },
+            new() { Title = liked ? "取消喜欢喵~" : "加入我喜欢喵~", OnClick = () => _ = ToggleFavoriteAsync(song, liked) },
+            new() { Title = "添加到歌单喵~", OnClick = () => _ = ShowAddToPlaylistDialogAsync(song) },
             new()
             {
-                Title = "查看歌手", Subtitle = singerSubtitle,
+                Title = "查看歌手喵~", Subtitle = singerSubtitle,
                 IsEnabled = resolvedSingers.Count > 0,
                 OnClick = () => OpenSinger(resolvedSingers)
             },
             new()
             {
-                Title = "歌曲信息",
+                Title = "歌曲信息喵~",
                 OnClick = () => dialogs.CreateDialog().WithTitle(song.DisplayTitle)
                     .WithContent($"{song.Singer}\n{song.AlbumName}\n{TimeSpan.FromSeconds(song.DurationSeconds):mm\\:ss}")
-                    .WithActionButton("完成", _ => { }, true, "primary").TryShow()
+                    .WithActionButton("完成喵~", _ => { }, true, "primary").TryShow()
             }
         };
 
@@ -45,7 +45,7 @@ public sealed partial class MobileSongInteractionService(
         {
             actions.Insert(4, new VelaActionSheetItem
             {
-                Title = "查看评论",
+                Title = "查看评论喵~",
                 OnClick = () =>
                 {
                     comments.OpenForSong(song);
@@ -61,8 +61,8 @@ public sealed partial class MobileSongInteractionService(
         {
             actions.Add(new VelaActionSheetItem
             {
-                Title = "从播放历史删除",
-                Subtitle = historyVm.IsCloudLoggedIn ? "同步移除本机与酷狗云端记录" : "仅移除本机记录",
+                Title = "从播放历史删除喵~",
+                Subtitle = historyVm.IsCloudLoggedIn ? "同步移除本机与酷狗云端记录喵~" : "仅移除本机记录喵~",
                 IsDestructive = true,
                 OnClick = () => _ = historyVm.RemoveFromHistoryCommand.ExecuteAsync(song)
             });
@@ -92,7 +92,7 @@ public sealed partial class MobileSongInteractionService(
                 Title = singer.Name,
                 OnClick = () => navigate(singer)
             }),
-            new TextBlock { Text = "查看歌手", FontSize = 18 });
+            new TextBlock { Text = "查看歌手喵~", FontSize = 18 });
     }
 
     internal static IReadOnlyList<SingerLite> ResolveSingers(SongItem song)
@@ -329,7 +329,7 @@ public sealed partial class MobileSongInteractionService(
         }
         catch (Exception error)
         {
-            toasts.CreateToast().WithTitle("歌手匹配失败").WithContent(error.Message)
+            toasts.CreateToast().WithTitle("歌手匹配失败喵~").WithContent(error.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(3)).Queue();
         }
     }

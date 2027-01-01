@@ -664,8 +664,8 @@ public partial class PlayerViewModel : ViewModelBase, IPlaybackCommands, IDispos
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("添加失败")
-                .WithContent("当前正在播放的歌曲不能添加到下一首")
+                .WithTitle("添加失败喵~")
+                .WithContent("当前正在播放的歌曲不能添加到下一首喵~")
                 .Dismiss()
                 .After(TimeSpan.FromSeconds(3))
                 .Dismiss()

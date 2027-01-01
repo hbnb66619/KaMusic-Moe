@@ -10,7 +10,7 @@ public partial class MobilePlaylistCard : Button
     protected override Type StyleKeyOverride => typeof(Button);
 
     public static readonly IValueConverter PlaylistCaption = new FuncValueConverter<DiscoverPlaylist, string>(
-        item => item is { HasPlayCount: true } ? $"{item.PlayCountText} 次播放" : item?.CreatorName ?? "");
+        item => item is { HasPlayCount: true } ? $"{item.PlayCountText} 次播放喵~" : item?.CreatorName ?? "");
 
     public static readonly StyledProperty<string?> ArtworkProperty =
         AvaloniaProperty.Register<MobilePlaylistCard, string?>(nameof(Artwork));

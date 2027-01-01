@@ -13,11 +13,11 @@ public class CloseBehaviorConverter : IValueConverter
         if (value is CloseBehavior behavior)
             return behavior switch
             {
-                CloseBehavior.Exit => "退出程序",
-                CloseBehavior.MinimizeToTray => "最小化到托盘",
+                CloseBehavior.Exit => "退出程序喵~",
+                CloseBehavior.MinimizeToTray => "最小化到托盘喵~",
                 _ => behavior.ToString()
             };
-        return "未知设置";
+        return "未知设置喵~";
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

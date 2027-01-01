@@ -43,7 +43,7 @@ public sealed partial class LocalQrBindingPanelViewModel : ObservableObject, IDi
         _refreshAction = refreshAction;
         _cancelAction = cancelAction;
         _notify = notify;
-        StatusText = "请使用手机 App 扫码并确认登录...";
+        StatusText = "请使用手机 App 扫码并确认登录...喵~";
         QrBitmap = TryDecodeBitmap(imageBytes);
     }
 
@@ -87,15 +87,15 @@ public sealed partial class LocalQrBindingPanelViewModel : ObservableObject, IDi
             if (clipboard != null)
             {
                 await clipboard.SetTextAsync(QrUrl);
-                StatusText = "已复制扫码链接，可在网易云 App 或浏览器中打开确认。";
-                _notify("已复制网易云扫码链接", NotificationType.Success);
+                StatusText = "已复制扫码链接，可在网易云 App 或浏览器中打开确认。喵~";
+                _notify("已复制网易云扫码链接喵~", NotificationType.Success);
                 return;
             }
-            _notify("当前环境不支持剪贴板写入", NotificationType.Warning);
+            _notify("当前环境不支持剪贴板写入喵~", NotificationType.Warning);
         }
         catch (Exception ex)
         {
-            _notify($"复制失败：{ex.Message}", NotificationType.Warning);
+            _notify($"复制失败：{ex.Message}喵~", NotificationType.Warning);
         }
     }
 
@@ -132,12 +132,12 @@ public sealed partial class LocalQrBindingPanelViewModel : ObservableObject, IDi
 
             var path = Path.Combine(targetDir, fileName);
             File.WriteAllBytes(path, ImageBytes);
-            StatusText = $"二维码已保存：{path}";
-            _notify($"已保存二维码图片：{fileName}", NotificationType.Success);
+            StatusText = $"二维码已保存：{path}喵~";
+            _notify($"已保存二维码图片：{fileName}喵~", NotificationType.Success);
         }
         catch (Exception ex)
         {
-            _notify($"保存二维码失败：{ex.Message}", NotificationType.Warning);
+            _notify($"保存二维码失败：{ex.Message}喵~", NotificationType.Warning);
         }
     }
 
@@ -211,7 +211,7 @@ public sealed partial class LocalPasteBindingPanelViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(RawInput))
         {
-            ErrorMessage = "请先粘贴对应的 Cookie、请求头或 cURL 内容。";
+            ErrorMessage = "请先粘贴对应的 Cookie、请求头或 cURL 内容。喵~";
             return;
         }
 
@@ -255,13 +255,13 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
     }
 
     [ObservableProperty] public partial bool IsNeteaseBound { get; private set; }
-    [ObservableProperty] public partial string NeteaseStatusText { get; private set; } = "未绑定";
+    [ObservableProperty] public partial string NeteaseStatusText { get; private set; } = "未绑定喵~";
 
     [ObservableProperty] public partial bool IsQqMusicBound { get; private set; }
-    [ObservableProperty] public partial string QqMusicStatusText { get; private set; } = "未绑定";
+    [ObservableProperty] public partial string QqMusicStatusText { get; private set; } = "未绑定喵~";
 
     [ObservableProperty] public partial bool IsYtMusicBound { get; private set; }
-    [ObservableProperty] public partial string YtMusicStatusText { get; private set; } = "未绑定";
+    [ObservableProperty] public partial string YtMusicStatusText { get; private set; } = "未绑定喵~";
 
     [ObservableProperty] public partial int BoundPlatformCount { get; private set; }
 
@@ -293,8 +293,8 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
         {
             if (st.IsBound) boundCount++;
             var text = st.IsBound
-                ? (string.IsNullOrWhiteSpace(st.AccountName) ? "已绑定" : $"已绑定 · {st.AccountName}")
-                : "未绑定";
+                ? (string.IsNullOrWhiteSpace(st.AccountName) ? "已绑定喵~" : $"已绑定 · {st.AccountName}喵~")
+                : "未绑定喵~";
 
             switch (st.Platform)
             {
@@ -316,34 +316,34 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
     }
 
     [RelayCommand]
-    private Task StartNeteaseQrAsync() => StartQrFlowAsync(LocalRecPlatforms.Netease, "netease_qr", "网易云音乐 · 扫码绑定");
+    private Task StartNeteaseQrAsync() => StartQrFlowAsync(LocalRecPlatforms.Netease, "netease_qr", "网易云音乐 · 扫码绑定喵~");
 
     [RelayCommand]
-    private Task StartQqWeChatQrAsync() => StartQrFlowAsync(LocalRecPlatforms.QqMusic, "wx", "QQ 音乐 · 微信扫码绑定");
+    private Task StartQqWeChatQrAsync() => StartQrFlowAsync(LocalRecPlatforms.QqMusic, "wx", "QQ 音乐 · 微信扫码绑定喵~");
 
     [RelayCommand]
-    private Task StartQqQrAsync() => StartQrFlowAsync(LocalRecPlatforms.QqMusic, "qq", "QQ 音乐 · 手机 QQ 扫码绑定");
+    private Task StartQqQrAsync() => StartQrFlowAsync(LocalRecPlatforms.QqMusic, "qq", "QQ 音乐 · 手机 QQ 扫码绑定喵~");
 
     [RelayCommand]
     private void OpenNeteasePaste() => OpenPastePanel(
         LocalRecPlatforms.Netease,
-        "网易云音乐 · 粘贴 Cookie",
-        "支持直接粘贴 MUSIC_U 值、Cookie 字符串或浏览器 Copy as cURL。",
-        "MUSIC_U=... 或完整 Cookie / cURL");
+        "网易云音乐 · 粘贴 Cookie喵~",
+        "支持直接粘贴 MUSIC_U 值、Cookie 字符串或浏览器 Copy as cURL。喵~",
+        "MUSIC_U=... 或完整 Cookie / cURL喵~");
 
     [RelayCommand]
     private void OpenQqMusicPaste() => OpenPastePanel(
         LocalRecPlatforms.QqMusic,
-        "QQ 音乐 · 粘贴 Cookie / cURL",
-        "支持粘贴登录后的 y.qq.com Cookie（含 uin/wxuin 与 qqmusic_key/qm_keyst）或 Copy as cURL。",
-        "uin=...; qqmusic_key=... 或 Copy as cURL");
+        "QQ 音乐 · 粘贴 Cookie / cURL喵~",
+        "支持粘贴登录后的 y.qq.com Cookie（含 uin/wxuin 与 qqmusic_key/qm_keyst）或 Copy as cURL。喵~",
+        "uin=...; qqmusic_key=... 或 Copy as cURL喵~");
 
     [RelayCommand]
     private void OpenYtMusicPaste() => OpenPastePanel(
         LocalRecPlatforms.YtMusic,
-        "YouTube Music · 粘贴请求头 / cURL",
-        "在 music.youtube.com 抓包任意 browse 请求「以 cURL 格式复制」或复制请求头（需当前网络可访问 Google，无法访问时自动跳过）。",
-        "curl 'https://music.youtube.com/youtubei/v1/browse...' -H 'cookie: ...' 或请求头");
+        "YouTube Music · 粘贴请求头 / cURL喵~",
+        "在 music.youtube.com 抓包任意 browse 请求「以 cURL 格式复制」或复制请求头（需当前网络可访问 Google，无法访问时自动跳过）。喵~",
+        "curl 'https://music.youtube.com/youtubei/v1/browse...' -H 'cookie: ...' 或请求头喵~");
 
     [RelayCommand]
     private void UnbindNetease() => Unbind(LocalRecPlatforms.Netease);
@@ -363,7 +363,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
 
         _service.UnbindPlatform(platform);
         RefreshStatuses();
-        SyncStatusText = $"已解绑 {LocalRecPlatforms.GetDisplayName(platform)}。";
+        SyncStatusText = $"已解绑 {LocalRecPlatforms.GetDisplayName(platform)}。喵~";
         Notify(SyncStatusText, NotificationType.Information);
         _onBindingChanged?.Invoke();
     }
@@ -376,12 +376,12 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
 
         if (!_service.HasAnyBoundPlatform())
         {
-            SyncStatusText = "请先至少绑定一个音乐平台账号（网易云 / QQ 音乐 / YouTube Music）。";
+            SyncStatusText = "请先至少绑定一个音乐平台账号（网易云 / QQ 音乐 / YouTube Music）。喵~";
             return;
         }
 
         IsSyncingNow = true;
-        SyncStatusText = "正在拉取各平台今日推荐并匹配曲库...";
+        SyncStatusText = "正在拉取各平台今日推荐并匹配曲库...喵~";
         try
         {
             var result = await _service.SyncAsync(
@@ -391,7 +391,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
                     {
                         Dispatcher.UIThread.Post(() =>
                         {
-                            SyncStatusText = $"正在匹配曲库：{progress.MatchedCount}/{progress.TotalCount}...";
+                            SyncStatusText = $"正在匹配曲库：{progress.MatchedCount}/{progress.TotalCount}...喵~";
                         });
                     }
                 },
@@ -401,30 +401,30 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
             foreach (var plat in result.ActivePlatforms)
             {
                 if (result.Responses.TryGetValue(plat, out var resp))
-                    parts.Add($"{LocalRecPlatforms.GetDisplayName(plat)} {resp.Songs.Count} 首");
+                    parts.Add($"{LocalRecPlatforms.GetDisplayName(plat)} {resp.Songs.Count} 首喵~");
             }
 
             if (parts.Count > 0)
             {
                 var errSuffix = result.Errors.Count > 0
-                    ? $"（跳过异常：{string.Join("、", result.Errors.Keys)}）"
+                    ? $"（跳过异常：{string.Join("、", result.Errors.Keys)}）喵~"
                     : string.Empty;
-                SyncStatusText = $"同步完成：{string.Join(" · ", parts)}，耗时 {result.ElapsedSeconds:0.#}s{errSuffix}";
-                Notify("多平台每日推荐同步完成", NotificationType.Success);
+                SyncStatusText = $"同步完成：{string.Join(" · ", parts)}，耗时 {result.ElapsedSeconds:0.#}s{errSuffix}喵~";
+                Notify("多平台每日推荐同步完成喵~", NotificationType.Success);
                 _onBindingChanged?.Invoke();
             }
             else
             {
                 var errDetail = result.Errors.Count > 0
                     ? string.Join("；", result.Errors.Values)
-                    : "未匹配到可用歌曲";
-                SyncStatusText = $"同步未获取到歌曲：{errDetail}";
+                    : "未匹配到可用歌曲喵~";
+                SyncStatusText = $"同步未获取到歌曲：{errDetail}喵~";
                 Notify(SyncStatusText, NotificationType.Warning);
             }
         }
         catch (Exception ex)
         {
-            SyncStatusText = $"同步失败：{ex.Message}";
+            SyncStatusText = $"同步失败：{ex.Message}喵~";
             Notify(SyncStatusText, NotificationType.Warning);
         }
         finally
@@ -489,7 +489,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
 
         var cts = new CancellationTokenSource();
         _qrPollCts = cts;
-        SyncStatusText = $"正在获取{title}二维码...";
+        SyncStatusText = $"正在获取{title}二维码...喵~";
 
         try
         {
@@ -498,7 +498,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
                 (LocalRecPlatforms.Netease, _) => await _service.StartNeteaseQrAsync(cts.Token),
                 (LocalRecPlatforms.QqMusic, "wx") => await _service.StartQqWeChatQrAsync(cts.Token),
                 (LocalRecPlatforms.QqMusic, "qq") => await _service.StartQqQrAsync(cts.Token),
-                _ => throw new InvalidOperationException("不支持的扫码方式。")
+                _ => throw new InvalidOperationException("不支持的扫码方式。喵~")
             };
 
             if (cts.IsCancellationRequested || _disposed)
@@ -524,7 +524,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
         }
         catch (Exception ex)
         {
-            SyncStatusText = $"获取二维码失败：{ex.Message}";
+            SyncStatusText = $"获取二维码失败：{ex.Message}喵~";
             Notify(SyncStatusText, NotificationType.Warning);
         }
     }
@@ -557,7 +557,7 @@ public sealed partial class LocalDailyBindingController : ObservableObject, IDis
                     await Dispatcher.UIThread.InvokeAsync(() =>
                     {
                         if (ReferenceEquals(ActiveQr, panel))
-                            panel.StatusText = $"轮询重试中：{ex.Message}";
+                            panel.StatusText = $"轮询重试中：{ex.Message}喵~";
                     });
                     continue;
                 }

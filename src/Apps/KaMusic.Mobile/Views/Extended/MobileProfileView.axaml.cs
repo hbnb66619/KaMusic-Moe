@@ -113,19 +113,19 @@ public partial class MobileProfileView : UserControl
 
     private void UpdateFootprintSubtitle(MobileProfileViewModel profile)
     {
-        var scope = profile.IsLoggedIn ? "近30天" : "本机近30天";
+        var scope = profile.IsLoggedIn ? "近30天喵~" : "本机近30天喵~";
         if (profile.History.HasData)
         {
             var peak = profile.History.PeakHourText;
             FootprintSubtitle.Text = string.IsNullOrWhiteSpace(peak)
-                ? (profile.IsLoggedIn ? "近30天听歌节律与常听歌手" : "本机听歌足迹 · 登录可同步云端")
+                ? (profile.IsLoggedIn ? "近30天听歌节律与常听歌手喵~" : "本机听歌足迹 · 登录可同步云端喵~")
                 : $"{scope} · {peak}";
         }
         else
         {
             FootprintSubtitle.Text = profile.IsLoggedIn
-                ? "播放歌曲后自动生成听歌足迹"
-                : "本机听歌足迹 · 登录后可同步云端";
+                ? "播放歌曲后自动生成听歌足迹喵~"
+                : "本机听歌足迹 · 登录后可同步云端喵~";
         }
     }
 

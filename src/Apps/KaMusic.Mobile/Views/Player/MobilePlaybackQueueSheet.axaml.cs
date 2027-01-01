@@ -59,7 +59,7 @@ public partial class MobilePlaybackQueueSheet : UserControl
         var mainView = this.FindAncestorOfType<MobileMainView>();
         var shell = mainView?.Shell;
         var count = player.DisplayPlaybackQueueCount;
-        var description = $"确定清空当前 {count} 首歌曲吗？清空后可在 5 秒内撤回。";
+        var description = $"确定清空当前 {count} 首歌曲吗？清空后可在 5 秒内撤回。喵~";
 
         _confirmingClear = true;
         try
@@ -69,10 +69,10 @@ public partial class MobilePlaybackQueueSheet : UserControl
             {
                 confirmed = await dialogHost.ShowConfirmAsync(new VelaConfirmDialogOptions
                 {
-                    Title = "清空播放队列？",
+                    Title = "清空播放队列？喵~",
                     Description = description,
-                    ConfirmText = "清空",
-                    CancelText = "取消",
+                    ConfirmText = "清空喵~",
+                    CancelText = "取消喵~",
                     IsDestructive = true,
                     MaxWidth = 380
                 });
@@ -106,10 +106,10 @@ public partial class MobilePlaybackQueueSheet : UserControl
     {
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var shown = shell.DialogManager.CreateDialog()
-            .WithTitle("清空播放队列？")
+            .WithTitle("清空播放队列？喵~")
             .WithContent(description)
-            .WithActionButton("取消", _ => tcs.TrySetResult(false), true, "ghost")
-            .WithActionButton("清空", _ => tcs.TrySetResult(true), true, "primary")
+            .WithActionButton("取消喵~", _ => tcs.TrySetResult(false), true, "ghost")
+            .WithActionButton("清空喵~", _ => tcs.TrySetResult(true), true, "primary")
             .OnDismissed(_ => tcs.TrySetResult(false))
             .TryShow();
         if (!shown)
@@ -128,7 +128,7 @@ public partial class MobilePlaybackQueueSheet : UserControl
         var undoState = new UndoClearState(player, snapshot);
         _activeUndo = undoState;
 
-        UndoClearText.Text = $"已清空 {snapshot.ItemCount} 首歌曲";
+        UndoClearText.Text = $"已清空 {snapshot.ItemCount} 首歌曲喵~";
         UndoClearBanner.IsVisible = true;
         _undoBannerTimer.Stop();
         _undoBannerTimer.Start();
@@ -137,8 +137,8 @@ public partial class MobilePlaybackQueueSheet : UserControl
         {
             undoState.Toast = shell.ToastManager.CreateToast()
                 .OfType(NotificationType.Information)
-                .WithTitle($"已清空 {snapshot.ItemCount} 首歌曲")
-                .WithActionButton("撤回", toast => { _ = PerformUndoAsync(undoState); }, dismissOnClick: true)
+                .WithTitle($"已清空 {snapshot.ItemCount} 首歌曲喵~")
+                .WithActionButton("撤回喵~", toast => { _ = PerformUndoAsync(undoState); }, dismissOnClick: true)
                 .Dismiss().After(UndoWindow)
                 .Queue();
         }
@@ -202,10 +202,10 @@ public partial class MobilePlaybackQueueSheet : UserControl
         // FM projects its own upcoming list. Removing only from PlaybackQueue leaves that list intact.
         e.Handled = true;
         this.FindAncestorOfType<MobileMainView>()?.Shell.DialogManager.CreateDialog()
-            .WithTitle("从队列移除歌曲？")
-            .WithContent($"移除《{song.DisplayTitle}》会结束私人 FM，并切换到普通播放队列。")
-            .WithActionButton("取消", _ => { }, true, "ghost")
-            .WithActionButton("移除", _ =>
+            .WithTitle("从队列移除歌曲？喵~")
+            .WithContent($"移除《{song.DisplayTitle}》会结束私人 FM，并切换到普通播放队列。喵~")
+            .WithActionButton("取消喵~", _ => { }, true, "ghost")
+            .WithActionButton("移除喵~", _ =>
             {
                 if (!player.IsPersonalFmSessionActive || FindSongIndex(player.PlaybackQueue, song) < 0)
                     return;

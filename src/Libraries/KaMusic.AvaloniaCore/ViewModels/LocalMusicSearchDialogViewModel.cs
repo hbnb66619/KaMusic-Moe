@@ -163,7 +163,7 @@ public partial class GroupedSearchResultItemViewModel : ObservableObject
     public LocalTrackSearchResult Result { get; }
     public string Title => Result.Track.Title;
     public string Artist => Result.Track.Artist;
-    public string Album => string.IsNullOrWhiteSpace(Result.Track.Album) ? "未知专辑" : Result.Track.Album;
+    public string Album => string.IsNullOrWhiteSpace(Result.Track.Album) ? "未知专辑喵~" : Result.Track.Album;
     public double DurationSeconds => Result.Track.DurationSeconds;
     public string Cover { get; }
     public long TrackId => Result.Track.Id;

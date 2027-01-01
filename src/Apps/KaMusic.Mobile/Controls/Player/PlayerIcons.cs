@@ -20,6 +20,7 @@ public static class PlayerIcons
     public static Geometry Comment { get; } = Geometry.Parse("M5 3H19Q21 3 21 5V15Q21 17 19 17H9.5L4.5 21V17Q3 17 3 15V5Q3 3 5 3ZM5.2 5V15H6.5V17.4L9 15H18.8V5ZM7.5 8H16.5V9.8H7.5ZM7.5 11.4H13.5V13.2H7.5Z");
     public static Geometry ThumbsUp { get; } = Geometry.Parse("M2 10H6V21H2ZM8 10L12.5 3Q14 2 14.6 4L14 9H19.6Q21.5 9 21 11L19.2 19Q18.8 21 16.8 21H8Z");
     public static Geometry Check { get; } = Geometry.Parse("M2 12L4 10L9 15L20 4L22 6L9 19Z");
+    public static Geometry Together { get; } = Geometry.Parse("M5.6 7.5A3.4 3.4 0 1 1 12.4 7.5A3.4 3.4 0 1 1 5.6 7.5ZM1.5 21V19.5C1.5 16.2 4.6 13.9 9 13.9C13.4 13.9 16.5 16.2 16.5 19.5V21ZM15.1 9A2.5 2.5 0 1 1 20.1 9A2.5 2.5 0 1 1 15.1 9ZM17.4 21V19.2C17.4 17 18 15.2 19 14.1C21.3 14.7 23 16.9 23 19.4V21Z");
     private const string HeartShape = "M12 22L3 13C-4 5 6 -2 12 5C18 -2 28 5 21 13Z";
     public static readonly Geometry Heart = Geometry.Parse(HeartShape);
     private static readonly Geometry HeartOutline = Geometry.Parse(HeartShape +

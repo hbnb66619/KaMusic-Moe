@@ -74,10 +74,10 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
             ApplySpatialEffects();
     }
 
-    public override string DisplayName => "设置";
+    public override string DisplayName => "设置喵~";
     public override string Icon => "";
     public PlayerViewModel Player { get; }
-    public string VersionText => $"版本 {_platform.AppVersion}";
+    public string VersionText => $"版本 {_platform.AppVersion}喵~";
 
     private int _versionTapCount;
     private DateTimeOffset _lastVersionTapAt;
@@ -90,12 +90,12 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     public bool IsCustomDailyLabVisible => SettingsManager.Settings.CustomDailyRecommend?.LabUnlocked == true;
 
     public string MultiPlatformDailySummary => SettingsManager.Settings.CustomDailyRecommend is { IsLocalActive: true } cfg
-        ? $"已开启 · {DailyRecommendSourceOption.Find(cfg.DefaultSource).DisplayName}"
-        : "未开启";
+        ? $"已开启 · {DailyRecommendSourceOption.Find(cfg.DefaultSource).DisplayName}喵~"
+        : "未开启喵~";
 
     public string CustomDailySummary => SettingsManager.Settings.CustomDailyRecommend is { IsRemoteActive: true } cfg
-        ? $"已开启 · {DailyRecommendSourceOption.Find(cfg.DefaultSource).DisplayName}"
-        : "未开启";
+        ? $"已开启 · {DailyRecommendSourceOption.Find(cfg.DefaultSource).DisplayName}喵~"
+        : "未开启喵~";
 
     private void RefreshCustomDailyEntry()
     {
@@ -111,7 +111,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     {
         if (IsCustomDailyLabVisible)
         {
-            LabUnlockHint = "实验室入口已解锁，可在下方「实验室」进入配置。";
+            LabUnlockHint = "实验室入口已解锁，可在下方「实验室」进入配置。喵~";
             return;
         }
 
@@ -127,7 +127,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
             return;
         if (_versionTapCount < requiredTaps)
         {
-            LabUnlockHint = $"再点击 {requiredTaps - _versionTapCount} 次解锁实验室入口";
+            LabUnlockHint = $"再点击 {requiredTaps - _versionTapCount} 次解锁实验室入口喵~";
             return;
         }
 
@@ -136,7 +136,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
         cfg.LabUnlocked = true;
         SettingsManager.Save();
         RefreshCustomDailyEntry();
-        LabUnlockHint = "已解锁实验室入口，可在下方「实验室」配置自定义每日推荐。";
+        LabUnlockHint = "已解锁实验室入口，可在下方「实验室」配置自定义每日推荐。喵~";
     }
 
     [RelayCommand]
@@ -153,13 +153,13 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
         _navigation.PushPage(_customDaily);
     }
 
-    public string[] ThemeOptions { get; } = ["跟随系统", "浅色", "深色"];
+    public string[] ThemeOptions { get; } = ["跟随系统喵~", "浅色喵~", "深色喵~"];
     public AccentOption[] AccentOptions { get; } =
     [
-        new(VelaAccent.Violet, "紫罗兰"), new(VelaAccent.Blue, "海蓝"),
-        new(VelaAccent.Green, "薄荷绿"), new(VelaAccent.Amber, "琥珀"),
-        new(VelaAccent.Orange, "橙色"), new(VelaAccent.Coral, "珊瑚红"),
-        new(VelaAccent.Rose, "玫瑰粉"), new(VelaAccent.Neutral, "中性灰")
+        new(VelaAccent.Violet, "紫罗兰喵~"), new(VelaAccent.Blue, "海蓝喵~"),
+        new(VelaAccent.Green, "薄荷绿喵~"), new(VelaAccent.Amber, "琥珀喵~"),
+        new(VelaAccent.Orange, "橙色喵~"), new(VelaAccent.Coral, "珊瑚红喵~"),
+        new(VelaAccent.Rose, "玫瑰粉喵~"), new(VelaAccent.Neutral, "中性灰喵~")
     ];
     public AudioChannelModeOption[] ChannelModes => AudioChannelModeOption.Options;
 
@@ -333,7 +333,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
         }
     }
 
-    public string AudioEffectsSummary => $"空间音效{(Surround ? "已开" : "已关")}\n{ChannelMode.Label}";
+    public string AudioEffectsSummary => $"空间音效{(Surround ? "已开喵~" : "已关喵~")}\n{ChannelMode.Label}";
 
     public string ChannelModeSummary
     {
@@ -342,14 +342,14 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
             var speakers = SimpleAudioPlayer.GetCurrentOutputDeviceSpeakerCount();
             var explanation = ChannelMode.Mode switch
             {
-                AudioChannelMode.HeadphoneSpatial => "通过双耳 HRTF 为多声道歌曲营造 3D 方位感。",
-                AudioChannelMode.ForceStereo => "将多声道歌曲混音为 2.0 立体声。",
-                AudioChannelMode.Passthrough when speakers <= 2 => "直出可能丢失部分声道，耳机建议使用空间环绕。",
-                AudioChannelMode.Passthrough => "保留原始多声道输出，最高支持 7.1。",
-                _ => "根据设备支持的声道数自动调整多声道输出。"
+                AudioChannelMode.HeadphoneSpatial => "通过双耳 HRTF 为多声道歌曲营造 3D 方位感。喵~",
+                AudioChannelMode.ForceStereo => "将多声道歌曲混音为 2.0 立体声。喵~",
+                AudioChannelMode.Passthrough when speakers <= 2 => "直出可能丢失部分声道，耳机建议使用空间环绕。喵~",
+                AudioChannelMode.Passthrough => "保留原始多声道输出，最高支持 7.1。喵~",
+                _ => "根据设备支持的声道数自动调整多声道输出。喵~"
             };
-            var route = ChannelRouting is null ? "" : $"\n正在播放 · {ChannelRouting}";
-            return $"{ChannelMode.Label} · 当前设备 {speakers} 声道\n{explanation}{route}";
+            var route = ChannelRouting is null ? "" : $"\n正在播放 · {ChannelRouting}喵~";
+            return $"{ChannelMode.Label} · 当前设备 {speakers} 声道\n{explanation}{route}喵~";
         }
     }
 
@@ -363,10 +363,10 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
             {
                 AudioChannelMode.HeadphoneSpatial => "3D",
                 AudioChannelMode.ForceStereo => "2.0",
-                AudioChannelMode.Passthrough => "直出",
+                AudioChannelMode.Passthrough => "直出喵~",
                 _ => null
             };
-            return Surround ? route is null ? "空间音效" : $"空间音效 · {route}" : route;
+            return Surround ? route is null ? "空间音效喵~" : $"空间音效 · {route}喵~" : route;
         }
     }
 
@@ -457,12 +457,12 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
         catch (Exception ex)
         {
             Log.Warning(ex, "保存音效设置失败");
-            Notify("音效设置未保存", NotificationType.Warning);
+            Notify("音效设置未保存喵~", NotificationType.Warning);
         }
     }
 
-    [ObservableProperty] public partial string ImageCacheSize { get; private set; } = "计算中…";
-    [ObservableProperty] public partial string AudioCacheSize { get; private set; } = "计算中…";
+    [ObservableProperty] public partial string ImageCacheSize { get; private set; } = "计算中…喵~";
+    [ObservableProperty] public partial string AudioCacheSize { get; private set; } = "计算中…喵~";
 
     [RelayCommand] private Task RefreshCacheSizesAsync() => UpdateCachesAsync(null);
 
@@ -470,9 +470,9 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     private async Task ClearImageCacheAsync()
     {
         var confirmed = await _dialogs.ConfirmDestructiveAsync(
-            "清理图片缓存？",
-            "将清理已缓存的封面与图片文件，后续浏览时会重新下载，不会影响歌单与本地音乐。",
-            "清理缓存");
+            "清理图片缓存？喵~",
+            "将清理已缓存的封面与图片文件，后续浏览时会重新下载，不会影响歌单与本地音乐。喵~",
+            "清理缓存喵~");
         if (!confirmed)
             return;
 
@@ -483,9 +483,9 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     private async Task ClearAudioCacheAsync()
     {
         var confirmed = await _dialogs.ConfirmDestructiveAsync(
-            "清理音频缓存？",
-            "将清理已缓存的在线试听音频，下次播放时需要重新缓冲，不会删除本地音乐文件。",
-            "清理缓存");
+            "清理音频缓存？喵~",
+            "将清理已缓存的在线试听音频，下次播放时需要重新缓冲，不会删除本地音乐文件。喵~",
+            "清理缓存喵~");
         if (!confirmed)
             return;
 
@@ -520,19 +520,19 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
             AudioCacheSize = FormatBytes(audioBytes);
             if (clear is not null)
             {
-                var label = clear == CacheKind.Image ? "图片缓存" : "音频缓存";
+                var label = clear == CacheKind.Image ? "图片缓存喵~" : "音频缓存喵~";
                 var remaining = clear == CacheKind.Image ? imageBytes : audioBytes;
                 if (remaining == 0)
-                    Notify($"已清理{label}", NotificationType.Success);
+                    Notify($"已清理{label}喵~", NotificationType.Success);
                 else
-                    Notify($"{label}仍有 {FormatBytes(remaining)}，请稍后重试", NotificationType.Warning);
+                    Notify($"{label}仍有 {FormatBytes(remaining)}，请稍后重试喵~", NotificationType.Warning);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Log.Warning(ex, "读取或清理移动端缓存失败");
-            ImageCacheSize = AudioCacheSize = "暂时无法读取";
-            Notify("无法访问缓存，请稍后重试", NotificationType.Warning);
+            ImageCacheSize = AudioCacheSize = "暂时无法读取喵~";
+            Notify("无法访问缓存，请稍后重试喵~", NotificationType.Warning);
         }
         finally
         {

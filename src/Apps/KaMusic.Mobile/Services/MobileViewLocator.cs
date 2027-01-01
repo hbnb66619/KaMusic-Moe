@@ -46,7 +46,7 @@ public sealed class MobileViewLocator : IDataTemplate
     // PageDeck takes a factory rather than a ContentPresenter, so set the context explicitly.
     internal static Control Create(object model)
     {
-        var view = new MobileViewLocator().Build(model) ?? throw new ArgumentException("没有对应的移动页面", nameof(model));
+        var view = new MobileViewLocator().Build(model) ?? throw new ArgumentException("没有对应的移动页面喵~", nameof(model));
         view.DataContext = model;
         return view;
     }

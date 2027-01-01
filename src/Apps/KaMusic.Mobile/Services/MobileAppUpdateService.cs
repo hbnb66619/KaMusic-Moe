@@ -22,7 +22,7 @@ public sealed partial class MobileAppUpdateService(
     private const int CloudflareR2Priority = 1;
     private const int GitHubPriority = 0;
     private static readonly TimeSpan SecondarySourceGracePeriod = TimeSpan.FromSeconds(4);
-    internal const string MissingMirrorSha256Message = "R2 镜像安装包缺少有效的 SHA256 校验，已拒绝安装，请回退 GitHub Release 或手动更新。";
+    internal const string MissingMirrorSha256Message = "R2 镜像安装包缺少有效的 SHA256 校验，已拒绝安装，请回退 GitHub Release 或手动更新。喵~";
 
     private readonly SemaphoreSlim _operation = new(1, 1);
     private string _releaseUrl = MobileRelease.ReleasesUrl;
@@ -47,24 +47,24 @@ public sealed partial class MobileAppUpdateService(
     private async Task<UpdateCheckResult> CheckForUpdatesCoreAsync(bool showNoUpdateToast, bool silent)
     {
         if (!_operation.Wait(0))
-            return new(UpdateCheckState.Failed, "更新正在进行中。");
+            return new(UpdateCheckState.Failed, "更新正在进行中。喵~");
 
         try
         {
             if (platform.SupportedAbis.Count == 0)
                 return silent
-                    ? new(UpdateCheckState.Unsupported, "当前平台不支持 Android 更新。")
-                    : Report(UpdateCheckState.Unsupported, "当前平台不支持 Android 更新。", showNoUpdateToast);
+                    ? new(UpdateCheckState.Unsupported, "当前平台不支持 Android 更新。喵~")
+                    : Report(UpdateCheckState.Unsupported, "当前平台不支持 Android 更新。喵~", showNoUpdateToast);
             if (!SemVersion.TryParse(platform.AppVersion, SemVersionStyles.AllowLowerV, out var current))
                 return silent
-                    ? new(UpdateCheckState.Failed, "无法识别当前版本，请前往发布页查看。")
-                    : Report(UpdateCheckState.Failed, "无法识别当前版本，请前往发布页查看。", showNoUpdateToast);
+                    ? new(UpdateCheckState.Failed, "无法识别当前版本，请前往发布页查看。喵~")
+                    : Report(UpdateCheckState.Failed, "无法识别当前版本，请前往发布页查看。喵~", showNoUpdateToast);
 
             if (!silent)
             {
                 CanOpenRelease = false;
                 IsCheckingUpdate = true;
-                UpdateMessage = "正在检查更新…";
+                UpdateMessage = "正在检查更新…喵~";
             }
 
             IReadOnlyList<MobileUpdateSource> candidates;
@@ -85,8 +85,8 @@ public sealed partial class MobileAppUpdateService(
             {
                 Log.Warning(ex, "检查所有移动端更新源失败");
                 return silent
-                    ? new(UpdateCheckState.Failed, "检查更新失败，请稍后重试或在浏览器中查看。")
-                    : Report(UpdateCheckState.Failed, "检查更新失败，请稍后重试或在浏览器中查看。", showNoUpdateToast);
+                    ? new(UpdateCheckState.Failed, "检查更新失败，请稍后重试或在浏览器中查看。喵~")
+                    : Report(UpdateCheckState.Failed, "检查更新失败，请稍后重试或在浏览器中查看。喵~", showNoUpdateToast);
             }
             finally
             {
@@ -96,13 +96,13 @@ public sealed partial class MobileAppUpdateService(
 
             if (candidates.Count == 0)
                 return silent
-                    ? new(UpdateCheckState.Current, "暂无适用于此设备的 Android 更新。")
-                    : Report(UpdateCheckState.Current, "暂无适用于此设备的 Android 更新。", showNoUpdateToast);
+                    ? new(UpdateCheckState.Current, "暂无适用于此设备的 Android 更新。喵~")
+                    : Report(UpdateCheckState.Current, "暂无适用于此设备的 Android 更新。喵~", showNoUpdateToast);
 
             var primary = candidates[0].Release;
             CanOpenRelease = false;
             _releaseUrl = primary.HtmlUrl;
-            UpdateMessage = $"发现新版本 {primary.TagName}";
+            UpdateMessage = $"发现新版本 {primary.TagName}喵~";
             var choice = await PromptAsync(current, primary);
             if (choice == UpdateAction.Browser)
                 await OpenReleaseAsync();
@@ -159,7 +159,7 @@ public sealed partial class MobileAppUpdateService(
         }
 
         if (succeededCount == 0)
-            throw lastError ?? new InvalidOperationException("所有移动端更新源均不可达。");
+            throw lastError ?? new InvalidOperationException("所有移动端更新源均不可达。喵~");
 
         return SelectBestVersionSources(available);
     }
@@ -256,10 +256,10 @@ public sealed partial class MobileAppUpdateService(
             }
         };
         var choice = new TaskCompletionSource<UpdateAction>(TaskCreationOptions.RunContinuationsAsynchronously);
-        if (!dialogs.CreateDialog().WithTitle($"发现新版本 {release.TagName}").WithContent(content)
-                .WithActionButton("稍后", _ => choice.TrySetResult(UpdateAction.Later), true, "ghost")
-                .WithActionButton("浏览器打开", _ => choice.TrySetResult(UpdateAction.Browser), true, "secondary")
-                .WithActionButton(platform.CanInstallUpdates ? "立即下载并安装" : "前往下载",
+        if (!dialogs.CreateDialog().WithTitle($"发现新版本 {release.TagName}喵~").WithContent(content)
+                .WithActionButton("稍后喵~", _ => choice.TrySetResult(UpdateAction.Later), true, "ghost")
+                .WithActionButton("浏览器打开喵~", _ => choice.TrySetResult(UpdateAction.Browser), true, "secondary")
+                .WithActionButton(platform.CanInstallUpdates ? "立即下载并安装喵~" : "前往下载喵~",
                     _ => choice.TrySetResult(platform.CanInstallUpdates ? UpdateAction.Install : UpdateAction.Browser), true, "primary")
                 .OnDismissed(_ => choice.TrySetResult(UpdateAction.Later)).TryShow())
         {
@@ -274,7 +274,7 @@ public sealed partial class MobileAppUpdateService(
         PendingInstallApkPath = null;
         DownloadProgress = 0;
         IsDownloadingUpdate = true;
-        UpdateMessage = $"正在下载 {sources[0].Release.Asset.Name}…";
+        UpdateMessage = $"正在下载 {sources[0].Release.Asset.Name}…喵~";
         try
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(15));
@@ -290,7 +290,7 @@ public sealed partial class MobileAppUpdateService(
                 try
                 {
                     DownloadProgress = 0;
-                    UpdateMessage = $"正在下载 {asset.Name}…";
+                    UpdateMessage = $"正在下载 {asset.Name}…喵~";
                     var progress = new Progress<(long Bytes, long Total, int Percent)>(value =>
                     {
                         if (!IsDownloadingUpdate)
@@ -299,7 +299,7 @@ public sealed partial class MobileAppUpdateService(
                         var amount = value.Total > 0
                             ? $"{value.Percent}% ({Megabytes(value.Bytes)} / {Megabytes(value.Total)} MB)"
                             : $"{Megabytes(value.Bytes)} MB";
-                        UpdateMessage = $"正在下载 {asset.Name} · {amount}";
+                        UpdateMessage = $"正在下载 {asset.Name} · {amount}喵~";
                     });
                     PendingInstallApkPath = await DownloadAsync(client, asset, directory, progress, timeout.Token);
                     DownloadProgress = 100;
@@ -310,12 +310,12 @@ public sealed partial class MobileAppUpdateService(
                 {
                     lastException = ex;
                     Log.Warning(ex, "从 {SourceName} 下载 Android 安装包失败，尝试切换备用更新源", source.SourceName);
-                    UpdateMessage = $"{source.SourceName} 下载失败，正在尝试其他更新源…";
+                    UpdateMessage = $"{source.SourceName} 下载失败，正在尝试其他更新源…喵~";
                 }
             }
 
             if (lastException is not null || PendingInstallApkPath is null)
-                throw lastException ?? new InvalidOperationException("所有更新源下载均失败。");
+                throw lastException ?? new InvalidOperationException("所有更新源下载均失败。喵~");
         }
         catch (MissingMirrorChecksumException ex)
         {
@@ -325,7 +325,7 @@ public sealed partial class MobileAppUpdateService(
         catch (Exception ex)
         {
             Log.Warning(ex, "下载 Android 安装包失败");
-            return Report(UpdateCheckState.Failed, "下载失败，请重试或在浏览器中下载。", true);
+            return Report(UpdateCheckState.Failed, "下载失败，请重试或在浏览器中下载。喵~", true);
         }
         finally
         {
@@ -364,7 +364,7 @@ public sealed partial class MobileAppUpdateService(
                 {
                     received += read;
                     if (total > 0 && received > total)
-                        throw new InvalidDataException("安装包超过预期大小。");
+                        throw new InvalidDataException("安装包超过预期大小。喵~");
                     hasher?.AppendData(buffer, 0, read);
                     await output.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
                     var percent = total > 0 ? (int)(received * 100 / total) : 0;
@@ -375,14 +375,14 @@ public sealed partial class MobileAppUpdateService(
                     }
                 }
                 if (received == 0 || (total > 0 && received != total))
-                    throw new InvalidDataException("安装包下载不完整。");
+                    throw new InvalidDataException("安装包下载不完整。喵~");
             }
 
             if (hasher is not null)
             {
                 var actualSha = Convert.ToHexString(hasher.GetHashAndReset());
                 if (!string.Equals(actualSha, asset.Sha256, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("安装包校验和 (SHA256) 不匹配。");
+                    throw new InvalidDataException("安装包校验和 (SHA256) 不匹配。喵~");
             }
 
             File.Move(part, path);
@@ -413,7 +413,7 @@ public sealed partial class MobileAppUpdateService(
         if (PendingInstallApkPath is not { } path || !File.Exists(path))
         {
             PendingInstallApkPath = null;
-            return Report(UpdateCheckState.Failed, "安装包已被清理，请重新下载。", true);
+            return Report(UpdateCheckState.Failed, "安装包已被清理，请重新下载。喵~", true);
         }
 
         try
@@ -422,22 +422,22 @@ public sealed partial class MobileAppUpdateService(
             {
                 case ApkInstallResult.Launched:
                     PendingInstallApkPath = null;
-                    return Report(UpdateCheckState.Available, "已打开系统安装程序。", false);
+                    return Report(UpdateCheckState.Available, "已打开系统安装程序。喵~", false);
                 case ApkInstallResult.PermissionRequired:
-                    return Report(UpdateCheckState.Available, "请允许安装未知应用，返回后点击“继续安装”。", false);
+                    return Report(UpdateCheckState.Available, "请允许安装未知应用，返回后点击“继续安装”。喵~", false);
             }
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "启动系统安装程序失败");
         }
-        return Report(UpdateCheckState.Failed, "无法启动安装程序，请重试或在浏览器中下载。", true);
+        return Report(UpdateCheckState.Failed, "无法启动安装程序，请重试或在浏览器中下载。喵~", true);
     }
 
     public async Task OpenReleaseAsync()
     {
         if (!await platform.OpenUrlAsync(_releaseUrl))
-            Report(UpdateCheckState.Failed, $"无法打开浏览器，请访问 {_releaseUrl}", true);
+            Report(UpdateCheckState.Failed, $"无法打开浏览器，请访问 {_releaseUrl}喵~", true);
     }
 
     private UpdateCheckResult Report(UpdateCheckState state, string message, bool notify)

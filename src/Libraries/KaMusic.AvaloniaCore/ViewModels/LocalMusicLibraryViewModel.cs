@@ -20,12 +20,12 @@ namespace KugouAvaloniaPlayer.ViewModels;
 
 public partial class LocalMusicLibraryViewModel : PageViewModelBase
 {
-    private const string DefaultSortText = "默认排序";
-    private const string ArtistSortText = "按歌手排序";
-    private const string AlbumSortText = "按专辑排序";
-    private const string LibrarySortUpdatedText = "最近更新";
-    private const string LibrarySortTracksText = "歌曲最多";
-    private const string LibrarySortNameText = "名称 A-Z";
+    private const string DefaultSortText = "默认排序喵~";
+    private const string ArtistSortText = "按歌手排序喵~";
+    private const string AlbumSortText = "按专辑排序喵~";
+    private const string LibrarySortUpdatedText = "最近更新喵~";
+    private const string LibrarySortTracksText = "歌曲最多喵~";
+    private const string LibrarySortNameText = "名称 A-Z喵~";
     private const string DefaultCover = CoverAssets.Playlist;
     private const string DefaultSongCover = CoverAssets.Song;
 
@@ -157,7 +157,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
     public bool ShowEmptyFilterState => !IsInitialLoading && HasAnyPlaylists && !HasFilteredPlaylists;
     public bool ShowContentArea => !IsInitialLoading && HasFilteredPlaylists;
 
-    public override string DisplayName => "本地音乐库";
+    public override string DisplayName => "本地音乐库喵~";
     public override string Icon => "/Assets/music-folder-8-svgrepo-com.svg";
 
     public IReadOnlyList<string> SortOptions { get; } = [DefaultSortText, ArtistSortText, AlbumSortText];
@@ -256,7 +256,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
             if (playlist is null)
             {
-                ShowSearchNavigationError("对应歌单已不存在，请重新搜索。");
+                ShowSearchNavigationError("对应歌单已不存在，请重新搜索。喵~");
                 return;
             }
 
@@ -265,7 +265,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
                 return;
             if (!SelectedPlaylistSongs.AsValueEnumerable().Any(song => song.LocalTrackId == result.Track.Id))
             {
-                ShowSearchNavigationError("歌曲已不在对应歌单中，请重新搜索。");
+                ShowSearchNavigationError("歌曲已不在对应歌单中，请重新搜索。喵~");
                 return;
             }
 
@@ -277,7 +277,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
         {
             _logger.LogError(
                 ex,
-                "打开本地搜索结果失败 playlistId={PlaylistId}, trackId={TrackId}",
+                "打开本地搜索结果失败 playlistId={PlaylistId}, trackId={TrackId}喵~",
                 result.PlaylistId,
                 result.Track.Id);
             ShowSearchNavigationError(ex.Message);
@@ -288,7 +288,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
     {
         _toastManager.CreateToast()
             .OfType(NotificationType.Warning)
-            .WithTitle("无法打开搜索结果")
+            .WithTitle("无法打开搜索结果喵~")
             .WithContent(message)
             .Dismiss().After(TimeSpan.FromSeconds(4))
             .Dismiss().ByClicking()
@@ -315,8 +315,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             {
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Warning)
-                    .WithTitle("歌单为空")
-                    .WithContent($"「{item.Name}」中暂无可播放歌曲。")
+                    .WithTitle("歌单为空喵~")
+                    .WithContent($"「{item.Name}」中暂无可播放歌曲。喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(3))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -331,7 +331,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "直接播放本地歌单失败 playlistId={PlaylistId}", item.Id);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("播放失败")
+                .WithTitle("播放失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -358,7 +358,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "加载本地音乐库失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("本地音乐库加载失败")
+                .WithTitle("本地音乐库加载失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -400,7 +400,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _selectedPlaylistSongsDefaultOrder.AddRange(tracks.AsValueEnumerable().Select(ToSongItem).ToArray());
             ApplySongSort();
             item.Count = tracks.Count;
-            item.Subtitle = $"{tracks.Count} 首歌曲";
+            item.Subtitle = $"{tracks.Count} 首歌曲喵~";
             RefreshLibraryDerivedState();
         }
         catch (Exception ex)
@@ -408,7 +408,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "加载本地歌单歌曲失败 playlistId={PlaylistId}", item.Id);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("加载失败")
+                .WithTitle("加载失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -430,9 +430,9 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             return;
 
         var confirmed = await _dialogManager.ConfirmDestructiveAsync(
-            "删除本地歌单？",
-            $"确定要删除本地歌单「{item.Name}」吗？此操作仅移除歌单记录，不会删除磁盘上的音频文件。",
-            "删除歌单");
+            "删除本地歌单？喵~",
+            $"确定要删除本地歌单「{item.Name}」吗？此操作仅移除歌单记录，不会删除磁盘上的音频文件。喵~",
+            "删除歌单喵~");
         if (!confirmed)
             return;
 
@@ -452,8 +452,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("已删除")
-                .WithContent($"已删除本地歌单「{item.Name}」")
+                .WithTitle("已删除喵~")
+                .WithContent($"已删除本地歌单「{item.Name}」喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -463,7 +463,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "删除本地歌单失败 playlistId={PlaylistId}", item.Id);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("删除失败")
+                .WithTitle("删除失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -486,14 +486,14 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
         item.Name = result.Name;
         item.Cover = GetImageSourceOrDefault(result.CoverPath, DefaultCover);
-        item.Subtitle = $"{item.Count} 首歌曲";
+        item.Subtitle = $"{item.Count} 首歌曲喵~";
         item.UpdatedAt = DateTime.UtcNow;
         RefreshLibraryDerivedState();
 
         _toastManager.CreateToast()
             .OfType(NotificationType.Success)
-            .WithTitle("已保存")
-            .WithContent($"已更新本地歌单「{item.Name}」")
+            .WithTitle("已保存喵~")
+            .WithContent($"已更新本地歌单「{item.Name}」喵~")
             .Dismiss().After(TimeSpan.FromSeconds(3))
             .Dismiss().ByClicking()
             .Queue();
@@ -509,13 +509,13 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Warning)
-                .WithTitle("此音频文档为只读，无法写入嵌入封面。")
+                .WithTitle("此音频文档为只读，无法写入嵌入封面。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
             return;
         }
 
-        var coverPath = await _folderPickerService.PickSingleImageFileAsync("选择歌曲封面");
+        var coverPath = await _folderPickerService.PickSingleImageFileAsync("选择歌曲封面喵~");
         if (string.IsNullOrWhiteSpace(coverPath))
             return;
 
@@ -525,8 +525,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
         _toastManager.CreateToast()
             .OfType(NotificationType.Success)
-            .WithTitle("已设置封面")
-            .WithContent($"已将封面写入「{song.Name}」的音频标签")
+            .WithTitle("已设置封面喵~")
+            .WithContent($"已将封面写入「{song.Name}」的音频标签喵~")
             .Dismiss().After(TimeSpan.FromSeconds(3))
             .Dismiss().ByClicking()
                 .Queue();
@@ -543,9 +543,9 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             return;
 
         var confirmed = await _dialogManager.ConfirmDestructiveAsync(
-            "从本地歌单移除歌曲？",
-            $"确定要从本地歌单「{playlist.Name}」中移除「{song.Name}」吗？磁盘上的原音频文件不会被删除。",
-            "移除");
+            "从本地歌单移除歌曲？喵~",
+            $"确定要从本地歌单「{playlist.Name}」中移除「{song.Name}」吗？磁盘上的原音频文件不会被删除。喵~",
+            "移除喵~");
         if (!confirmed)
             return;
 
@@ -558,7 +558,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
         }
         if (playlist.Count > 0)
             playlist.Count--;
-        playlist.Subtitle = $"{playlist.Count} 首歌曲";
+        playlist.Subtitle = $"{playlist.Count} 首歌曲喵~";
 
         var sidebarItem = LocalLibraryPlaylists.AsValueEnumerable().FirstOrDefault(x => x.Id == playlist.Id);
         if (sidebarItem != null)
@@ -570,8 +570,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
         _toastManager.CreateToast()
             .OfType(NotificationType.Success)
-            .WithTitle("移除成功")
-            .WithContent($"已从歌单移除「{song.Name}」")
+            .WithTitle("移除成功喵~")
+            .WithContent($"已从歌单移除「{song.Name}」喵~")
             .Dismiss().After(TimeSpan.FromSeconds(3))
             .Dismiss().ByClicking()
             .Queue();
@@ -580,7 +580,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
     [RelayCommand]
     private async Task ShowCreateLocalPlaylistDialog()
     {
-        var name = await _createPlaylistDialogService.PromptPlaylistNameAsync("新建本地歌单");
+        var name = await _createPlaylistDialogService.PromptPlaylistNameAsync("新建本地歌单喵~");
         if (string.IsNullOrWhiteSpace(name))
             return;
 
@@ -594,8 +594,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("创建成功")
-                .WithContent($"已创建本地歌单「{playlist.Name}」")
+                .WithTitle("创建成功喵~")
+                .WithContent($"已创建本地歌单「{playlist.Name}」喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -605,7 +605,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "创建本地歌单失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("创建失败")
+                .WithTitle("创建失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -616,7 +616,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
     [RelayCommand]
     private async Task AddLocalFiles()
     {
-        var files = await _folderPickerService.PickAudioFilesAsync("选择本地歌曲");
+        var files = await _folderPickerService.PickAudioFilesAsync("选择本地歌曲喵~");
         if (files.Count == 0)
             return;
 
@@ -626,7 +626,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
                 .AsValueEnumerable().FirstOrDefault();
             if (target == null)
             {
-                var playlist = await _localMusicLibraryService.CreatePlaylistAsync("本地歌曲");
+                var playlist = await _localMusicLibraryService.CreatePlaylistAsync("本地歌曲喵~");
                 await LoadLocalLibraryAsync();
                 target = LocalLibraryPlaylists.AsValueEnumerable().FirstOrDefault(x => x.Id == playlist.Id.ToString());
             }
@@ -643,8 +643,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("已添加")
-                .WithContent($"已添加 {files.Count} 首本地歌曲。")
+                .WithTitle("已添加喵~")
+                .WithContent($"已添加 {files.Count} 首本地歌曲。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -654,7 +654,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "添加本地歌曲失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("添加失败")
+                .WithTitle("添加失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -674,7 +674,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
     [RelayCommand]
     private async Task ImportLocalFolder()
     {
-        var path = await _folderPickerService.PickSingleFolderAsync("选择本地音乐文件夹");
+        var path = await _folderPickerService.PickSingleFolderAsync("选择本地音乐文件夹喵~");
         if (string.IsNullOrWhiteSpace(path))
             return;
 
@@ -689,8 +689,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("导入完成")
-                .WithContent($"已导入本地歌单「{imported.Name}」，共 {imported.TrackCount} 首。")
+                .WithTitle("导入完成喵~")
+                .WithContent($"已导入本地歌单「{imported.Name}」，共 {imported.TrackCount} 首。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -700,7 +700,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "导入本地文件夹失败 path={Path}", path);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("导入失败")
+                .WithTitle("导入失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -720,8 +720,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
 
         IsRefreshingLocalLibrary = true;
         var progressToast = _toastManager.CreateToast()
-            .WithTitle("正在刷新本地音乐库...")
-            .WithContent("正在重新扫描已导入的文件夹和 Jellyfin 媒体库。")
+            .WithTitle("正在刷新本地音乐库...喵~")
+            .WithContent("正在重新扫描已导入的文件夹和 Jellyfin 媒体库。喵~")
             .Queue();
         try
         {
@@ -738,10 +738,10 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             var songCount = refreshed.AsValueEnumerable().Sum(x => x.TrackCount);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("刷新完成")
+                .WithTitle("刷新完成喵~")
                 .WithContent(refreshed.Count == 0
-                    ? "没有可刷新的导入音乐库。"
-                    : $"已刷新 {refreshed.Count} 个歌单，共 {songCount} 首。")
+                    ? "没有可刷新的导入音乐库。喵~"
+                    : $"已刷新 {refreshed.Count} 个歌单，共 {songCount} 首。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -751,7 +751,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "刷新本地音乐库失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("刷新失败")
+                .WithTitle("刷新失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(4))
                 .Dismiss().ByClicking()
@@ -783,8 +783,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             {
                 _toastManager.CreateToast()
                     .OfType(NotificationType.Warning)
-                    .WithTitle("未找到音乐库")
-                    .WithContent("当前 Jellyfin 用户没有可导入的音乐媒体库。")
+                    .WithTitle("未找到音乐库喵~")
+                    .WithContent("当前 Jellyfin 用户没有可导入的音乐媒体库。喵~")
                     .Dismiss().After(TimeSpan.FromSeconds(4))
                     .Dismiss().ByClicking()
                     .Queue();
@@ -804,7 +804,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
                 Maximum = 100,
                 ShowProgressText = true
             };
-            var progressText = new TextBlock { Text = "准备导入..." };
+            var progressText = new TextBlock { Text = "准备导入...喵~" };
             var progressContent = new StackPanel
             {
                 Spacing = 8,
@@ -812,7 +812,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             };
 
             var progressToast = _toastManager.CreateToast()
-                .WithTitle("正在导入 Jellyfin...")
+                .WithTitle("正在导入 Jellyfin...喵~")
                 .WithContent(progressContent)
                 .Queue();
 
@@ -846,8 +846,8 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             var importedSongCount = imported.AsValueEnumerable().Sum(x => x.TrackCount);
             _toastManager.CreateToast()
                 .OfType(NotificationType.Success)
-                .WithTitle("导入完成")
-                .WithContent($"已按专辑同步 Jellyfin 媒体库「{library.Name}」，生成 {imported.Count} 个本地歌单，共 {importedSongCount} 首。")
+                .WithTitle("导入完成喵~")
+                .WithContent($"已按专辑同步 Jellyfin 媒体库「{library.Name}」，生成 {imported.Count} 个本地歌单，共 {importedSongCount} 首。喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(5))
                 .Dismiss().ByClicking()
                 .Queue();
@@ -857,7 +857,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             _logger.LogError(ex, "导入 Jellyfin 媒体库失败");
             _toastManager.CreateToast()
                 .OfType(NotificationType.Error)
-                .WithTitle("导入失败")
+                .WithTitle("导入失败喵~")
                 .WithContent(ex.Message)
                 .Dismiss().After(TimeSpan.FromSeconds(5))
                 .Dismiss().ByClicking()
@@ -940,7 +940,7 @@ public partial class LocalMusicLibraryViewModel : PageViewModelBase
             LocalKind = item.Kind,
             UpdatedAt = item.UpdatedAt,
             Cover = GetImageSourceOrDefault(item.CoverPath, DefaultCover),
-            Subtitle = $"{item.TrackCount} 首歌曲"
+            Subtitle = $"{item.TrackCount} 首歌曲喵~"
         };
     }
 

@@ -348,7 +348,7 @@ public partial class SelectableSongItemViewModel : ObservableObject
     public SongItem Song => _song;
     public string Name => _song.Name;
     public string Singer => _song.Singer;
-    public string AlbumName => string.IsNullOrWhiteSpace(_song.AlbumName) ? "未知专辑" : _song.AlbumName;
+    public string AlbumName => string.IsNullOrWhiteSpace(_song.AlbumName) ? "未知专辑喵~" : _song.AlbumName;
     public string? Cover => _song.Cover;
     public double DurationSeconds => _song.DurationSeconds;
 }

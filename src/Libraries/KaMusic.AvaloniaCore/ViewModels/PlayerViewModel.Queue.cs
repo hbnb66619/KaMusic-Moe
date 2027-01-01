@@ -92,7 +92,7 @@ public partial class PlayerViewModel
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Warning)
-                .WithTitle("没有可添加的歌曲")
+                .WithTitle("没有可添加的歌曲喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
             return;
@@ -102,8 +102,8 @@ public partial class PlayerViewModel
         _engine.AddEntriesToEnd(entries);
         _toastManager.CreateToast()
             .OfType(NotificationType.Success)
-            .WithTitle("已添加到播放列表")
-            .WithContent($"已添加 {songs.Count} 首歌曲")
+            .WithTitle("已添加到播放列表喵~")
+            .WithContent($"已添加 {songs.Count} 首歌曲喵~")
             .Dismiss().After(TimeSpan.FromSeconds(3))
             .Queue();
     }
@@ -125,7 +125,7 @@ public partial class PlayerViewModel
         {
             _toastManager.CreateToast()
                 .OfType(NotificationType.Warning)
-                .WithTitle("没有可播放的歌曲")
+                .WithTitle("没有可播放的歌曲喵~")
                 .Dismiss().After(TimeSpan.FromSeconds(3))
                 .Queue();
             return;
@@ -240,9 +240,9 @@ public partial class PlayerViewModel
 
     public string CurrentPlayModeDisplayText => CurrentPlayMode switch
     {
-        PlayMode.RepeatOne => "单曲循环",
-        PlayMode.Shuffle => "随机播放",
-        _ => "列表循环"
+        PlayMode.RepeatOne => "单曲循环喵~",
+        PlayMode.Shuffle => "随机播放喵~",
+        _ => "列表循环喵~"
     };
 
     [RelayCommand]

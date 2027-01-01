@@ -13,10 +13,10 @@ public sealed class NowPlayingBackgroundSourceConverter : IValueConverter
         return value is NowPlayingBackgroundSource source
             ? source switch
             {
-                NowPlayingBackgroundSource.CustomImage => "自定义图片",
-                _ => "歌曲封面"
+                NowPlayingBackgroundSource.CustomImage => "自定义图片喵~",
+                _ => "歌曲封面喵~"
             }
-            : "歌曲封面";
+            : "歌曲封面喵~";
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
