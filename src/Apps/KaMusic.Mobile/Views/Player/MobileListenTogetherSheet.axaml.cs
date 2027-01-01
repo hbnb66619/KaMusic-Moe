@@ -1,7 +1,9 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -15,6 +17,8 @@ public partial class MobileListenTogetherSheet : UserControl
     private bool _busy;
     private bool _updatingCode;
     private DispatcherTimer? _copyResetTimer;
+    private string? _pendingKickId;
+    private string? _pendingKickName;
 
     public MobileListenTogetherSheet()
     {
@@ -105,6 +109,7 @@ public partial class MobileListenTogetherSheet : UserControl
 
         if (!inRoom)
         {
+            HideKickConfirm();
             var status = service.StatusText;
             var show = !string.IsNullOrWhiteSpace(status) && status != "还没加入房间喵~";
             LobbyStatusText.IsVisible = show;
@@ -117,29 +122,157 @@ public partial class MobileListenTogetherSheet : UserControl
         RoomSongText.Text = service.RoomSongText ?? "还没有歌曲喵~，随便放一首吧";
 
         var members = service.GetMembers();
+        UpdateRoomSettings(service, members);
+
         MembersTitle.Text = $"房间成员（{members.Count} 人）喵~";
         MemberListPanel.Children.Clear();
         foreach (var member in members)
-            MemberListPanel.Children.Add(BuildMemberRow(member));
+            MemberListPanel.Children.Add(BuildMemberRow(service, member));
+
+        if (_pendingKickId is not null && !members.Any(member => member.ClientId == _pendingKickId))
+            HideKickConfirm();
     }
 
-    private Control BuildMemberRow(ListenTogetherMember member)
+    private void UpdateRoomSettings(ListenTogetherService service, IReadOnlyList<ListenTogetherMember> members)
+    {
+        var isHost = service.IsHost;
+        var onlyHost = service.HostOnlyControl;
+
+        OnlyHostControlButton.IsEnabled = isHost;
+        AllControlButton.IsEnabled = isHost;
+        OnlyHostControlButton.Classes.Set("primary", onlyHost);
+        OnlyHostControlButton.Classes.Set("secondary", !onlyHost);
+        AllControlButton.Classes.Set("primary", !onlyHost);
+        AllControlButton.Classes.Set("secondary", onlyHost);
+        OnlyHostControlButton.Content = onlyHost ? "✓ 仅房主能切歌喵~" : "仅房主能切歌喵~";
+        AllControlButton.Content = !onlyHost ? "✓ 都能切歌喵~" : "都能切歌喵~";
+        ControlModeHint.Text = isHost
+            ? $"当前有 {members.Count} 人在房间里，点下面选项立刻生效喵~"
+            : $"只有房主能修改喵~。当前：{(onlyHost ? "仅房主能切歌" : "都能切歌")}";
+    }
+
+    private Control BuildMemberRow(ListenTogetherService service, ListenTogetherMember member)
     {
         var name = member.IsSelf ? $"{member.Name}（本猫）" : member.Name;
-        var row = new Border
+        var roleBrush = this.TryFindResource(
+            member.IsHost ? "VelaAccentStrongBrush" : "VelaTextSecondaryBrush", out var found)
+            ? found as IBrush
+            : Brushes.Gray;
+
+        var nameBlock = new TextBlock
+        {
+            Text = name,
+            FontSize = 14,
+            FontWeight = FontWeight.Medium,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var roleBadge = new Border
+        {
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(7, 2),
+            VerticalAlignment = VerticalAlignment.Center,
+            Background = this.TryFindResource(
+                member.IsHost ? "VelaAccentSubtleBrush" : "VelaSurfaceBrush", out var badgeBrush)
+                ? badgeBrush as IBrush
+                : null,
+            Child = new TextBlock
+            {
+                Text = member.IsHost ? "房主" : "成员",
+                FontSize = 11,
+                FontWeight = FontWeight.SemiBold,
+                Foreground = roleBrush
+            }
+        };
+
+        var namePanel = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 6,
+            VerticalAlignment = VerticalAlignment.Center,
+            Children = { nameBlock, roleBadge }
+        };
+
+        var grid = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"),
+            ColumnSpacing = 8
+        };
+        grid.Children.Add(namePanel);
+
+        if (service.IsHost && !member.IsSelf)
+        {
+            var kickButton = new Button
+            {
+                Content = "踢出喵~",
+                FontSize = 12,
+                Padding = new Thickness(10, 4),
+                MinHeight = 32,
+                CornerRadius = new CornerRadius(16),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            AutomationProperties.SetName(kickButton, $"踢出{member.Name}");
+            Grid.SetColumn(kickButton, 2);
+            var target = member;
+            kickButton.Click += (_, _) => ShowKickConfirm(target);
+            grid.Children.Add(kickButton);
+        }
+
+        return new Border
         {
             CornerRadius = new CornerRadius(12),
             Padding = new Thickness(12, 9),
             Background = this.TryFindResource("VelaSurfaceMutedBrush", out var brush) ? brush as IBrush : null,
-            Child = new TextBlock
-            {
-                Text = name,
-                FontSize = 14,
-                FontWeight = FontWeight.Medium,
-                TextTrimming = TextTrimming.CharacterEllipsis
-            }
+            Child = grid
         };
-        return row;
+    }
+
+    private void ShowKickConfirm(ListenTogetherMember member)
+    {
+        _pendingKickId = member.ClientId;
+        _pendingKickName = member.Name;
+        KickConfirmText.Text = $"确定把「{member.Name}」踢出房间吗喵~？";
+        KickConfirmOverlay.IsVisible = true;
+    }
+
+    private void HideKickConfirm()
+    {
+        _pendingKickId = null;
+        _pendingKickName = null;
+        KickConfirmOverlay.IsVisible = false;
+    }
+
+    private void OnKickCancelClick(object? sender, RoutedEventArgs e) => HideKickConfirm();
+
+    private void OnKickConfirmClick(object? sender, RoutedEventArgs e)
+    {
+        var targetId = _pendingKickId;
+        var targetName = _pendingKickName;
+        HideKickConfirm();
+        if (_service is null || string.IsNullOrEmpty(targetId))
+            return;
+        var kicked = _service.KickMember(targetId);
+        if (!kicked && targetName is not null)
+            RoomStatusText.Text = "只有房主才能踢人喵~";
+        Refresh();
+    }
+
+    private void OnOnlyHostControlClick(object? sender, RoutedEventArgs e)
+    {
+        if (_service is null)
+            return;
+        if (!_service.SetHostOnlyControl(true))
+            ControlModeHint.Text = "只有房主可以修改切歌权限喵~";
+        Refresh();
+    }
+
+    private void OnAllControlClick(object? sender, RoutedEventArgs e)
+    {
+        if (_service is null)
+            return;
+        if (!_service.SetHostOnlyControl(false))
+            ControlModeHint.Text = "只有房主可以修改切歌权限喵~";
+        Refresh();
     }
 
     private void UpdateBusy()

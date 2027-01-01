@@ -65,7 +65,10 @@ public sealed class ListenTogetherSongInfo
 
 public sealed class ListenTogetherMessage
 {
-    /// <summary>state = 完整状态快照；hi = 我来了，请同步；bye = 我走了。</summary>
+    /// <summary>
+    /// state = 完整状态快照；hi = 我来了，请同步；bye = 我走了；
+    /// kick = 房主踢人（Target 为被踢成员）；host = 新房主接任公告。
+    /// </summary>
     public string Type { get; set; } = "state";
 
     public string ClientId { get; set; } = "";
@@ -74,6 +77,15 @@ public sealed class ListenTogetherMessage
     public bool Playing { get; set; }
     public double Position { get; set; }
     public ListenTogetherSongInfo? Song { get; set; }
+
+    /// <summary>房主的 ClientId。</summary>
+    public string HostId { get; set; } = "";
+
+    /// <summary>是否仅房主能切歌 / 暂停 / 拖动进度。</summary>
+    public bool HostOnly { get; set; }
+
+    /// <summary>kick 消息的目标成员 ClientId。</summary>
+    public string Target { get; set; } = "";
 }
 
 /// <summary>一起听消息的手写 JSON 编解码（不依赖反射，AOT / 裁剪安全）。</summary>
@@ -90,6 +102,12 @@ public static class ListenTogetherCodec
             writer.WriteString("c", message.ClientId);
             writer.WriteString("n", message.Name);
             writer.WriteNumber("s", message.Stamp);
+            if (!string.IsNullOrEmpty(message.HostId))
+                writer.WriteString("hd", message.HostId);
+            if (message.Type is "state" or "host")
+                writer.WriteBoolean("ho", message.HostOnly);
+            if (!string.IsNullOrEmpty(message.Target))
+                writer.WriteString("tg", message.Target);
             if (message.Type == "state")
             {
                 writer.WriteBoolean("pl", message.Playing);
@@ -141,7 +159,10 @@ public static class ListenTogetherCodec
                 Name = GetString(root, "n") ?? "",
                 Stamp = GetLong(root, "s"),
                 Playing = GetBool(root, "pl"),
-                Position = GetDouble(root, "p")
+                Position = GetDouble(root, "p"),
+                HostId = GetString(root, "hd") ?? "",
+                HostOnly = GetBool(root, "ho"),
+                Target = GetString(root, "tg") ?? ""
             };
             if (message.ClientId.Length == 0 || message.Type.Length == 0)
                 return null;

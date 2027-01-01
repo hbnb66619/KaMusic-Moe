@@ -6,11 +6,12 @@ using Serilog;
 
 namespace KugouAvaloniaPlayer.Services.ListenTogether;
 
-public sealed record ListenTogetherMember(string ClientId, string Name, bool IsSelf);
+public sealed record ListenTogetherMember(string ClientId, string Name, bool IsSelf, bool IsHost);
 
 /// <summary>
 ///     “一起听”房间服务：通过公共 MQTT Broker 中继房间状态，实现异地多人同步听歌。
-///     规则：所有成员都能切歌 / 暂停 / 拖动进度，按状态时间戳（Stamp）裁决先后；
+///     规则：默认所有成员都能切歌 / 暂停 / 拖动进度，房主可以在房间设置里改为“仅房主能切歌”，
+///     按状态时间戳（Stamp）裁决先后；房主可以把成员踢出房间；
 ///     各自播放自己的音源，进度自动对齐；掉线后自动重连并请求房间快照。
 /// </summary>
 public sealed class ListenTogetherService : IDisposable
@@ -39,6 +40,8 @@ public sealed class ListenTogetherService : IDisposable
     private string _clientId = "";
     private string _nickname = "猫友";
     private string _roomCode = "";
+    private string _hostId = "";
+    private bool _hostOnly;
     private long _stamp;
     private bool _roomHasState;
     private ListenTogetherSongInfo? _roomSong;
@@ -75,6 +78,28 @@ public sealed class ListenTogetherService : IDisposable
     public string RoomCode => _roomCode;
     public string Nickname => _nickname;
 
+    /// <summary>本机是否为房主（创建房间的人是房主，房主离开后由剩余成员按 ClientId 最小者接任）。</summary>
+    public bool IsHost
+    {
+        get { lock (_stateLock) return _clientId.Length > 0 && _hostId == _clientId; }
+    }
+
+    /// <summary>是否开启了“仅房主能切歌”。</summary>
+    public bool HostOnlyControl
+    {
+        get { lock (_stateLock) return _hostOnly; }
+    }
+
+    /// <summary>本机是否因为“仅房主能切歌”而被限制了播放控制。</summary>
+    private bool IsControlRestricted
+    {
+        get
+        {
+            lock (_stateLock)
+                return _hostOnly && _hostId.Length > 0 && _hostId != _clientId;
+        }
+    }
+
     public string StatusText
     {
         get { lock (_stateLock) return _status; }
@@ -98,8 +123,9 @@ public sealed class ListenTogetherService : IDisposable
         lock (_stateLock)
         {
             return _members
-                .Select(pair => new ListenTogetherMember(pair.Key, pair.Value.Name, pair.Key == _clientId))
-                .OrderByDescending(member => member.IsSelf)
+                .Select(pair => new ListenTogetherMember(pair.Key, pair.Value.Name, pair.Key == _clientId, pair.Key == _hostId))
+                .OrderByDescending(member => member.IsHost)
+                .ThenByDescending(member => member.IsSelf)
                 .ThenBy(member => member.Name, StringComparer.Ordinal)
                 .ToList();
         }
@@ -141,7 +167,7 @@ public sealed class ListenTogetherService : IDisposable
         return builder.ToString();
     }
 
-    public Task<bool> CreateRoomAsync(string nickname) => JoinCoreAsync(GenerateRoomCode(), nickname);
+    public Task<bool> CreateRoomAsync(string nickname) => JoinCoreAsync(GenerateRoomCode(), nickname, isCreator: true);
 
     public Task<bool> JoinRoomAsync(string? roomCode, string nickname)
     {
@@ -151,10 +177,10 @@ public sealed class ListenTogetherService : IDisposable
             SetStatus("房间码不对喵~，应该是 6 位字母或数字");
             return Task.FromResult(false);
         }
-        return JoinCoreAsync(code, nickname);
+        return JoinCoreAsync(code, nickname, isCreator: false);
     }
 
-    private async Task<bool> JoinCoreAsync(string code, string nickname)
+    private async Task<bool> JoinCoreAsync(string code, string nickname, bool isCreator)
     {
         if (Volatile.Read(ref _disposed) != 0)
             return false;
@@ -169,6 +195,8 @@ public sealed class ListenTogetherService : IDisposable
         var now = Environment.TickCount64;
         lock (_stateLock)
         {
+            _hostId = isCreator ? _clientId : "";
+            _hostOnly = false;
             _stamp = 0;
             _roomHasState = false;
             _roomSong = null;
@@ -249,6 +277,12 @@ public sealed class ListenTogetherService : IDisposable
             return;
 
         // 房间是新建的（或暂时没人应答）：以本机当前播放状态作为房间初始状态。
+        // 如果房间还没有房主（例如首位加入者进了空房间），由本机接任房主。
+        lock (_stateLock)
+        {
+            if (_hostId.Length == 0)
+                _hostId = _clientId;
+        }
         PublishLocalSnapshot(bumpStamp: true);
     }
 
@@ -299,6 +333,8 @@ public sealed class ListenTogetherService : IDisposable
         lock (_stateLock)
         {
             _members.Clear();
+            _hostId = "";
+            _hostOnly = false;
             _stamp = 0;
             _roomHasState = false;
             _roomSong = null;
@@ -359,6 +395,7 @@ public sealed class ListenTogetherService : IDisposable
         if (changed)
             NotifyChanged();
 
+        var restricted = IsControlRestricted;
         if (!_player.IsDraggingProgress)
         {
             var song = _player.CurrentPlayingSong;
@@ -372,7 +409,10 @@ public sealed class ListenTogetherService : IDisposable
                 if (songKey != _lastSongKey || playing != _lastPlaying)
                 {
                     ResetLocalBaseline();
-                    MarkLocalDirty(now);
+                    if (restricted)
+                        TryEnforceRestrictedState();
+                    else
+                        MarkLocalDirty(now);
                 }
                 else
                 {
@@ -381,7 +421,15 @@ public sealed class ListenTogetherService : IDisposable
                     {
                         // 本机拖动或点击了进度条 → 作为本机主动作广播出去
                         ResetLocalBaseline();
-                        MarkLocalDirty(now);
+                        if (restricted)
+                        {
+                            TryEnforceRestrictedState();
+                            TryCorrectDrift(now, pos, playing);
+                        }
+                        else
+                        {
+                            MarkLocalDirty(now);
+                        }
                     }
                     else
                     {
@@ -474,7 +522,50 @@ public sealed class ListenTogetherService : IDisposable
             return;
         if (e.PropertyName is not (nameof(PlayerViewModel.CurrentPlayingSong) or nameof(PlayerViewModel.IsPlayingAudio)))
             return;
+        if (IsControlRestricted)
+        {
+            // 仅房主能切歌：普通成员本地切歌 / 暂停会被拉回房间状态
+            TryEnforceRestrictedState();
+            return;
+        }
         MarkLocalDirty(Environment.TickCount64);
+    }
+
+    /// <summary>仅房主能切歌时，把被限制成员的本地播放状态拉回房主广播的状态。</summary>
+    private void TryEnforceRestrictedState()
+    {
+        if (!IsInRoom || Volatile.Read(ref _applying) != 0)
+            return;
+        ListenTogetherMessage? message = null;
+        long receiveMs;
+        lock (_stateLock)
+        {
+            if (!_hostOnly || _hostId.Length == 0 || _hostId == _clientId)
+                return;
+            if (!_roomHasState || _roomSong is not { } roomSong)
+                return;
+            receiveMs = _roomStampLocalMs;
+            var now = Environment.TickCount64;
+            var expected = _roomPos + (_roomPlaying ? Math.Max(0, now - receiveMs) / 1000.0 : 0);
+            // 歌曲已经快到结尾：房主很快会广播下一首，先不抢回旧状态，避免自然播完后反复跳回
+            if (_roomPlaying && roomSong.DurationSeconds > 0 && expected >= roomSong.DurationSeconds - 1.0)
+                return;
+            var sameSong = IsSameSong(_player.CurrentPlayingSong, roomSong);
+            var samePlaying = _player.IsPlayingAudio == _roomPlaying;
+            if (sameSong && samePlaying)
+                return;
+            message = new ListenTogetherMessage
+            {
+                Type = "state",
+                ClientId = _hostId,
+                Playing = _roomPlaying,
+                Position = _roomPos,
+                Song = roomSong
+            };
+        }
+
+        if (message is not null)
+            _ = ApplyRemoteStateAsync(message, receiveMs);
     }
 
     private void ResetLocalBaseline()
@@ -492,12 +583,49 @@ public sealed class ListenTogetherService : IDisposable
         if (client is null || topic is null)
             return;
 
+        if (IsControlRestricted)
+        {
+            // 仅房主能切歌：普通成员不覆盖房间状态，心跳只重复发送房主最近一次快照维持在线
+            string hostId;
+            bool hostOnly;
+            long roomStamp;
+            bool roomPlaying;
+            double roomPos;
+            ListenTogetherSongInfo? roomSong;
+            lock (_stateLock)
+            {
+                hostId = _hostId;
+                hostOnly = _hostOnly;
+                roomStamp = _stamp;
+                roomPlaying = _roomPlaying;
+                roomPos = _roomPos;
+                roomSong = _roomSong;
+            }
+            if (roomStamp == 0)
+                return;
+            _ = SendMessageAsync(client, topic, new ListenTogetherMessage
+            {
+                Type = "state",
+                ClientId = _clientId,
+                Name = _nickname,
+                Stamp = roomStamp,
+                Playing = roomPlaying,
+                Position = roomPos,
+                Song = roomSong,
+                HostId = hostId,
+                HostOnly = hostOnly
+            });
+            return;
+        }
+
         var song = _player.CurrentPlayingSong;
         var playing = _player.IsPlayingAudio;
         var pos = _player.CurrentPositionSeconds;
         var now = Environment.TickCount64;
         var info = song is null ? null : ListenTogetherSongInfo.FromSong(song);
         long stamp;
+        string host;
+        bool onlyHost;
         lock (_stateLock)
         {
             if (bumpStamp || _stamp == 0)
@@ -508,6 +636,8 @@ public sealed class ListenTogetherService : IDisposable
             _roomPlaying = playing;
             _roomPos = pos;
             _roomStampLocalMs = now;
+            host = _hostId;
+            onlyHost = _hostOnly;
         }
 
         ResetLocalBaseline();
@@ -519,9 +649,71 @@ public sealed class ListenTogetherService : IDisposable
             Stamp = stamp,
             Playing = playing,
             Position = pos,
-            Song = info
+            Song = info,
+            HostId = host,
+            HostOnly = onlyHost
         });
         NotifyChanged();
+    }
+
+    /// <summary>房主切换“仅房主能切歌 / 都能切歌”，成功后广播房间状态。</summary>
+    public bool SetHostOnlyControl(bool hostOnly)
+    {
+        if (!IsInRoom)
+            return false;
+        lock (_stateLock)
+        {
+            if (_hostId != _clientId)
+                return false;
+            if (_hostOnly == hostOnly)
+                return true;
+            _hostOnly = hostOnly;
+        }
+        PublishLocalSnapshot(bumpStamp: true);
+        return true;
+    }
+
+    /// <summary>房主把指定成员踢出房间；成功后本机列表移除该成员并广播 kick 消息。</summary>
+    public bool KickMember(string clientId)
+    {
+        if (!IsInRoom || string.IsNullOrEmpty(clientId) || clientId == _clientId)
+            return false;
+
+        var client = _client;
+        var topic = _topic;
+        string hostId;
+        bool hostOnly;
+        lock (_stateLock)
+        {
+            if (_hostId != _clientId || !_members.ContainsKey(clientId))
+                return false;
+            _members.Remove(clientId);
+            hostId = _hostId;
+            hostOnly = _hostOnly;
+        }
+
+        NotifyChanged();
+        if (client is not null && topic is not null)
+        {
+            _ = SendMessageAsync(client, topic, new ListenTogetherMessage
+            {
+                Type = "kick",
+                ClientId = _clientId,
+                Name = _nickname,
+                Target = clientId,
+                HostId = hostId,
+                HostOnly = hostOnly
+            });
+        }
+        return true;
+    }
+
+    private async Task HandleKickedAsync()
+    {
+        if (!IsInRoom)
+            return;
+        await LeaveAsync();
+        SetStatus("你已被房主移出房间喵~");
     }
 
     private Task SendHiAsync()
@@ -530,11 +722,38 @@ public sealed class ListenTogetherService : IDisposable
         var topic = _topic;
         if (client is null || topic is null || Volatile.Read(ref _connected) == 0)
             return Task.CompletedTask;
+        string hostId;
+        lock (_stateLock)
+            hostId = _hostId;
         return SendMessageAsync(client, topic, new ListenTogetherMessage
         {
             Type = "hi",
             ClientId = _clientId,
-            Name = _nickname
+            Name = _nickname,
+            HostId = hostId
+        });
+    }
+
+    private Task SendHostAsync()
+    {
+        var client = _client;
+        var topic = _topic;
+        if (client is null || topic is null || Volatile.Read(ref _connected) == 0)
+            return Task.CompletedTask;
+        string hostId;
+        bool hostOnly;
+        lock (_stateLock)
+        {
+            hostId = _hostId;
+            hostOnly = _hostOnly;
+        }
+        return SendMessageAsync(client, topic, new ListenTogetherMessage
+        {
+            Type = "host",
+            ClientId = _clientId,
+            Name = _nickname,
+            HostId = hostId,
+            HostOnly = hostOnly
         });
     }
 
@@ -542,15 +761,25 @@ public sealed class ListenTogetherService : IDisposable
     {
         if (!IsInRoom)
             return Task.CompletedTask;
+        // 仅房主能切歌时，普通成员不用自己的播放状态回应新人，统一由房主同步
+        if (IsControlRestricted)
+            return Task.CompletedTask;
         var client = _client;
         var topic = _topic;
         if (client is null || topic is null || Volatile.Read(ref _connected) == 0)
             return Task.CompletedTask;
         long stamp;
+        bool isHost;
         lock (_stateLock)
+        {
             stamp = _stamp;
+            isHost = _hostId.Length > 0 && _hostId == _clientId;
+        }
         if (stamp == 0)
-            return Task.CompletedTask;
+        {
+            // 房间还没有播放快照时，房主先广播房主身份，避免新人误以为没人当房主
+            return isHost ? SendHostAsync() : Task.CompletedTask;
+        }
 
         // 必须回到 UI 线程读取本机播放状态
         Dispatcher.UIThread.Post(() =>
@@ -587,12 +816,54 @@ public sealed class ListenTogetherService : IDisposable
         var apply = false;
         var replyHi = false;
         var changed = false;
+        var kickSelf = false;
+        var announceHost = false;
         lock (_stateLock)
         {
-            if (message.Type == "bye")
+            if (message.Type == "kick")
             {
+                // 只有当前房主发出的踢人消息才有效，也不把踢人消息当作普通上线包
+                if (_hostId.Length > 0 && message.ClientId == _hostId)
+                {
+                    if (message.Target == _clientId)
+                    {
+                        kickSelf = true;
+                    }
+                    else if (!string.IsNullOrEmpty(message.Target) && _members.Remove(message.Target))
+                    {
+                        changed = true;
+                    }
+                }
+            }
+            else if (message.Type == "host")
+            {
+                _members[message.ClientId] = new MemberEntry(message.Name, now);
+                if (_hostId != message.ClientId)
+                {
+                    _hostId = message.ClientId;
+                    changed = true;
+                }
+            }
+            else if (message.Type == "bye")
+            {
+                var wasHost = message.ClientId == _hostId;
                 if (_members.Remove(message.ClientId))
                     changed = true;
+                if (wasHost)
+                {
+                    // 房主离开：剩余成员里 ClientId 最小的一位接任房主，所有端按同一规则计算
+                    string? next = null;
+                    foreach (var id in _members.Keys)
+                    {
+                        if (next is null || string.CompareOrdinal(id, next) < 0)
+                            next = id;
+                    }
+                    _hostId = next ?? "";
+                    if (next == _clientId)
+                        announceHost = true;
+                    if (next is not null)
+                        changed = true;
+                }
             }
             else
             {
@@ -604,20 +875,47 @@ public sealed class ListenTogetherService : IDisposable
             {
                 replyHi = true;
             }
-            else if (message.Type == "state" && message.Stamp > _stamp)
+            else if (message.Type == "state")
             {
-                _stamp = message.Stamp;
-                _roomHasState = true;
-                _roomSong = message.Song;
-                _roomPlaying = message.Playing;
-                _roomPos = message.Position;
-                _roomStampLocalMs = now;
-                apply = true;
+                // 房主身份与权限：首个消息可采纳声明的房主；已知房主后以现有房主为准
+                if (_hostId.Length == 0 && message.HostId.Length > 0 &&
+                    (message.HostId == message.ClientId || _members.ContainsKey(message.HostId)))
+                {
+                    _hostId = message.HostId;
+                    _hostOnly = message.HostOnly;
+                    changed = true;
+                }
+
+                var senderIsHost = _hostId.Length > 0 && message.ClientId == _hostId;
+                if (senderIsHost && _hostOnly != message.HostOnly)
+                {
+                    _hostOnly = message.HostOnly;
+                    changed = true;
+                }
+
+                var allowed = !_hostOnly || _hostId.Length == 0 || message.ClientId == _hostId;
+                if (allowed && message.Stamp > _stamp)
+                {
+                    _stamp = message.Stamp;
+                    _roomHasState = true;
+                    _roomSong = message.Song;
+                    _roomPlaying = message.Playing;
+                    _roomPos = message.Position;
+                    _roomStampLocalMs = now;
+                    apply = true;
+                }
             }
         }
 
+        if (kickSelf)
+        {
+            Dispatcher.UIThread.Post(() => _ = HandleKickedAsync());
+            return;
+        }
         if (changed)
             NotifyChanged();
+        if (announceHost)
+            _ = SendHostAsync();
         if (replyHi)
             _ = RespondToHiAsync();
         if (apply)
@@ -636,6 +934,8 @@ public sealed class ListenTogetherService : IDisposable
         if (Interlocked.CompareExchange(ref _applying, 1, 0) != 0)
             return;
         _suppressLocalUntilMs = Environment.TickCount64 + SuppressLocalWindowMs;
+        lock (_stateLock)
+            _localDirtySinceMs = 0;
         try
         {
             var target = message.Song;

@@ -30,7 +30,7 @@
     <!-- 未加入房间：大厅 -->
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <StackPanel x:Name="LobbyPanel" Spacing="10">
-        <TextBlock Text="异地的猫友们进同一个房间，就能同步听同一首歌喵~。房间里的每个人都可以切歌、暂停、拖动进度。"
+        <TextBlock Text="异地的猫友们进同一个房间，就能同步听同一首歌喵~。默认每个人都可以切歌、暂停、拖动进度，房主可以在房间设置里改成仅房主能切歌。"
                    TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
         <TextBox x:Name="NicknameBox" Classes="room" PlaceholderText="给自己起个昵称喵~" MaxLength="12"
                  AutomationProperties.Name="一起听昵称" />
@@ -78,6 +78,21 @@
           </StackPanel>
         </Border>
 
+        <Border CornerRadius="{DynamicResource VelaRadiusItem}" Padding="12,10"
+                Background="{DynamicResource VelaSurfaceMutedBrush}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="房间设置喵~" FontSize="14" FontWeight="SemiBold" />
+            <TextBlock x:Name="ControlModeHint" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <Button x:Name="OnlyHostControlButton" Classes="wide secondary" Content="仅房主能切歌喵~"
+                      Click="OnOnlyHostControlClick" AutomationProperties.Name="仅房主能切歌" />
+              <Button x:Name="AllControlButton" Grid.Column="1" Classes="wide secondary" Content="都能切歌喵~"
+                      Click="OnAllControlClick" AutomationProperties.Name="都能切歌" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
         <TextBlock x:Name="MembersTitle" FontSize="14" FontWeight="SemiBold" />
         <StackPanel x:Name="MemberListPanel" Spacing="6" />
 
@@ -85,5 +100,23 @@
                 Click="OnLeaveClick" AutomationProperties.Name="离开一起听房间" />
       </StackPanel>
     </ScrollViewer>
+
+    <!-- 踢出确认弹窗 -->
+    <Border x:Name="KickConfirmOverlay" Grid.RowSpan="2" IsVisible="False" Background="#99000000">
+      <Border CornerRadius="18" Padding="18,16" MaxWidth="320" HorizontalAlignment="Center"
+              VerticalAlignment="Center" Background="{DynamicResource VelaSurfaceBrush}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="确定踢出成员喵~？" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" />
+          <TextBlock x:Name="KickConfirmText" FontSize="14" TextWrapping="Wrap" TextAlignment="Center"
+                     Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="KickCancelButton" Classes="wide secondary" Content="取消喵~"
+                    MinHeight="42" Height="42" CornerRadius="21" Click="OnKickCancelClick" />
+            <Button x:Name="KickConfirmButton" Grid.Column="1" Classes="wide primary" Content="确定踢出喵~"
+                    MinHeight="42" Height="42" CornerRadius="21" Click="OnKickConfirmClick" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Border>
   </Grid>
 </UserControl>
