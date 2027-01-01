@@ -105,7 +105,7 @@ public sealed partial class MobileAppServiceProvider
         .Bind<ILocalMusicSearchDialogService, ITrackPlaylistSearchDialogService>().As(Singleton).To<MobileLibrarySearchService>()
         .Bind<ILocalSingerMatchService, ILocalLyricMatchService>().As(Singleton).To<MobileMatchService>()
         .Bind<IAudioMatchDialogService>().As(Singleton).To<MobileAudioMatchDialogService>()
-        .Bind<IAppUpdateService, MobileAppUpdateService>().As(Singleton).To<MobileAppUpdateService>()
+        .Bind<IAppUpdateService, IMobileAppUpdateService>().As(Singleton).To<MoeAppUpdateService>()
         .Bind<ISingerViewModelFactory>().To<SingerViewModelFactory>()
         .Bind<IDiscoverTagViewModelFactory>().To<DiscoverTagViewModelFactory>()
         .Bind<IOnlineCollectionDetailViewModelFactory>().To<OnlineCollectionDetailViewModelFactory>()

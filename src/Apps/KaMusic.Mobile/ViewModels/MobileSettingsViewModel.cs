@@ -31,7 +31,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
 {
     private const string AppearanceScope = "KaMusic.Mobile";
     private readonly PlaybackSettingsService _playback;
-    private readonly MobileAppUpdateService _updates;
+    private readonly IMobileAppUpdateService _updates;
     private readonly IKugouToastManager _toasts;
     private readonly IKugouDialogManager _dialogs;
     private readonly IMobilePlatformServices _platform;
@@ -44,7 +44,7 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     private readonly SemaphoreSlim _cacheGate = new(1, 1);
     private string _previousPreset = "自定义";
 
-    public MobileSettingsViewModel(PlaybackSettingsService playback, MobileAppUpdateService updates,
+    public MobileSettingsViewModel(PlaybackSettingsService playback, IMobileAppUpdateService updates,
         IKugouToastManager toasts, IKugouDialogManager dialogs, IMobilePlatformServices platform,
         IPlaybackCoordinator coordinator, EqSettingsViewModel equalizer, PlayerViewModel player,
         MobileNavigationService navigation, MobileCustomDailySettingsViewModel customDaily,
@@ -569,6 +569,17 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     partial void OnAutoCheckUpdateChanged(bool value)
     {
         SettingsManager.Settings.AutoCheckUpdate = value;
+        SettingsManager.Save();
+    }
+
+    [ObservableProperty] public partial double UpdateDownloadThreads { get; set; } =
+        Math.Clamp(SettingsManager.Settings.UpdateDownloadThreads is > 0 and <= 16
+            ? SettingsManager.Settings.UpdateDownloadThreads
+            : 8, 1, 16);
+
+    partial void OnUpdateDownloadThreadsChanged(double value)
+    {
+        SettingsManager.Settings.UpdateDownloadThreads = Math.Clamp((int)Math.Round(value), 1, 16);
         SettingsManager.Save();
     }
 

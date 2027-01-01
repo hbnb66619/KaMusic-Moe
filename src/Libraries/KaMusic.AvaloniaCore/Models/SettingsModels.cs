@@ -227,6 +227,8 @@ public class AppSettings
     public string? LastJellyfinServerFingerprint { get; set; }
     public CustomDailyRecommendSettings CustomDailyRecommend { get; set; } = new();
     public bool AutoCheckUpdate { get; set; } = true;
+    /// <summary>更新安装包分段下载线程数，1–16，默认 8。</summary>
+    public int UpdateDownloadThreads { get; set; } = 8;
     public bool AutoPlayOnStartup { get; set; }
     public bool LinuxUseFullWindowDecorations { get; set; }
     public bool UseCustomBackgroundImage { get; set; }

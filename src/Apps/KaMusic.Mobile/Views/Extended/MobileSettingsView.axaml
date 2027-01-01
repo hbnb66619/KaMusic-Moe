@@ -9,6 +9,7 @@
     <Style Selector="Button"><Setter Property="MinHeight" Value="44" /></Style>
     <Style Selector="ComboBox"><Setter Property="MinHeight" Value="44" /></Style>
     <Style Selector="ComboBoxItem"><Setter Property="MinHeight" Value="44" /></Style>
+    <Style Selector="v|VelaElasticSlider /template/ Grid#PART_HitArea"><Setter Property="MinHeight" Value="44" /></Style>
   </UserControl.Styles>
   <ScrollViewer>
     <StackPanel Classes="mobile-page" Spacing="20">
@@ -101,6 +102,11 @@
           <ToggleSwitch x:Name="AutoCheckUpdate" MinHeight="44" IsChecked="{Binding AutoCheckUpdate, Mode=TwoWay}"
                         AutomationProperties.Name="启动时自动检查更新" />
         </v:VelaSettingsRow>
+        <StackPanel Margin="16,4,16,8">
+          <v:VelaElasticSlider Label="更新下载线程数喵~" Minimum="1" Maximum="16" Step="1" ValueSuffix=" 线程"
+                               Value="{Binding UpdateDownloadThreads, Mode=TwoWay}"
+                               AutomationProperties.Name="更新下载线程数" />
+        </StackPanel>
         <StackPanel>
           <v:VelaSettingsRow x:Name="VersionRow" Title="猫娘音乐" Description="{Binding VersionText}" Icon="{StaticResource VelaIconInfo}"
                              IsClickable="True" Command="{Binding TapVersionCommand}">

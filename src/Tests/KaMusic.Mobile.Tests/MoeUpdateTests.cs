@@ -1,0 +1,210 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using KaMusic.Mobile.Services;
+using Xunit;
+
+namespace KaMusic.Mobile.Tests;
+
+public sealed class MoeUpdateTests
+{
+    private const string Releases = "https://github.com/hbnb66619/KaMusic-Moe/releases";
+    private const string Arm64Apk = "KaMusic_5.2.11-moe.2-arm64-v8a.apk";
+
+    private static JsonElement Feed(params object[] releases) =>
+        JsonDocument.Parse(JsonSerializer.Serialize(releases)).RootElement;
+
+    private static object Release(string tag, params object[] assets) => new
+    {
+        tag_name = tag,
+        draft = false,
+        prerelease = false,
+        html_url = $"{Releases}/tag/{tag}",
+        published_at = "2027-01-01T10:00:00Z",
+        body = "## 更新亮点\n- 一起听",
+        assets
+    };
+
+    private static object Apk(string name, long size = 1024, string? url = null) => new
+    {
+        name,
+        browser_download_url = url ?? $"{Releases}/download/v5.2.11-moe.2/{name}",
+        size
+    };
+
+    [Theory]
+    [InlineData("5.2.11", 0)]
+    [InlineData("v5.2.11", 0)]
+    [InlineData("5.2.11-moe.2", 2)]
+    [InlineData("5.2.11-moe.10", 10)]
+    public void AppVersionWithoutMoeSuffixCountsAsZero(string value, int expectedMoe)
+    {
+        Assert.True(MoeVersion.TryParseAppVersion(value, out var version));
+        Assert.Equal(expectedMoe, version.Moe);
+    }
+
+    [Theory]
+    [InlineData("v5.2.11-moe.2", true)]
+    [InlineData("v5.2.11", false)]
+    [InlineData("v5.2.12-rc.1", false)]
+    [InlineData("5.2.11-moe.2", false)]
+    public void OnlyMoeTagsAreAccepted(string tag, bool expected)
+    {
+        Assert.Equal(expected, MoeVersion.TryParseTag(tag, out _));
+    }
+
+    [Fact]
+    public void NewerMoeReleaseIsSelected()
+    {
+        var current = new MoeVersion(5, 2, 11, 0);
+        var feed = Feed(
+            Release("v5.2.11-moe.1", Apk("KaMusic_5.2.11-moe.1-arm64-v8a.apk")),
+            Release("v5.2.11-moe.2", Apk(Arm64Apk)));
+
+        var best = MoeRelease.FindBest(feed, current, ["arm64-v8a"]);
+
+        Assert.NotNull(best);
+        Assert.Equal("v5.2.11-moe.2", best!.TagName);
+        Assert.Equal(Arm64Apk, best.Asset.Name);
+    }
+
+    [Fact]
+    public void CurrentMoeVersionReportsNoUpdate()
+    {
+        var current = new MoeVersion(5, 2, 11, 2);
+        var feed = Feed(Release("v5.2.11-moe.2", Apk(Arm64Apk)));
+
+        Assert.Null(MoeRelease.FindBest(feed, current, ["arm64-v8a"]));
+    }
+
+    [Fact]
+    public void UpstreamStyleTagIsIgnored()
+    {
+        var current = new MoeVersion(5, 2, 11, 0);
+        var feed = Feed(Release("v5.3.0", Apk("KaMusic-android-arm64-v8a.apk")));
+
+        Assert.Null(MoeRelease.FindBest(feed, current, ["arm64-v8a"]));
+    }
+
+    [Fact]
+    public void AssetMustMatchDeviceAbi()
+    {
+        var current = new MoeVersion(5, 2, 11, 0);
+        var arm32Only = Feed(Release("v5.2.11-moe.2", Apk("KaMusic_5.2.11-moe.2-armeabi-v7a.apk")));
+        var arm64 = Feed(Release("v5.2.11-moe.2", Apk(Arm64Apk)));
+
+        Assert.Null(MoeRelease.FindBest(arm32Only, current, ["arm64-v8a"]));
+        Assert.NotNull(MoeRelease.FindBest(arm64, current, ["arm64-v8a"]));
+    }
+
+    [Fact]
+    public void ForeignDownloadUrlIsRejected()
+    {
+        var current = new MoeVersion(5, 2, 11, 0);
+        var feed = Feed(Release("v5.2.11-moe.2",
+            Apk(Arm64Apk, 1024, "https://update.kamusic.org/android/KaMusic_5.2.11-moe.2-arm64-v8a.apk")));
+
+        Assert.Null(MoeRelease.FindBest(feed, current, ["arm64-v8a"]));
+    }
+
+    [Fact]
+    public async Task ParallelDownloadSplitsIntoRangeRequestsAndKeepsBytes()
+    {
+        var payload = BuildPayload(64 * 1024 + 321);
+        var handler = new RangeHandler(payload, supportsRanges: true);
+        using var client = new HttpClient(handler);
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var asset = new MoeApkAsset(Arm64Apk, $"{Releases}/download/v5.2.11-moe.2/{Arm64Apk}", payload.Length, null);
+
+        try
+        {
+            var path = await MoeAppUpdateService.DownloadAsync(client, asset, directory, 8, new Progress<long>(_ => { }), TestContext.Current.CancellationToken);
+
+            Assert.True(File.Exists(path));
+            Assert.Equal(payload, await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken));
+            Assert.True(handler.RangeRequests >= 8, $"分段请求数 {handler.RangeRequests} 少于 8");
+            Assert.Equal(0, handler.FullRequests);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
+    public async Task SingleThreadFallbackWhenRangeIsUnsupported()
+    {
+        var payload = BuildPayload(4096);
+        var handler = new RangeHandler(payload, supportsRanges: false);
+        using var client = new HttpClient(handler);
+        var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var asset = new MoeApkAsset(Arm64Apk, $"{Releases}/download/v5.2.11-moe.2/{Arm64Apk}", payload.Length, null);
+
+        try
+        {
+            var path = await MoeAppUpdateService.DownloadAsync(client, asset, directory, 8, new Progress<long>(_ => { }), TestContext.Current.CancellationToken);
+
+            Assert.Equal(payload, await File.ReadAllBytesAsync(path, TestContext.Current.CancellationToken));
+            Assert.Equal(0, handler.RangeRequests);
+            Assert.True(handler.FullRequests >= 1);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, true);
+        }
+    }
+
+    [Fact]
+    public void ThreadCountFallsBackToEightWhenUnset()
+    {
+        var original = KugouAvaloniaPlayer.Services.SettingsManager.Settings.UpdateDownloadThreads;
+        try
+        {
+            KugouAvaloniaPlayer.Services.SettingsManager.Settings.UpdateDownloadThreads = 0;
+            Assert.Equal(8, MoeAppUpdateService.ResolveThreads());
+            KugouAvaloniaPlayer.Services.SettingsManager.Settings.UpdateDownloadThreads = 64;
+            Assert.Equal(16, MoeAppUpdateService.ResolveThreads());
+            KugouAvaloniaPlayer.Services.SettingsManager.Settings.UpdateDownloadThreads = 4;
+            Assert.Equal(4, MoeAppUpdateService.ResolveThreads());
+        }
+        finally
+        {
+            KugouAvaloniaPlayer.Services.SettingsManager.Settings.UpdateDownloadThreads = original;
+        }
+    }
+
+    private static byte[] BuildPayload(int length)
+    {
+        var payload = new byte[length];
+        for (var i = 0; i < length; i++)
+            payload[i] = (byte)(i % 251);
+        return payload;
+    }
+
+    private sealed class RangeHandler(byte[] payload, bool supportsRanges) : HttpMessageHandler
+    {
+        public int RangeRequests { get; private set; }
+        public int FullRequests { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var range = request.Headers.Range?.Ranges.FirstOrDefault();
+            if (supportsRanges && range?.From is { } from)
+            {
+                RangeRequests++;
+                var to = Math.Min(range.To ?? payload.Length - 1, payload.Length - 1);
+                var length = (int)(to - from + 1);
+                var slice = new byte[length];
+                Array.Copy(payload, (int)from, slice, 0, length);
+                var partial = new HttpResponseMessage(HttpStatusCode.PartialContent) { Content = new ByteArrayContent(slice) };
+                partial.Content.Headers.ContentRange = new ContentRangeHeaderValue(from, to, payload.Length);
+                return Task.FromResult(partial);
+            }
+
+            FullRequests++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
+        }
+    }
+}
