@@ -25,6 +25,8 @@ public sealed class MainActivity : AvaloniaMainActivity
 {
     private static AndroidPlatformServices Platform => AndroidPlatformServices.Instance;
     private SessionMediaController? _mediaController;
+    private bool _batteryPromptScheduled;
+    private bool _awaitingBatteryExemption;
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
@@ -46,6 +48,50 @@ public sealed class MainActivity : AvaloniaMainActivity
             mobileApp.SetPlatformBackgroundState(false);
             mobileApp.SyncSystemBars();
         }
+
+        HandleBatteryExemption();
+    }
+
+    private void HandleBatteryExemption()
+    {
+        if (!OperatingSystem.IsAndroidVersionAtLeast(23))
+            return;
+
+        if (_awaitingBatteryExemption)
+        {
+            _awaitingBatteryExemption = false;
+            var message = AndroidBatteryExemption.IsIgnoringBatteryOptimizations(this)
+                ? AndroidBatteryExemption.GrantedText
+                : AndroidBatteryExemption.StillRestrictedText;
+            AndroidBatteryExemption.ShowToast(this, message);
+            return;
+        }
+
+        if (_batteryPromptScheduled)
+            return;
+        _batteryPromptScheduled = true;
+        if (AndroidBatteryExemption.IsIgnoringBatteryOptimizations(this))
+            return;
+
+        // 冷启动先让首帧界面出来，再弹应用内公告；用户点“确认”才拉起系统授权弹窗。
+        if (Window?.DecorView is { } decor)
+            decor.PostDelayed(ShowBatteryPrompt, 600);
+        else
+            ShowBatteryPrompt();
+    }
+
+    private void ShowBatteryPrompt()
+    {
+        if (IsFinishing || IsDestroyed || AndroidBatteryExemption.IsIgnoringBatteryOptimizations(this))
+            return;
+
+        void Confirm()
+        {
+            _awaitingBatteryExemption = true;
+            AndroidBatteryExemption.RequestIgnoreBatteryOptimizations(this);
+        }
+
+        AndroidBatteryExemption.ShowPrompt(this, Confirm, () => { });
     }
 
     private void RequestHighestRefreshRate()
