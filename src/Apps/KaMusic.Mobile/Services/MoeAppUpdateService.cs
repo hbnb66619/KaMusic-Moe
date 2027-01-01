@@ -26,6 +26,8 @@ public sealed partial class MoeAppUpdateService(
 {
     internal const string ReleasesUrl = "https://github.com/hbnb66619/KaMusic-Moe/releases";
     internal const string ReleasesApi = "https://api.github.com/repos/hbnb66619/KaMusic-Moe/releases";
+    internal const string ReleasesAtomUrl = "https://github.com/hbnb66619/KaMusic-Moe/releases.atom";
+    internal const string ExpandedAssetsUrlFormat = "https://github.com/hbnb66619/KaMusic-Moe/releases/expanded_assets/{0}";
     internal const int MinThreads = 1;
     internal const int MaxThreads = 16;
     internal const int DefaultThreads = 8;
@@ -122,6 +124,12 @@ public sealed partial class MoeAppUpdateService(
 
         using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
+        if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
+        {
+            Log.Warning("GitHub API 触发限流，改用发布页数据检查更新");
+            return await MoeRelease.FetchFromWebAsync(client, current, platform.SupportedAbis, cancellationToken)
+                .ConfigureAwait(false);
+        }
         response.EnsureSuccessStatusCode();
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
         using var feed = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken).ConfigureAwait(false);
@@ -536,14 +544,7 @@ internal sealed record MoeRelease(
                     continue;
 
                 var file = name.ToLowerInvariant();
-                var matches = abi switch
-                {
-                    "arm64-v8a" => file.Contains("arm64"),
-                    "armeabi-v7a" => !file.Contains("arm64") &&
-                        (file.Contains("armeabi-v7a") || file.Contains("arm32") || file.EndsWith("-arm.apk", StringComparison.Ordinal)),
-                    _ => false
-                };
-                if (!matches)
+                if (!MatchesAbi(file, abi))
                     continue;
 
                 var size = asset.TryGetProperty("size", out var sizeProp) &&
@@ -554,6 +555,122 @@ internal sealed record MoeRelease(
             }
         }
         return null;
+    }
+
+    internal static bool MatchesAbi(string lowerFileName, string abi) => abi switch
+    {
+        "arm64-v8a" => lowerFileName.Contains("arm64"),
+        "armeabi-v7a" => !lowerFileName.Contains("arm64") &&
+            (lowerFileName.Contains("armeabi-v7a") || lowerFileName.Contains("arm32") ||
+             lowerFileName.EndsWith("-arm.apk", StringComparison.Ordinal)),
+        _ => false
+    };
+
+    internal static MoeApkAsset? MatchAssetFromNames(
+        IReadOnlyList<(string Name, string Url)> assets, IReadOnlyList<string> abis)
+    {
+        foreach (var abi in abis)
+        {
+            foreach (var (name, url) in assets)
+            {
+                if (!name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) ||
+                    name.IndexOfAny(['/', '\\']) >= 0 ||
+                    !IsTrustedDownloadUrl(url) ||
+                    !MatchesAbi(name.ToLowerInvariant(), abi))
+                    continue;
+                return new MoeApkAsset(name, url, 0, null);
+            }
+        }
+        return null;
+    }
+
+    private static readonly Regex AtomEntryRegex = new(
+        @"<entry>(?<body>.*?)</entry>", RegexOptions.Singleline | RegexOptions.Compiled);
+
+    private static readonly Regex AtomTagLinkRegex = new(
+        $"href=\"(?<url>{Regex.Escape(MoeAppUpdateService.ReleasesUrl)}/tag/(?<tag>[^\"]+))\"",
+        RegexOptions.Compiled);
+
+    private static readonly Regex AtomTitleRegex = new(
+        @"<title>(?<title>.*?)</title>", RegexOptions.Singleline | RegexOptions.Compiled);
+
+    private static readonly Regex AtomUpdatedRegex = new(
+        @"<updated>(?<value>.*?)</updated>", RegexOptions.Singleline | RegexOptions.Compiled);
+
+    private static readonly Regex ExpandedAssetRegex = new(
+        $"href=\"(?<path>{Regex.Escape(new Uri(MoeAppUpdateService.ReleasesUrl).AbsolutePath)}/download/[^\"]+)\"",
+        RegexOptions.Compiled);
+
+    internal static IReadOnlyList<(string Tag, string Title, string Updated)> ParseAtomEntries(string atom)
+    {
+        var results = new List<(string, string, string)>();
+        foreach (Match entry in AtomEntryRegex.Matches(atom))
+        {
+            var body = entry.Groups["body"].Value;
+            var link = AtomTagLinkRegex.Match(body);
+            if (!link.Success)
+                continue;
+            var tag = WebUtility.HtmlDecode(link.Groups["tag"].Value).Trim();
+            var title = AtomTitleRegex.Match(body);
+            var updated = AtomUpdatedRegex.Match(body);
+            results.Add((
+                tag,
+                title.Success ? WebUtility.HtmlDecode(title.Groups["title"].Value).Trim() : tag,
+                updated.Success ? updated.Groups["value"].Value.Trim() : string.Empty));
+        }
+        return results;
+    }
+
+    internal static IReadOnlyList<(string Name, string Url)> ParseExpandedAssets(string html)
+    {
+        var results = new List<(string, string)>();
+        foreach (Match match in ExpandedAssetRegex.Matches(html))
+        {
+            var path = WebUtility.HtmlDecode(match.Groups["path"].Value);
+            var name = Uri.UnescapeDataString(path[(path.LastIndexOf('/') + 1)..]);
+            results.Add((name, $"https://github.com{path}"));
+        }
+        return results;
+    }
+
+    /// <summary>
+    /// GitHub API 被限流时的备用通道：读取发布页 Atom 与附件列表，不受 API 配额限制。
+    /// </summary>
+    internal static async Task<MoeRelease?> FetchFromWebAsync(
+        HttpClient client, MoeVersion current, IReadOnlyList<string> abis, CancellationToken token)
+    {
+        var atom = await client.GetStringAsync(MoeAppUpdateService.ReleasesAtomUrl, token).ConfigureAwait(false);
+        MoeVersion? bestVersion = null;
+        string? bestTag = null;
+        string? bestTitle = null;
+        string? bestUpdated = null;
+        foreach (var (tag, title, updated) in ParseAtomEntries(atom))
+        {
+            if (!MoeVersion.TryParseTag(tag, out var version) || version.CompareTo(current) <= 0)
+                continue;
+            if (bestVersion is not null && version.CompareTo(bestVersion.Value) <= 0)
+                continue;
+            bestVersion = version;
+            bestTag = tag;
+            bestTitle = title;
+            bestUpdated = updated;
+        }
+        if (bestTag is null || bestVersion is null)
+            return null;
+
+        var assetsHtml = await client
+            .GetStringAsync(string.Format(MoeAppUpdateService.ExpandedAssetsUrlFormat, Uri.EscapeDataString(bestTag)), token)
+            .ConfigureAwait(false);
+        if (MatchAssetFromNames(ParseExpandedAssets(assetsHtml), abis) is not { } asset)
+            return null;
+
+        return new MoeRelease(
+            bestTag,
+            bestVersion.Value,
+            $"{MoeAppUpdateService.ReleasesUrl}/tag/{bestTag}",
+            GitHubReleaseService.FormatPublishedAt(bestUpdated ?? string.Empty),
+            string.IsNullOrWhiteSpace(bestTitle) ? "该版本暂未填写发布说明。喵~" : bestTitle,
+            asset);
     }
 
     internal static bool IsTrustedDownloadUrl(string url)

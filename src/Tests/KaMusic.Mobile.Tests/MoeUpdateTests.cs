@@ -175,6 +175,86 @@ public sealed class MoeUpdateTests
         }
     }
 
+    private const string AtomSample = """
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>tag:github.com,2008:Repository/1/v5.2.11-moe.2</id>
+    <updated>2027-01-01T11:42:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/hbnb66619/KaMusic-Moe/releases/tag/v5.2.11-moe.2"/>
+    <title>猫娘音乐 5.2.11-moe.2</title>
+    <content type="html">&lt;p&gt;说明&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <updated>2027-01-01T10:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/hbnb66619/KaMusic-Moe/releases/tag/v5.2.11-moe.1"/>
+    <title>猫娘音乐 5.2.11-moe.1</title>
+  </entry>
+</feed>
+""";
+
+    private const string AssetsSample = """
+<div class="Box">
+  <a href="/hbnb66619/KaMusic-Moe/releases/download/v5.2.11-moe.2/KaMusic_5.2.11-moe.2-arm64-v8a.apk" rel="nofollow">
+    <span class="text-bold">KaMusic_5.2.11-moe.2-arm64-v8a.apk</span>
+  </a>
+</div>
+""";
+
+    [Fact]
+    public void AtomEntriesAreParsed()
+    {
+        var entries = MoeRelease.ParseAtomEntries(AtomSample);
+
+        Assert.Equal(2, entries.Count);
+        Assert.Equal("v5.2.11-moe.2", entries[0].Tag);
+        Assert.Equal("猫娘音乐 5.2.11-moe.2", entries[0].Title);
+        Assert.Equal("v5.2.11-moe.1", entries[1].Tag);
+    }
+
+    [Fact]
+    public void ExpandedAssetsAreParsed()
+    {
+        var assets = MoeRelease.ParseExpandedAssets(AssetsSample);
+
+        Assert.Single(assets);
+        Assert.Equal("KaMusic_5.2.11-moe.2-arm64-v8a.apk", assets[0].Name);
+        Assert.Equal($"{Releases}/download/v5.2.11-moe.2/KaMusic_5.2.11-moe.2-arm64-v8a.apk", assets[0].Url);
+    }
+
+    [Fact]
+    public async Task WebFallbackFindsNewerMoeRelease()
+    {
+        using var client = new HttpClient(new WebHandler(AtomSample, AssetsSample));
+
+        var release = await MoeRelease.FetchFromWebAsync(
+            client, new MoeVersion(5, 2, 11, 0), ["arm64-v8a"], TestContext.Current.CancellationToken);
+
+        Assert.NotNull(release);
+        Assert.Equal("v5.2.11-moe.2", release!.TagName);
+        Assert.Equal("KaMusic_5.2.11-moe.2-arm64-v8a.apk", release.Asset.Name);
+    }
+
+    [Fact]
+    public async Task WebFallbackReturnsNullWhenCurrentIsNewest()
+    {
+        using var client = new HttpClient(new WebHandler(AtomSample, AssetsSample));
+
+        var release = await MoeRelease.FetchFromWebAsync(
+            client, new MoeVersion(5, 2, 11, 2), ["arm64-v8a"], TestContext.Current.CancellationToken);
+
+        Assert.Null(release);
+    }
+
+    private sealed class WebHandler(string atom, string assets) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var body = request.RequestUri!.AbsoluteUri.Contains("expanded_assets", StringComparison.Ordinal) ? assets : atom;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+        }
+    }
+
     private static byte[] BuildPayload(int length)
     {
         var payload = new byte[length];
