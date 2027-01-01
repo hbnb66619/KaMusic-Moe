@@ -1,6 +1,6 @@
 # KaMusic-Moe · 猫娘音乐
 
-基于 [KaMusic（Linsxyx/KugouMusic.NET）](https://github.com/Linsxyx/KugouMusic.NET) 的**非官方安卓二改版**音乐播放器。
+基于 [KaMusic（Linsxyx/KugouMusic.NET）](https://github.com/Linsxyx/KugouMusic.NET) 的**非官方二改版**音乐播放器，包含安卓端与 Windows 电脑端。
 
 > 与上游作者无关，仅供学习交流。原项目采用 MIT License，本仓库保留原 [LICENSE](LICENSE) 及版权声明。
 
@@ -11,6 +11,9 @@
 - **猫娘主题背景**：主界面及各页面使用猫娘壁纸作背景；播放页封面仍显示当前歌曲封面。
 - **歌单弹层加高**：“添加到歌单 / 选择歌单 / 批量管理”底部弹层从自动高度改为 78% / 94% 两档，按钮不再被挡住。
 - **新增“一起听”**：播放页工具行（喜欢 / 评论 / 定时 / 均衡器 / 添加到歌单）右侧新增第 6 个按钮，点击弹出房间面板。
+- **自有更新源**：安卓端和 Windows 电脑端的「检查更新」都改为读取本仓库 Releases（`hbnb66619/KaMusic-Moe`），每次打开软件检查一次，不再访问上游更新服务器；GitHub API 被限流时更新检查仍可走免限流的网页通道（`releases.atom` + `releases.<rid>.json`）。
+- **多线程分段下载**：更新包默认 8 线程分段下载（安卓端与电脑端一致），可在「设置 → 更新与关于 → 更新下载线程数」用滑块调整（1–16 线程）。
+- **电脑端同步**：Windows 桌面端（`KugouAvaloniaPlayer`，Avalonia + Velopack）同步改为自有更新源与多线程下载；「更新日志」改为读取本仓库发布记录，并修复了更新日志解析正则末尾误带 `喵~` 导致分组、下载条目、对比链接全部解析失败的问题。
 
 ## 一起听
 
@@ -21,9 +24,18 @@
 
 ## 下载与安装
 
+### 安卓端
+
 - 前往 [Releases](../../releases) 下载 `KaMusic_*.apk`。
 - 本包使用自行生成的签名（与官方版不同）：如果手机上是**官方版 KaMusic**，需要先卸载官方版再装（会清除原版数据）；后续本系列的修改版可直接覆盖升级。
 - 最低要求 Android 7.0（API 24），本仓库的分支构建目标为 `android-arm64`。
+
+### Windows 电脑端
+
+- 前往 [Releases](../../releases) 下载 `KugouAvaloniaPlayer-win-x64-Setup.exe` 运行安装；装好后每次打开软件会自动检查更新，发现新版本会在后台用多线程下载并提示重启安装。
+- `KugouAvaloniaPlayer-win-x64-Portable.zip` 为便携版，解压即可运行，但不支持自动更新。
+- 桌面安装包未做代码签名，首次运行若被 SmartScreen 拦截，请点「更多信息 → 仍要运行」。
+- 更新检查不调用 `api.github.com`：先读 `releases.atom` 找最新的含桌面包的 `-moe.N` 标签，再取该标签下 `releases.win-x64.json` 清单与 `*.nupkg` 更新包；「更新日志」读的是本仓库 Releases。
 
 ## 构建
 

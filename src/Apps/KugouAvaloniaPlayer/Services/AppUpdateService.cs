@@ -1,8 +1,8 @@
 using System;
-using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
-using ZLinq;
 using System.Threading.Tasks;
+using System.Net.Http;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -14,35 +14,32 @@ using Microsoft.Extensions.Logging;
 using KugouAvaloniaPlayer.Models;
 using KugouAvaloniaPlayer.Views;
 using Velopack;
-using Velopack.Sources;
 
 namespace KugouAvaloniaPlayer.Services;
 
+/// <summary>
+/// 电脑端更新服务：只读取自有仓库 hbnb66619/KaMusic-Moe 的发布包（Velopack 应用），
+/// 下载时使用 MoeDesktopUpdateSource 的多线程分段下载。
+/// </summary>
 public sealed class AppUpdateService(
     IKugouToastManager toastManager,
+    IHttpClientFactory httpClientFactory,
     ILogger<AppUpdateService> logger) : IAppUpdateService
 {
-    private const string GitHubRepositoryUrl = "https://github.com/Linsxyx/KugouMusic.NET";
-    private const string CloudflareR2ReleaseBaseUrl = "https://update.kamusic.org/desktop/";
+    private const string SourceName = "KaMusic-Moe";
     private int _isRestartingForUpdate;
+
+    private UpdateManager CreateUpdateManager() =>
+        new(
+            new MoeDesktopUpdateSource(httpClientFactory, () => SettingsManager.Settings.UpdateDownloadThreads),
+            new UpdateOptions { AllowVersionDowngrade = true });
 
     public async Task<UpdateCheckResult> CheckForUpdatesAsync(bool showNoUpdateToast = false)
     {
         try
         {
-            var candidates = new[]
-            {
-                new UpdateSourceCandidate(
-                    "GitHub",
-                    new UpdateManager(new GithubSource(GitHubRepositoryUrl, null, false)),
-                    Priority: 0),
-                new UpdateSourceCandidate(
-                    "Cloudflare R2",
-                    new UpdateManager(new SimpleWebSource(CloudflareR2ReleaseBaseUrl)),
-                    Priority: 1)
-            };
-
-            if (!candidates[0].UpdateManager.IsInstalled)
+            var updateManager = CreateUpdateManager();
+            if (!updateManager.IsInstalled)
             {
                 logger.LogInformation("未通过 Velopack 安装，跳过更新检查。");
                 if (showNoUpdateToast)
@@ -55,18 +52,15 @@ public sealed class AppUpdateService(
                             .Dismiss().After(TimeSpan.FromSeconds(3))
                             .Queue();
                     });
-                return new(UpdateCheckState.Unsupported, "当前运行版本不支持自动更新，请从项目页面下载正式安装包。");
+                return new(UpdateCheckState.Unsupported, $"当前运行版本不支持自动更新，请从发布页下载正式安装包：{MoeDesktopUpdateSource.ReleasesUrl}");
             }
 
-            var checkedCandidates = await CheckAllSourcesAsync(candidates);
-            var updateSources = SelectBestVersionSources(checkedCandidates);
-            logger.LogInformation("可用更新源选择结果: {Sources}",
-                updateSources.Count == 0
-                    ? "无"
-                    : string.Join("; ", updateSources.AsValueEnumerable().Select(source =>
-                        $"{source.SourceName}({source.UpdateInfo.TargetFullRelease.Version}, Priority={source.Priority})").ToArray()));
+            var updateInfo = await updateManager.CheckForUpdatesAsync();
+            logger.LogInformation("{SourceName} 更新源检查完成，版本: {Version}",
+                SourceName,
+                updateInfo?.TargetFullRelease.Version.ToString() ?? "无更新");
 
-            if (updateSources.Count == 0)
+            if (updateInfo is null)
             {
                 logger.LogInformation("当前已是最新版本。");
                 if (showNoUpdateToast)
@@ -82,8 +76,9 @@ public sealed class AppUpdateService(
                 return new(UpdateCheckState.Current, "当前已是最新版本。");
             }
 
-            Dispatcher.UIThread.Post(() => ShowActionToast(updateSources));
-            return new(UpdateCheckState.Available, $"发现新版本 {updateSources[0].UpdateInfo.TargetFullRelease.Version}，可从更新通知开始下载。");
+            LogUpdateInfo(SourceName, updateInfo);
+            Dispatcher.UIThread.Post(() => ShowActionToast(updateManager, updateInfo));
+            return new(UpdateCheckState.Available, $"发现新版本 {updateInfo.TargetFullRelease.Version}，可从更新通知开始下载。");
         }
         catch (Exception ex)
         {
@@ -102,99 +97,20 @@ public sealed class AppUpdateService(
         }
     }
 
-    private async Task<List<CheckedUpdateSource>> CheckAllSourcesAsync(IEnumerable<UpdateSourceCandidate> candidates)
+    private void ShowActionToast(UpdateManager updateManager, UpdateInfo updateInfo)
     {
-        var checkResults = await Task.WhenAll(candidates.AsValueEnumerable().Select(CheckSourceAsync).ToArray());
-        var checkedSources = checkResults
-            .AsValueEnumerable().Where(result => result.CheckedSource is not null)
-            .Select(result => result.CheckedSource!)
-            .ToList();
-
-        var failedSources = checkResults
-            .AsValueEnumerable().Where(result => result.Error is not null)
-            .ToList();
-        if (checkedSources.Count == 0 && failedSources.Count > 0)
-        {
-            logger.LogWarning("所有更新源检查失败: {Failures}",
-                string.Join("; ", failedSources.AsValueEnumerable().Select(result =>
-                    $"{result.SourceName}: {DescribeException(result.Error!)}").ToArray()));
-            UpdateCheckResult.RequireSuccessfulSource(checkedSources.Count);
-        }
-
-        return checkedSources;
-    }
-
-    private async Task<UpdateSourceCheckResult> CheckSourceAsync(UpdateSourceCandidate candidate)
-    {
-        try
-        {
-            var updateInfo = await candidate.UpdateManager.CheckForUpdatesAsync();
-            logger.LogInformation("{SourceName} 更新源检查完成，版本: {Version}",
-                candidate.SourceName,
-                updateInfo?.TargetFullRelease.Version.ToString() ?? "无更新");
-            if (updateInfo is not null)
-                LogUpdateInfo(candidate.SourceName, updateInfo);
-
-            return new UpdateSourceCheckResult(
-                candidate.SourceName,
-                new CheckedUpdateSource(
-                    candidate.SourceName,
-                    candidate.UpdateManager,
-                    updateInfo,
-                    candidate.Priority),
-                Error: null);
-        }
-        catch (Exception ex)
-        {
-            logger.LogWarning("{SourceName} 更新源检查失败: {Error}", candidate.SourceName, DescribeException(ex));
-            return new UpdateSourceCheckResult(candidate.SourceName, CheckedSource: null, ex);
-        }
-    }
-
-    private static string DescribeException(Exception exception)
-    {
-        return exception.InnerException is null
-            ? $"{exception.GetType().Name}: {exception.Message}"
-            : $"{exception.GetType().Name}: {exception.Message} Inner={exception.InnerException.GetType().Name}: {exception.InnerException.Message}";
-    }
-
-    private static IReadOnlyList<AvailableUpdateSource> SelectBestVersionSources(IEnumerable<CheckedUpdateSource> checkedSources)
-    {
-        var availableSources = checkedSources
-            .AsValueEnumerable().Where(source => source.UpdateInfo != null)
-            .Select(source => new AvailableUpdateSource(
-                source.SourceName,
-                source.UpdateManager,
-                source.UpdateInfo!,
-                source.Priority))
-            .OrderByDescending(source => source.UpdateInfo!.TargetFullRelease.Version)
-            .ThenByDescending(source => source.Priority)
-            .ToList();
-
-        if (availableSources.Count == 0)
-            return [];
-
-        var bestVersion = availableSources[0].UpdateInfo.TargetFullRelease.Version;
-        return availableSources
-            .AsValueEnumerable().Where(source => source.UpdateInfo.TargetFullRelease.Version.Equals(bestVersion))
-            .ToList();
-    }
-
-    private void ShowActionToast(IReadOnlyList<AvailableUpdateSource> updateSources)
-    {
-        var primarySource = updateSources[0];
         toastManager.CreateToast()
             .WithTitle("发现新版本")
-            .WithContent($"版本 {primarySource.UpdateInfo.TargetFullRelease.Version} 现已发布，详细可在设置“更新与关于”中查看，是否立即更新？")
+            .WithContent($"版本 {updateInfo.TargetFullRelease.Version} 现已发布，详细可在设置“更新与关于”中查看，是否立即更新？")
             .WithActionButton(CreateStandardToastActionButton("稍后"), _ => { }, true)
             .WithActionButton(CreateStandardToastActionButton("立即更新"), toast =>
             {
-                _ = ShowUpdatingToastAndDownloadAsync(updateSources);
+                _ = ShowUpdatingToastAndDownloadAsync(updateManager, updateInfo);
             }, true)
             .Queue();
     }
 
-    private async Task ShowUpdatingToastAndDownloadAsync(IReadOnlyList<AvailableUpdateSource> updateSources)
+    private async Task ShowUpdatingToastAndDownloadAsync(UpdateManager updateManager, UpdateInfo updateInfo)
     {
         var progress = new ProgressBar { Value = 0, ShowProgressText = true, Minimum = 0, Maximum = 100 };
         IKugouToast? toast = null;
@@ -216,9 +132,10 @@ public sealed class AppUpdateService(
                 toastManager.Dismiss(toast);
         };
 
+        var threads = MoeDesktopUpdateSource.ResolveThreads(SettingsManager.Settings.UpdateDownloadThreads);
         var sourceStatusText = new TextBlock
         {
-            Text = "正在下载更新。",
+            Text = $"正在下载更新（{threads} 线程）。",
             Opacity = 0.72,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -243,68 +160,46 @@ public sealed class AppUpdateService(
             .WithContent(progressContent)
             .Queue();
 
-        Exception? lastException = null;
         try
         {
-            foreach (var updateSource in updateSources)
+            logger.LogInformation("开始从 {SourceName} 下载更新 {Version}（{Threads} 线程）。",
+                SourceName,
+                updateInfo.TargetFullRelease.Version,
+                threads);
+            LogUpdateInfo(SourceName, updateInfo);
+
+            await Task.Run(async () =>
             {
-                try
-                {
-                    Dispatcher.UIThread.Post(() =>
+                var lastLoggedProgress = -10;
+                await updateManager.DownloadUpdatesAsync(updateInfo,
+                    percentage =>
                     {
-                        progress.Value = 0;
-                        sourceStatusText.Text = "正在下载更新。";
-                    });
-                    logger.LogInformation("开始从 {SourceName} 下载更新 {Version}。",
-                        updateSource.SourceName,
-                        updateSource.UpdateInfo.TargetFullRelease.Version);
-                    LogUpdateInfo(updateSource.SourceName, updateSource.UpdateInfo);
+                        if (percentage == 100 || percentage >= lastLoggedProgress + 10)
+                        {
+                            lastLoggedProgress = percentage;
+                            logger.LogInformation("{SourceName} 更新下载进度: {Progress}%。",
+                                SourceName,
+                                percentage);
+                        }
 
-                    await Task.Run(async () =>
-                    {
-                        var lastLoggedProgress = -10;
-                        await updateSource.UpdateManager.DownloadUpdatesAsync(updateSource.UpdateInfo,
-                            percentage =>
-                            {
-                                if (percentage == 100 || percentage >= lastLoggedProgress + 10)
-                                {
-                                    lastLoggedProgress = percentage;
-                                    logger.LogInformation("{SourceName} 更新下载进度: {Progress}%。",
-                                        updateSource.SourceName,
-                                        percentage);
-                                }
-
-                                Dispatcher.UIThread.Post(() => { progress.Value = percentage; });
-                            });
+                        Dispatcher.UIThread.Post(() => { progress.Value = percentage; });
                     });
-                    logger.LogInformation("从 {SourceName} 下载更新完成: {Package}。",
-                        updateSource.SourceName,
-                        updateSource.UpdateInfo.TargetFullRelease.FileName);
+            });
+            logger.LogInformation("从 {SourceName} 下载更新完成: {Package}。",
+                SourceName,
+                updateInfo.TargetFullRelease.FileName);
 
-                    Dispatcher.UIThread.Post(() =>
-                    {
-                        toastManager.Dismiss(toast);
-                        ShowReadyToRestartToast(updateSource.UpdateManager, updateSource.UpdateInfo);
-                    });
-                    return;
-                }
-                catch (Exception ex)
-                {
-                    lastException = ex;
-                    logger.LogWarning(ex, "从 {SourceName} 下载更新失败。更新包信息: {UpdateInfo}",
-                        updateSource.SourceName,
-                        DescribeUpdateInfo(updateSource.UpdateInfo));
-                    Dispatcher.UIThread.Post(() =>
-                    {
-                        sourceStatusText.Text = $"{updateSource.SourceName} 下载失败，正在尝试其他更新源。";
-                    });
-                }
-            }
-
-            throw lastException ?? new InvalidOperationException("所有更新源下载均失败。");
+            Dispatcher.UIThread.Post(() =>
+            {
+                toastManager.Dismiss(toast);
+                ShowReadyToRestartToast(updateManager, updateInfo);
+            });
         }
         catch (Exception ex)
         {
+            logger.LogWarning(ex, "从 {SourceName} 下载更新失败。更新包信息: {UpdateInfo}",
+                SourceName,
+                DescribeUpdateInfo(updateInfo));
             Dispatcher.UIThread.Post(() =>
             {
                 toastManager.Dismiss(toast);
@@ -328,7 +223,7 @@ public sealed class AppUpdateService(
             updateInfo.DeltasToTarget.Length,
             updateInfo.DeltasToTarget.Length == 0
                 ? "无"
-                : string.Join(" -> ", updateInfo.DeltasToTarget.AsValueEnumerable().Select(FormatAsset).ToArray()),
+                : string.Join(" -> ", updateInfo.DeltasToTarget.Select(FormatAsset)),
             updateInfo.IsDowngrade);
     }
 
@@ -337,7 +232,6 @@ public sealed class AppUpdateService(
         return $"Target={FormatAsset(updateInfo.TargetFullRelease)}; " +
                $"Base={(updateInfo.BaseRelease is null ? "null" : FormatAsset(updateInfo.BaseRelease))}; " +
                $"Deltas={updateInfo.DeltasToTarget.Length}; " +
-               $"DeltaList={(updateInfo.DeltasToTarget.Length == 0 ? "无" : string.Join(" -> ", updateInfo.DeltasToTarget.AsValueEnumerable().Select(FormatAsset).ToArray()))}; " +
                $"IsDowngrade={updateInfo.IsDowngrade}";
     }
 
@@ -383,7 +277,7 @@ public sealed class AppUpdateService(
         try
         {
             logger.LogInformation("准备通过优雅退出应用更新 {Version}。", newVersion.TargetFullRelease.Version);
-            updateManager.WaitExitThenApplyUpdates(newVersion, silent: false, restart: true);
+            updateManager.WaitExitThenApplyUpdates(newVersion.TargetFullRelease, silent: false, restart: true);
         }
         catch (Exception ex)
         {
@@ -438,26 +332,4 @@ public sealed class AppUpdateService(
         if (!classes.Contains(className))
             classes.Add(className);
     }
-
-    private sealed record UpdateSourceCandidate(
-        string SourceName,
-        UpdateManager UpdateManager,
-        int Priority);
-
-    private sealed record CheckedUpdateSource(
-        string SourceName,
-        UpdateManager UpdateManager,
-        UpdateInfo? UpdateInfo,
-        int Priority);
-
-    private sealed record UpdateSourceCheckResult(
-        string SourceName,
-        CheckedUpdateSource? CheckedSource,
-        Exception? Error);
-
-    private sealed record AvailableUpdateSource(
-        string SourceName,
-        UpdateManager UpdateManager,
-        UpdateInfo UpdateInfo,
-        int Priority);
 }

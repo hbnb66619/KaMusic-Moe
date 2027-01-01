@@ -56,6 +56,8 @@ public sealed partial class GitHubReleaseService(
     ILogger<GitHubReleaseService> logger) : IGitHubReleaseService
 {
     private const string ReleasesApi = "https://api.github.com/repos/Linsxyx/KugouMusic.NET/releases";
+    /// <summary>电脑端“更新日志”改为读取猫娘音乐自有仓库的发布记录。</summary>
+    private const string MoeReleasesApi = "https://api.github.com/repos/hbnb66619/KaMusic-Moe/releases";
     private const string EmptySummaryFallback = "该版本暂未填写发布说明。喵~";
 
     public async Task<IReadOnlyList<GitHubReleaseInfo>> GetRecentReleasesAsync(
@@ -69,7 +71,7 @@ public sealed partial class GitHubReleaseService(
         {
             var fetchCount = Math.Clamp(count * 3, count, 30);
             using var client = httpClientFactory.CreateClient(nameof(GitHubReleaseService));
-            using var doc = await GetReleaseFeedAsync(client, "1.0", fetchCount, cancellationToken);
+            using var doc = await GetReleaseFeedAsync(client, "1.0", fetchCount, cancellationToken, MoeReleasesApi);
             if (doc.RootElement.ValueKind != JsonValueKind.Array)
                 return [];
 
@@ -123,10 +125,14 @@ public sealed partial class GitHubReleaseService(
         return releases;
     }
 
-    public static async Task<JsonDocument> GetReleaseFeedAsync(
-        HttpClient client, string appVersion, int count, CancellationToken cancellationToken)
+    public static Task<JsonDocument> GetReleaseFeedAsync(
+        HttpClient client, string appVersion, int count, CancellationToken cancellationToken) =>
+        GetReleaseFeedAsync(client, appVersion, count, cancellationToken, ReleasesApi);
+
+    internal static async Task<JsonDocument> GetReleaseFeedAsync(
+        HttpClient client, string appVersion, int count, CancellationToken cancellationToken, string releasesApi)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"{ReleasesApi}?per_page={count}");
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"{releasesApi}?per_page={count}");
         request.Headers.UserAgent.ParseAdd($"KA-Music/{appVersion}");
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
 
@@ -238,7 +244,7 @@ public sealed partial class GitHubReleaseService(
                     {
                         capturing = true;
                         sectionLevel = level;
-                        output.Add("### 更新亮点喵~");
+                        output.Add("### 更新亮点");
                         continue;
                     }
 
@@ -412,7 +418,8 @@ public sealed partial class GitHubReleaseService(
         {
             foreach (var item in group.Items)
             {
-                lines.Add(showGroupPrefix ? $"[{group.Title}] {item}" : item);
+                var label = group.Title.EndsWith("喵~", StringComparison.Ordinal) ? group.Title[..^2] : group.Title;
+                lines.Add(showGroupPrefix ? $"[{label}] {item}" : item);
                 if (lines.Count >= maxLines)
                     break;
             }
@@ -498,42 +505,42 @@ public sealed partial class GitHubReleaseService(
     [GeneratedRegex(@"^\|.*\|$", RegexOptions.Compiled)]
     private static partial Regex MarkdownTableRowRegex();
 
-    [GeneratedRegex(@"^(?:更新亮点|版本亮点|亮点|highlights?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:更新亮点|版本亮点|亮点|highlights?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex HighlightsHeadingRegex();
 
-    [GeneratedRegex(@"^(?:更新日志|更新内容|变更内容|变更记录|what'?s\s+changed|changelog|release\s+notes?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:更新日志|更新内容|变更内容|变更记录|what'?s\s+changed|changelog|release\s+notes?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex ChangelogHeadingRegex();
 
-    [GeneratedRegex(@"^(?:下载|安装包下载|downloads?|installation|installers?|assets?|安装包|安装文件)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:下载|安装包下载|downloads?|installation|installers?|assets?|安装包|安装文件)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex DownloadHeadingRegex();
 
-    [GeneratedRegex(@"^(?:破坏性变更|不兼容变更|breaking\s+changes?)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:破坏性变更|不兼容变更|breaking\s+changes?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex BreakingGroupRegex();
 
-    [GeneratedRegex(@"^(?:新功能|新增功能|新增|features?|new\s+features?|added|what'?s\s+new)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:新功能|新增功能|新增|features?|new\s+features?|added|what'?s\s+new)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FeatureGroupRegex();
 
-    [GeneratedRegex(@"^(?:问题修复|错误修复|修复|bug\s*fixes?|fixes?|fixed)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:问题修复|错误修复|修复|bug\s*fixes?|fixes?|fixed)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FixGroupRegex();
 
-    [GeneratedRegex(@"^(?:性能优化与改进|性能优化|性能改进|优化与改进|优化|改进|重构|improvements?|enhancements?|performance|refactors?|changed)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:性能优化与改进|性能优化|性能改进|优化与改进|优化|改进|重构|improvements?|enhancements?|performance|refactors?|changed)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex ImprovementGroupRegex();
 
-    [GeneratedRegex(@"^(?:其他变更|其他更新|其他|other\s+changes?|others?|misc|miscellaneous)$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^(?:其他变更|其他更新|其他|other\s+changes?|others?|misc|miscellaneous)$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex OtherGroupRegex();
 
     [GeneratedRegex(@"^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex VersionOnlyHeadingRegex();
 
-    [GeneratedRegex(@"^\*{0,2}(?:Full\s+Changelog|完整变更记录)\*{0,2}\s*[:：]\s*(?:\[[^\]]+\]\((?<url>https?://[^)\s]+)\)|(?<url>https?://\S+))\s*$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^\*{0,2}(?:Full\s+Changelog|完整变更记录)\*{0,2}\s*[:：]\s*(?:\[[^\]]+\]\((?<url>https?://[^)\s]+)\)|(?<url>https?://\S+))\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex FullChangelogLineRegex();
 
-    [GeneratedRegex(@"^感谢本版本贡献者\s*[:：]\s*(?<names>.+)$喵~", RegexOptions.Compiled)]
+    [GeneratedRegex(@"^感谢本版本贡献者\s*[:：]\s*(?<names>.+)$", RegexOptions.Compiled)]
     private static partial Regex ContributorsLineRegex();
 
     [GeneratedRegex(@"^(?:提示|注|注意|Note)\s*[:：].*(?:nupkg|releases\.\*\.json|自动更新元数据|普通用户无需手动下载)喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex MetadataHintLineRegex();
 
-    [GeneratedRegex(@"^[-*+]\s*(?:windows|linux|android|ios|ipados|macos|mac|osx|download|下载|安装包)[^:：]*[:：]\s*(?:\[.+?\]\(.+?\)|https?://\S+|.+\.(?:apk|ipa|exe|msi|zip|appimage|pkg|dmg|deb|rpm|tar\.gz|nupkg))\s*$喵~", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
+    [GeneratedRegex(@"^[-*+]\s*(?:windows|linux|android|ios|ipados|macos|mac|osx|download|下载|安装包)[^:：]*[:：]\s*(?:\[.+?\]\(.+?\)|https?://\S+|.+\.(?:apk|ipa|exe|msi|zip|appimage|pkg|dmg|deb|rpm|tar\.gz|nupkg))\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex DownloadLineRegex();
 }

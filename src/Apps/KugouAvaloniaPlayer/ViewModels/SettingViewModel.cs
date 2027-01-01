@@ -51,7 +51,7 @@ public partial class SettingViewModel : PageViewModelBase
     private const string SettingsSectionLyrics = "lyrics";
     private const string SettingsSectionUpdate = "about";
     private const string SettingsSectionAccount = "account";
-    private const string RepositoryUrl = "https://github.com/Linsxyx/KugouMusic.NET";
+    private const string RepositoryUrl = "https://github.com/hbnb66619/KaMusic-Moe";
     private const string ReleasesUrl = $"{RepositoryUrl}/releases";
     private const string LyricScopeDesktop = "桌面歌词";
     private const string LyricScopePlayPage = "播放页面歌词";
@@ -105,6 +105,12 @@ public partial class SettingViewModel : PageViewModelBase
     private DispatcherTimer? _colorSettingsSaveTimer;
 
     [ObservableProperty] public partial bool AutoCheckUpdate { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdateDownloadThreadsDisplay))]
+    public partial double UpdateDownloadThreads { get; set; } = 8;
+
+    public string UpdateDownloadThreadsDisplay => $"{Math.Round(UpdateDownloadThreads):0} 线程";
 
     [ObservableProperty] public partial bool AutoPlayOnStartup { get; set; }
 
@@ -325,6 +331,9 @@ public partial class SettingViewModel : PageViewModelBase
         {
             SelectedCloseBehavior = SettingsManager.Settings.CloseBehavior;
             AutoCheckUpdate = SettingsManager.Settings.AutoCheckUpdate;
+            UpdateDownloadThreads = Math.Clamp(SettingsManager.Settings.UpdateDownloadThreads is > 0 and <= 16
+                ? SettingsManager.Settings.UpdateDownloadThreads
+                : 8, 1, 16);
             AutoPlayOnStartup = SettingsManager.Settings.AutoPlayOnStartup;
             SelectedAppFontFamily = AppFontService.FormatGlobalFontSelection(LyricFontFamilyOptions);
             SelectedUiScaleOption = UiScale.FindOption(SettingsManager.Settings.UiScale);
@@ -701,6 +710,14 @@ public partial class SettingViewModel : PageViewModelBase
         if (_isApplyingSettingsSnapshot) return;
 
         SettingsManager.Settings.AutoCheckUpdate = value;
+        SettingsManager.Save();
+    }
+
+    partial void OnUpdateDownloadThreadsChanged(double value)
+    {
+        if (_isApplyingSettingsSnapshot) return;
+
+        SettingsManager.Settings.UpdateDownloadThreads = Math.Clamp((int)Math.Round(value), 1, 16);
         SettingsManager.Save();
     }
 
@@ -1358,6 +1375,9 @@ public partial class SettingViewModel : PageViewModelBase
         {
             SelectedCloseBehavior = SettingsManager.Settings.CloseBehavior;
             AutoCheckUpdate = SettingsManager.Settings.AutoCheckUpdate;
+            UpdateDownloadThreads = Math.Clamp(SettingsManager.Settings.UpdateDownloadThreads is > 0 and <= 16
+                ? SettingsManager.Settings.UpdateDownloadThreads
+                : 8, 1, 16);
             AutoPlayOnStartup = SettingsManager.Settings.AutoPlayOnStartup;
             SelectedAppFontFamily = AppFontService.FormatGlobalFontSelection(LyricFontFamilyOptions);
             SelectedUiScaleOption = UiScale.FindOption(SettingsManager.Settings.UiScale);

@@ -1,5 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:kc="clr-namespace:KugouAvaloniaPlayer.Controls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:KugouAvaloniaPlayer.ViewModels" xmlns:localControls="using:KugouAvaloniaPlayer.Controls" x:Class="KugouAvaloniaPlayer.Views.Settings.AboutSection" x:Name="UserRoot" x:DataType="vm:SettingViewModel">
+             xmlns:vela="using:Vela.Avalonia.Controls" xmlns:kc="clr-namespace:KugouAvaloniaPlayer.Controls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:KugouAvaloniaPlayer.ViewModels" xmlns:localControls="using:KugouAvaloniaPlayer.Controls" x:Class="KugouAvaloniaPlayer.Views.Settings.AboutSection" x:Name="UserRoot" x:DataType="vm:SettingViewModel">
     <StackPanel>
         <localControls:SettingsCard>
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" Margin="18">
@@ -50,6 +50,16 @@
             <localControls:SettingsRow ColumnDefinitions="*,Auto">
                 <TextBlock Classes="RowTitle" Text="启动时自动检查" />
                 <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoCheckUpdate, Mode=TwoWay}" />
+            </localControls:SettingsRow>
+            <localControls:SettingsRow ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Classes="RowTitle" Text="更新下载线程数" />
+                    <TextBlock Classes="RowHint" Text="更新包分段下载的并发线程数，默认 8 线程。" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Classes="RowSlider">
+                    <vela:VelaElasticSlider Classes="Inline" Minimum="1" Maximum="16" Step="1" ValueSuffix=" 线程" Value="{Binding UpdateDownloadThreads, Mode=TwoWay}" />
+                    <TextBlock Classes="RowValue" Text="{Binding UpdateDownloadThreadsDisplay}" />
+                </StackPanel>
             </localControls:SettingsRow>
         </localControls:SettingsCard>
 
