@@ -29,7 +29,8 @@ internal sealed partial class MoeDesktopUpdateSource : IUpdateSource
     internal const int MinThreads = 1;
     internal const int MaxThreads = 16;
     internal const int DefaultThreads = 8;
-    private const int MaxReleasePagesToProbe = 5;
+    // 安卓端也会发只有 APK 的版本，探测上限要留足，避免电脑端版本被连续几个安卓标签挤出窗口。
+    private const int MaxReleasePagesToProbe = 12;
 
     private readonly IHttpClientFactory _clients;
     private readonly Func<int> _threads;

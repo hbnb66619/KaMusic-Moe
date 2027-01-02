@@ -114,6 +114,24 @@ public sealed class MoeDesktopUpdateTests
     }
 
     [Fact]
+    public async Task FeedStillFindsDesktopReleaseBehindSeveralAndroidOnlyTags()
+    {
+        var atom = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\">");
+        foreach (var tag in new[] { "v5.2.11-moe.8", "v5.2.11-moe.7", "v5.2.11-moe.6", "v5.2.11-moe.5", "v5.2.11-moe.4", "v5.2.11-moe.3" })
+            atom.Append($"<entry><link rel=\"alternate\" type=\"text/html\" href=\"{Releases}/tag/{tag}\"/></entry>");
+        atom.Append("</feed>");
+        var fileName = "KugouAvaloniaPlayer-5.2.11-moe.3-win-x64-full.nupkg";
+        var handler = new AndroidTagsSkippedHandler(atom.ToString(), FeedJson(fileName));
+        using var client = new HttpClient(handler);
+        var source = new MoeDesktopUpdateSource(new SingleClientFactory(new HttpClient(handler)), () => 8);
+
+        var assets = await source.FetchFeedAsync(client, "win-x64", CancellationToken.None);
+
+        Assert.Equal(fileName, Assert.Single(assets).FileName);
+        Assert.Contains($"{Releases}/download/v5.2.11-moe.3/{MoeDesktopUpdateSource.FeedAssetName("win-x64")}", handler.RequestedUris);
+    }
+
+    [Fact]
     public async Task DownloadReleaseEntryUsesMultipleRangeRequests()
     {
         var payload = BuildPayload(300_000);
@@ -211,6 +229,22 @@ public sealed class MoeDesktopUpdateTests
             if (uri.EndsWith(".atom", StringComparison.Ordinal))
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(atom) });
             if (uri.Contains("v5.2.11-moe.10", StringComparison.Ordinal))
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(feed) });
+        }
+    }
+
+    private sealed class AndroidTagsSkippedHandler(string atom, string feed) : HttpMessageHandler
+    {
+        public List<string> RequestedUris { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var uri = request.RequestUri!.AbsoluteUri;
+            RequestedUris.Add(uri);
+            if (uri.EndsWith(".atom", StringComparison.Ordinal))
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(atom) });
+            if (!uri.Contains("moe.3", StringComparison.Ordinal))
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(feed) });
         }
