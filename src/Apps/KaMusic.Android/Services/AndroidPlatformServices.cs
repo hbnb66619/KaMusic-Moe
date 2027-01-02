@@ -4,6 +4,7 @@ using Android.Content;
 using Android.Content.PM;
 using Android.Media.Session;
 using Android.OS;
+using Android.Net.Wifi;
 using Android.Provider;
 using Android.Views;
 using AndroidX.Core.Content;
@@ -77,6 +78,46 @@ internal sealed class AndroidPlatformServices : IMobilePlatformServices
     }
 
     internal MainActivity? CurrentActivity => _activity;
+
+    public IDisposable? AcquireMulticastLock()
+    {
+        try
+        {
+            using var wifi = (WifiManager?)Application.Context.GetSystemService(Context.WifiService);
+            if (wifi is null)
+                return null;
+            var multicastLock = wifi.CreateMulticastLock("kamusic-tv-cast");
+            multicastLock.SetReferenceCounted(false);
+            multicastLock.Acquire();
+            return new MulticastLockHandle(multicastLock);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "获取局域网组播锁失败");
+            return null;
+        }
+    }
+
+    private sealed class MulticastLockHandle(WifiManager.MulticastLock lockHandle) : IDisposable
+    {
+        private int _disposed;
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _disposed, 1) != 0)
+                return;
+            try
+            {
+                if (lockHandle.IsHeld)
+                    lockHandle.Release();
+                lockHandle.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Log.Debug(ex, "释放局域网组播锁失败");
+            }
+        }
+    }
 
     public bool SetFloatingLyricsEnabled(bool enabled) => AndroidFloatingLyricService.Instance.SetEnabled(enabled);
     public void SetFloatingLyricsLocked(bool locked) => AndroidFloatingLyricService.Instance.SetLocked(locked);

@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:player="using:KaMusic.Mobile.Controls.Player"
+             x:Class="KaMusic.Mobile.Views.Player.MobileCastSheet">
+  <UserControl.Styles>
+    <Style Selector="Button.wide">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="46" />
+      <Setter Property="Height" Value="46" />
+      <Setter Property="CornerRadius" Value="23" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.device">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="64" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Background" Value="{DynamicResource VelaSurfaceMutedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource VelaBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" Margin="16,8,16,12" RowSpacing="10">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+      <PathIcon Width="26" Height="24" Data="{x:Static player:PlayerIcons.Cast}" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="1" Text="电视投屏播放喵~" FontSize="{DynamicResource VelaTextXl}" FontWeight="Bold"
+                 VerticalAlignment="Center" />
+    </Grid>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="10">
+        <Border x:Name="ConnectedPanel" IsVisible="False" CornerRadius="{DynamicResource VelaRadiusItem}"
+                Padding="14,12" Background="{DynamicResource VelaAccentSubtleBrush}">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="ConnectedTitleText" FontSize="15" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock x:Name="ConnectedIpText" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+            <TextBlock x:Name="ConnectedSongText" FontSize="13" TextWrapping="Wrap" />
+            <TextBlock Text="投屏时手机本机静音，手机继续当遥控器：播放 / 暂停 / 切歌 / 拖动进度都会同步到电视喵~。电视端画面由电视自带的投屏界面决定，能不能全屏横屏要看电视支持喵~。"
+                       FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+            <Button x:Name="DisconnectButton" Classes="wide secondary" Content="断开投屏喵~" Click="OnDisconnectClick"
+                    AutomationProperties.Name="断开电视投屏" />
+          </StackPanel>
+        </Border>
+
+        <TextBlock Text="请确保手机和电视连接同一个 Wi-Fi，电视已打开投屏 / 多屏互动（DLNA）。点下面扫到的电视，就会把正在听的歌投到电视上播放喵~"
+                   TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBlock x:Name="ScanStatusText" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"
+                     Text="准备扫描局域网里的电视喵~…" />
+          <Button x:Name="RescanButton" Grid.Column="1" Classes="secondary" Content="重新扫描喵~"
+                  MinHeight="40" Height="40" CornerRadius="20" Padding="14,0" Click="OnRescanClick"
+                  AutomationProperties.Name="重新扫描电视" />
+        </Grid>
+
+        <StackPanel x:Name="DeviceListPanel" Spacing="8" />
+
+        <TextBlock x:Name="EmptyText" IsVisible="False" FontSize="13" TextWrapping="Wrap"
+                   Foreground="{DynamicResource VelaTextMutedBrush}"
+                   Text="没扫到电视喵~ 请确认：手机和电视连的是同一个 Wi-Fi；电视已经打开「无线投屏 / 多屏互动 / DLNA」；家里路由器没有开启 AP 隔离。然后点「重新扫描喵~」试试。" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

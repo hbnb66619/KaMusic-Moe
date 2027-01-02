@@ -283,7 +283,7 @@ public partial class PlayerViewModel
 
     partial void OnMusicVolumeChanged(float value)
     {
-        _engine.SetVolume(value);
+        _engine.SetVolume(_castOutputMuted ? 0f : value);
         if (SettingsManager.Settings.MusicVolume == value)
             return;
 

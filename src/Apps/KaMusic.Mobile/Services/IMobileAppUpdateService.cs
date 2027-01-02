@@ -18,6 +18,8 @@ public interface IMobileAppUpdateService : INotifyPropertyChanged
 
     Task<UpdateCheckResult> CheckForUpdatesAsync(bool showNoUpdateToast = false);
     Task<UpdateCheckResult> CheckForUpdatesSilentlyAsync();
+    /// <summary>每次更新到新版本后，第一次打开软件时弹一次「新版本公告」。</summary>
+    Task ShowCurrentVersionAnnouncementAsync();
     Task ContinueInstallAsync();
     Task OpenReleaseAsync();
 }

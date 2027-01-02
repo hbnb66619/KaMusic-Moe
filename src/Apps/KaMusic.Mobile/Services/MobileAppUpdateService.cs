@@ -44,6 +44,8 @@ public sealed partial class MobileAppUpdateService(
     public Task<UpdateCheckResult> CheckForUpdatesSilentlyAsync() =>
         CheckForUpdatesCoreAsync(showNoUpdateToast: false, silent: true);
 
+    public Task ShowCurrentVersionAnnouncementAsync() => Task.CompletedTask;
+
     private async Task<UpdateCheckResult> CheckForUpdatesCoreAsync(bool showNoUpdateToast, bool silent)
     {
         if (!_operation.Wait(0))

@@ -25,6 +25,7 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
         IMobilePlatformServices platform, MobileNavigationService navigation,
         MobileToastManager toasts, MobileDialogManager dialogs, MobileActionSheetService sheets,
         MobileSongInteractionService interactions, PlayerViewModel player, NowPlayingViewModel nowPlaying,
+        KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService listenTogether,
         SongCommentViewModel comments, DiscoverViewModel discover, DailyRecommendViewModel daily,
         MyPlaylistsViewModel library, MobileProfileViewModel profile, SearchViewModel search, RankViewModel rank,
         IMessenger messenger, ILoginInitializationService login, IAudioMatchDialogService audioMatch)
@@ -48,7 +49,7 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
         Search = search;
         Rank = rank;
         AudioMatch = audioMatch;
-        ListenTogether = new KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService(player);
+        ListenTogether = listenTogether;
         _messenger = messenger;
         _login = login;
         _searchPage = new MobilePage("搜索喵~", Search);
@@ -271,7 +272,10 @@ public sealed partial class MobileShellViewModel : ObservableObject, IDisposable
     {
         try
         {
-            return await Profile.Settings.TryCheckForUpdatesOnStartupAsync();
+            var result = await Profile.Settings.TryCheckForUpdatesOnStartupAsync();
+            if (result is null || result.State == UpdateCheckState.Current)
+                await Profile.Settings.TryShowUpdateAnnouncementAsync();
+            return result;
         }
         catch (Exception error)
         {

@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using Avalonia.Controls;
+using KaMusic.Mobile.Services.Casting;
 using KaMusic.Mobile.Views.Player;
+using KugouAvaloniaPlayer.Services.ListenTogether;
 using KuGou.Net.Abstractions.Models;
 using KugouAvaloniaPlayer.Services;
 using KugouAvaloniaPlayer.ViewModels;
@@ -12,9 +14,25 @@ namespace KaMusic.Mobile.Services;
 public sealed partial class MobileSongInteractionService(
     IMobileActionSheetService sheets, IKugouDialogManager dialogs, IKugouToastManager toasts,
     FavoritePlaylistService favorites, PlayerViewModel player, SongCommentViewModel comments,
-    SongInteractionService core, ISingerViewModelFactory singers, INavigationService navigation) : ISongInteractionService
+    SongInteractionService core, ISingerViewModelFactory singers, INavigationService navigation,
+    ListenTogetherService listenTogether, MobileTvCastService tvCast) : ISongInteractionService
 {
-    public void ShowSongActions(SongItem song)
+    public void ShowSongActions(SongItem song) => ShowSongActionsCore(song, includePlayerTools: false);
+
+    /// <summary>播放页右上角三点菜单：原有歌曲操作 + 联机功能 + 电视投屏播放。</summary>
+    public void ShowPlayerActions(SongItem? song)
+    {
+        if (song is not null)
+        {
+            ShowSongActionsCore(song, includePlayerTools: true);
+            return;
+        }
+        var actions = new List<VelaActionSheetItem>();
+        AddPlayerToolActions(actions);
+        sheets.ShowActionSheet(actions, new TextBlock { Text = "更多功能喵~", FontSize = 18 });
+    }
+
+    private void ShowSongActionsCore(SongItem song, bool includePlayerTools)
     {
         var liked = favorites.IsLiked(song.Hash);
         var resolvedSingers = ResolveSingers(song);
@@ -57,6 +75,9 @@ public sealed partial class MobileSongInteractionService(
             });
         }
 
+        if (includePlayerTools)
+            AddPlayerToolActions(actions);
+
         if (navigation is MobileNavigationService { CurrentPage: HistoryViewModel historyVm })
         {
             actions.Add(new VelaActionSheetItem
@@ -69,6 +90,52 @@ public sealed partial class MobileSongInteractionService(
         }
 
         sheets.ShowActionSheet(actions, new TextBlock { Text = song.DisplayTitle, FontSize = 18 });
+    }
+
+    private void AddPlayerToolActions(List<VelaActionSheetItem> actions)
+    {
+        actions.Add(new VelaActionSheetItem
+        {
+            Title = "联机功能喵~",
+            Subtitle = listenTogether.IsInRoom
+                ? $"房间中 · 房间码 {listenTogether.RoomCode}喵~"
+                : "一起听 · 和朋友同步听同一首歌喵~",
+            OnClick = OpenListenTogetherSheet
+        });
+        actions.Add(new VelaActionSheetItem
+        {
+            Title = "电视投屏播放喵~",
+            Subtitle = tvCast.IsCasting
+                ? $"正在投屏到 {tvCast.DeviceName}（{tvCast.DeviceIp}）喵~"
+                : "扫描同一 Wi-Fi 下的电视并投屏播放喵~",
+            OnClick = OpenCastSheet
+        });
+    }
+
+    private void OpenListenTogetherSheet()
+    {
+        var sheet = new MobileListenTogetherSheet
+        {
+            Service = listenTogether,
+            DefaultNickname = null
+        };
+        sheets.ShowSheet(
+            sheet,
+            new VelaBottomSheetOptions
+            {
+                Detents = [VelaSheetDetent.Fraction(0.78), VelaSheetDetent.Fraction(0.94)]
+            });
+    }
+
+    private void OpenCastSheet()
+    {
+        var sheet = new MobileCastSheet { Service = tvCast };
+        sheets.ShowSheet(
+            sheet,
+            new VelaBottomSheetOptions
+            {
+                Detents = [VelaSheetDetent.Fraction(0.62), VelaSheetDetent.Fraction(0.94)]
+            });
     }
 
     internal void OpenSinger(SongItem song, Action<SingerLite>? onSelect = null) =>

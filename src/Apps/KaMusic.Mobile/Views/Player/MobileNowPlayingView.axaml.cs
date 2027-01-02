@@ -80,7 +80,6 @@ public partial class MobileNowPlayingView : UserControl
             _gestureHost.AddHandler(PointerMovedEvent, OnPageMove, RoutingStrategies.Tunnel);
             MobileBackgroundLifecycle.SuspendedChanged += OnBackgroundSuspendedChanged;
             MobileBackgroundLifecycle.MemoryTrimRequested += OnMemoryTrimRequested;
-            HookListenTogether();
             SetModel(DataContext as NowPlayingViewModel);
         };
         DetachedFromVisualTree += (_, _) =>
@@ -89,7 +88,6 @@ public partial class MobileNowPlayingView : UserControl
             MobileBackgroundLifecycle.MemoryTrimRequested -= OnMemoryTrimRequested;
             _gestureHost?.RemoveHandler(PointerMovedEvent, OnPageMove);
             _gestureHost = null;
-            UnhookListenTogether();
             SetModel(null);
         };
         DataContextChanged += (_, _) =>
@@ -499,55 +497,14 @@ public partial class MobileNowPlayingView : UserControl
         }), Header("播放音质喵~"));
     }
 
-    private KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService? _listenTogether;
-
-    private void HookListenTogether()
-    {
-        var service = this.FindAncestorOfType<MobileMainView>()?.Shell.ListenTogether;
-        if (ReferenceEquals(_listenTogether, service))
-        {
-            UpdateListenTogetherVisual();
-            return;
-        }
-
-        if (_listenTogether is not null)
-            _listenTogether.Changed -= UpdateListenTogetherVisual;
-        _listenTogether = service;
-        if (service is not null)
-            service.Changed += UpdateListenTogetherVisual;
-        UpdateListenTogetherVisual();
-    }
-
-    private void UnhookListenTogether()
-    {
-        if (_listenTogether is not null)
-            _listenTogether.Changed -= UpdateListenTogetherVisual;
-        _listenTogether = null;
-    }
-
-    private void UpdateListenTogetherVisual()
-    {
-        var active = _listenTogether?.IsInRoom == true;
-        ListenTogetherButton.Classes.Set("inroom", active);
-        ListenTogetherLabel.IsVisible = active;
-    }
-
-    private void OnListenTogetherClick(object? sender, RoutedEventArgs e)
+    private void OnPlayerMoreClick(object? sender, RoutedEventArgs e)
     {
         if (this.FindAncestorOfType<MobileMainView>()?.Shell is not { } shell)
             return;
-
-        var sheet = new MobileListenTogetherSheet
-        {
-            Service = shell.ListenTogether,
-            DefaultNickname = shell.Profile.UserName
-        };
-        shell.ActionSheets.ShowSheet(
-            sheet,
-            new VelaBottomSheetOptions
-            {
-                Detents = [VelaSheetDetent.Fraction(0.78), VelaSheetDetent.Fraction(0.94)]
-            });
+        var song = DataContext is NowPlayingViewModel { Player: var player }
+            ? player.CurrentPlayingSong
+            : shell.Player.CurrentPlayingSong;
+        shell.SongInteractions.ShowPlayerActions(song);
     }
 
     private void OnSleepClick(object? sender, RoutedEventArgs e)

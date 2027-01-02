@@ -52,6 +52,58 @@ public sealed partial class MoeAppUpdateService(
     public Task<UpdateCheckResult> CheckForUpdatesSilentlyAsync() =>
         CheckForUpdatesCoreAsync(showNoUpdateToast: false, silent: true);
 
+    public async Task ShowCurrentVersionAnnouncementAsync()
+    {
+        if (platform.IsHeadlessTest)
+            return;
+        var versionText = platform.AppVersion;
+        if (!MoeVersion.TryParseAppVersion(versionText, out var currentVersion))
+            return;
+        var displayVersion = $"v{versionText}";
+        if (string.Equals(SettingsManager.Settings.LastAnnouncedVersion, displayVersion, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        string summary;
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            using var client = clients.CreateClient(nameof(MoeAppUpdateService));
+            client.DefaultRequestHeaders.UserAgent.ParseAdd($"KA-Music/{versionText}");
+            using var response = await client.GetAsync($"{ReleasesApi}?per_page=20", timeout.Token);
+            if (!response.IsSuccessStatusCode)
+                return;
+            await using var stream = await response.Content.ReadAsStreamAsync(timeout.Token);
+            using var feed = await JsonDocument.ParseAsync(stream, cancellationToken: timeout.Token);
+            if (!MoeRelease.TryGetSummaryForVersion(feed.RootElement, currentVersion, out summary) ||
+                string.IsNullOrWhiteSpace(summary))
+                return;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "获取当前版本更新公告失败");
+            return;
+        }
+
+        var content = new ScrollViewer
+        {
+            MaxHeight = 300,
+            Content = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                Text = summary
+            }
+        };
+        var shown = dialogs.CreateDialog()
+            .WithTitle($"新版本公告 · {displayVersion}喵~")
+            .WithContent(content)
+            .WithActionButton("知道啦喵~", _ => { }, true, "primary")
+            .TryShow();
+        if (!shown)
+            return;
+        SettingsManager.Settings.LastAnnouncedVersion = displayVersion;
+        SettingsManager.Save();
+    }
+
     private async Task<UpdateCheckResult> CheckForUpdatesCoreAsync(bool showNoUpdateToast, bool silent)
     {
         if (!_operation.Wait(0))
@@ -490,6 +542,24 @@ internal sealed record MoeRelease(
     string Summary,
     MoeApkAsset Asset)
 {
+    internal static bool TryGetSummaryForVersion(JsonElement feed, MoeVersion target, out string summary)
+    {
+        summary = string.Empty;
+        if (feed.ValueKind != JsonValueKind.Array)
+            return false;
+        foreach (var item in feed.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object || IsTrue(item, "draft"))
+                continue;
+            if (!MoeVersion.TryParseTag(Text(item, "tag_name"), out var version) ||
+                version.CompareTo(target) != 0)
+                continue;
+            summary = GitHubReleaseService.FormatReleaseSummary(Text(item, "body"));
+            return true;
+        }
+        return false;
+    }
+
     internal static MoeRelease? FindBest(JsonElement feed, MoeVersion current, IReadOnlyList<string> abis)
     {
         if (feed.ValueKind != JsonValueKind.Array)
@@ -685,9 +755,18 @@ internal sealed record MoeRelease(
 
     private static string? ParseOptionalSha256(JsonElement asset)
     {
-        if (!asset.TryGetProperty("sha256", out var prop) || prop.ValueKind != JsonValueKind.String)
-            return null;
-        var raw = prop.GetString()?.Trim();
+        string? raw = null;
+        if (asset.TryGetProperty("sha256", out var prop) && prop.ValueKind == JsonValueKind.String)
+            raw = prop.GetString()?.Trim();
+        // GitHub Releases API 现在返回的是 digest: "sha256:<64位十六进制>"，旧字段 sha256 已不再下发。
+        if (string.IsNullOrEmpty(raw) &&
+            asset.TryGetProperty("digest", out var digest) && digest.ValueKind == JsonValueKind.String)
+        {
+            var value = digest.GetString()?.Trim();
+            const string prefix = "sha256:";
+            if (value is not null && value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                raw = value[prefix.Length..].Trim();
+        }
         if (string.IsNullOrEmpty(raw) || raw.Length != 64)
             return null;
         foreach (var ch in raw)

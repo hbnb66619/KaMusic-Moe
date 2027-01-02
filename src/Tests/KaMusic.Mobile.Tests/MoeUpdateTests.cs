@@ -287,4 +287,35 @@ public sealed class MoeUpdateTests
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
         }
     }
+
+    [Fact]
+    public void GitHubDigestFieldIsUsedAsSha256()
+    {
+        const string hex = "c80e56210a64ae59205c69258eb06af22f38ddcfbab9388f64fc7b113224e856";
+        var current = new MoeVersion(5, 2, 11, 2);
+        var feed = Feed(new
+        {
+            tag_name = "v5.2.11-moe.3",
+            draft = false,
+            prerelease = false,
+            html_url = $"{Releases}/tag/v5.2.11-moe.3",
+            published_at = "2027-01-01T10:00:00Z",
+            body = "修复已知 bug",
+            assets = new[]
+            {
+                new
+                {
+                    name = Arm64Apk,
+                    browser_download_url = $"{Releases}/download/v5.2.11-moe.3/{Arm64Apk}",
+                    size = 1024,
+                    digest = $"sha256:{hex}"
+                }
+            }
+        });
+
+        var best = MoeRelease.FindBest(feed, current, ["arm64-v8a"]);
+
+        Assert.NotNull(best);
+        Assert.Equal(hex.ToUpperInvariant(), best!.Asset.Sha256);
+    }
 }

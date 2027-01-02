@@ -405,10 +405,35 @@ public sealed partial class GitHubReleaseService(
         return (cleanTitle, ReleaseNoteGroupKind.General);
     }
 
+    internal const string BugFixOnlySummary = "修复已知 bug";
+
+    internal static bool IsBugFixOnlyRelease(IReadOnlyList<ReleaseNoteGroup> groups)
+    {
+        if (groups.Count == 0)
+            return false;
+        if (groups.All(group => group.Kind == ReleaseNoteGroupKind.Fixes && group.Items.Count > 0))
+            return true;
+        return groups.Count == 1
+               && groups[0].Kind == ReleaseNoteGroupKind.General
+               && groups[0].Items.Count > 0
+               && groups[0].Items.All(IsBugFixItem);
+    }
+
+    private static bool IsBugFixItem(string item)
+    {
+        var text = item.TrimStart();
+        return text.StartsWith("修复", StringComparison.Ordinal)
+               || text.StartsWith("解决", StringComparison.Ordinal)
+               || text.StartsWith("修掉", StringComparison.Ordinal)
+               || text.StartsWith("fix", StringComparison.OrdinalIgnoreCase);
+    }
+
     private static string BuildSummaryText(IReadOnlyList<ReleaseNoteGroup> groups)
     {
         if (groups.Count == 0)
             return EmptySummaryFallback;
+        if (IsBugFixOnlyRelease(groups))
+            return BugFixOnlySummary;
 
         const int maxLines = 6;
         var lines = new List<string>(maxLines);

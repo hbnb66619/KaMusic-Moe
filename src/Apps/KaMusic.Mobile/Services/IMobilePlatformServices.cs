@@ -45,6 +45,8 @@ public interface IMobilePlatformServices
     void SetFloatingLyricsLocked(bool locked) { }
     void SetFloatingLyricsTranslationVisible(bool visible) { }
     void SetFloatingLyricsFontSizeSp(float fontSizeSp) { }
+    /// <summary>局域网投屏扫描时临时持有 Wi-Fi 组播锁，默认无需处理。</summary>
+    IDisposable? AcquireMulticastLock() => null;
 }
 
 public class DefaultMobilePlatformServices : IMobilePlatformServices

@@ -53,6 +53,8 @@ public sealed partial class MobileAppServiceProvider
         .Bind<ILogger<TT>>().As(Singleton).To((ILoggerFactory loggerFactory) => loggerFactory.CreateLogger<TT>())
 
         .Bind<ICorePreferences>().As(Singleton).To<SettingsCorePreferences>()
+        .Bind<ITrackSourceResolver>().To((KaMusicRuntime rt) => rt.TrackSourceResolver)
+        .Bind<IPlaybackSourceResolver>().As(Singleton).To<PlaybackSourceResolver>()
         .Bind<KaMusicRuntime>().As(Singleton).To((
             ILoggerFactory loggerFactory,
             ICorePreferences preferences,
@@ -105,6 +107,8 @@ public sealed partial class MobileAppServiceProvider
         .Bind<ILocalMusicSearchDialogService, ITrackPlaylistSearchDialogService>().As(Singleton).To<MobileLibrarySearchService>()
         .Bind<ILocalSingerMatchService, ILocalLyricMatchService>().As(Singleton).To<MobileMatchService>()
         .Bind<IAudioMatchDialogService>().As(Singleton).To<MobileAudioMatchDialogService>()
+        .Bind<KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService>().As(Singleton).To<KugouAvaloniaPlayer.Services.ListenTogether.ListenTogetherService>()
+        .Bind<KaMusic.Mobile.Services.Casting.MobileTvCastService>().As(Singleton).To<KaMusic.Mobile.Services.Casting.MobileTvCastService>()
         .Bind<IAppUpdateService, IMobileAppUpdateService>().As(Singleton).To<MoeAppUpdateService>()
         .Bind<ISingerViewModelFactory>().To<SingerViewModelFactory>()
         .Bind<IDiscoverTagViewModelFactory>().To<DiscoverTagViewModelFactory>()

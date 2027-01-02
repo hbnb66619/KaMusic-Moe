@@ -101,6 +101,41 @@ public sealed class GitHubReleaseServiceTests
     }
 
     [Fact]
+    public void ParseReleaseNotes_BugFixOnly_ShowsShortSummary()
+    {
+        const string fixBody = """
+            ## 更新内容
+
+            ### 问题修复
+            - 修复一起听房间偶尔掉线的问题
+            - 修复部分手机息屏后播放卡顿的问题
+            """;
+
+        var parsed = GitHubReleaseService.ParseReleaseNotes(fixBody, "v5.2.11-moe.9");
+
+        Assert.Equal("修复已知 bug", parsed.Summary);
+        Assert.Equal(2, parsed.Groups.Single().Items.Count);
+
+        const string generalFixBody = """
+            ## 更新内容
+            - 修复检测到新版本时弹窗闪退的问题
+            - 修复覆盖安装失败的问题
+            """;
+
+        Assert.Equal("修复已知 bug", GitHubReleaseService.ParseReleaseNotes(generalFixBody).Summary);
+
+        const string mixedBody = """
+            ## 更新内容
+            ### 新功能
+            - 新增电视投屏
+            ### 问题修复
+            - 修复一个小问题
+            """;
+
+        Assert.NotEqual("修复已知 bug", GitHubReleaseService.ParseReleaseNotes(mixedBody).Summary);
+    }
+
+    [Fact]
     public void ParseReleaseFeed_FiltersDraftsAndNonAppTagsAndMarksPrereleases()
     {
         const string json = """

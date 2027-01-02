@@ -229,6 +229,8 @@ public class AppSettings
     public bool AutoCheckUpdate { get; set; } = true;
     /// <summary>更新安装包分段下载线程数，1–16，默认 8。</summary>
     public int UpdateDownloadThreads { get; set; } = 8;
+    /// <summary>已经弹过「新版本公告」的版本号（如 v5.2.11-moe.8），用于每次更新只提示一次。</summary>
+    public string? LastAnnouncedVersion { get; set; }
     public bool AutoPlayOnStartup { get; set; }
     public bool LinuxUseFullWindowDecorations { get; set; }
     public bool UseCustomBackgroundImage { get; set; }

@@ -62,6 +62,16 @@ public partial class PlayerViewModel : ViewModelBase, IPlaybackCommands, IDispos
     private bool _isSyncingQualitySelection;
     private bool _isSyncingPlaybackSpeedSelection;
     private float _memorizedVolume;
+    private bool _castOutputMuted;
+
+    /// <summary>电视投屏期间把手机本机声音静音（不改用户保存的音量），断开投屏后恢复。</summary>
+    public void SetCastOutputMuted(bool muted)
+    {
+        if (_castOutputMuted == muted)
+            return;
+        _castOutputMuted = muted;
+        _engine.SetVolume(muted ? 0f : MusicVolume);
+    }
 
     internal PlaybackEngine Engine => _engine;
     internal PlaybackWatchdog Watchdog => _engine.Watchdog;

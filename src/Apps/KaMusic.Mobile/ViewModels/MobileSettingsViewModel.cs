@@ -606,6 +606,8 @@ public sealed partial class MobileSettingsViewModel : PageViewModelBase
     private async Task<UpdateCheckResult?> CheckSilentlyAsync() =>
         await _updates.CheckForUpdatesSilentlyAsync();
 
+    internal Task TryShowUpdateAnnouncementAsync() => _updates.ShowCurrentVersionAnnouncementAsync();
+
     [RelayCommand] private Task CheckForUpdatesAsync() => _updates.CheckForUpdatesAsync(true);
     [RelayCommand] private Task ContinueInstallAsync() => _updates.ContinueInstallAsync();
     [RelayCommand] private Task OpenReleaseAsync() => _updates.OpenReleaseAsync();

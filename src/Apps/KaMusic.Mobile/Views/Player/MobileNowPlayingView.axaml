@@ -130,7 +130,7 @@
                             AutomationProperties.Name="播放速度" Click="OnSpeedClick" />
                   </StackPanel>
                 </Grid>
-                <Grid x:Name="Utilities" Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*" Margin="0,10,0,2">
+                <Grid x:Name="Utilities" Grid.Row="2" ColumnDefinitions="*,*,*,*,*" Margin="0,10,0,2">
                   <Button Classes="ghost player-icon" Classes.liked="{Binding Player.IsLiked}"
                           Command="{Binding Player.ToggleLikeCommand}" AutomationProperties.Name="喜欢或取消喜欢">
                     <PathIcon Width="23" Height="21" Data="{Binding Player.IsLiked, Converter={x:Static player:PlayerIcons.Favorite}}" />
@@ -163,14 +163,6 @@
                           Command="{Binding AddCurrentSongToPlaylistCommand}" IsEnabled="{Binding CanAddCurrentSongToPlaylist}">
                     <Path Width="23" Height="21" Stretch="Uniform" Stroke="White" StrokeThickness="1.8" StrokeLineCap="Round"
                           Data="M1 3H20 M1 10H12 M1 17H9 M18 13V23 M13 18H23" />
-                  </Button>
-                  <Button x:Name="ListenTogetherButton" Grid.Column="5" Classes="ghost player-icon"
-                          AutomationProperties.Name="一起听" Click="OnListenTogetherClick">
-                    <StackPanel Spacing="1">
-                      <PathIcon Width="26" Height="24" Data="{x:Static player:PlayerIcons.Together}" />
-                      <TextBlock x:Name="ListenTogetherLabel" Text="房间中" IsVisible="False" FontSize="9"
-                                 HorizontalAlignment="Center" />
-                    </StackPanel>
                   </Button>
                 </Grid>
                 <v:VelaElasticSlider x:Name="ProgressSlider" Grid.Row="3" Classes="seek slim" Minimum="0"
@@ -271,10 +263,8 @@
                 <Border x:Name="LyricsMark" Width="6" Height="6" Margin="4,0,30,0" CornerRadius="3" Background="White" Opacity="0.38" />
               </Button>
             </StackPanel>
-            <Button Grid.Column="2" Classes="ghost player-icon" AutomationProperties.Name="歌曲操作"
-                    Command="{Binding $parent[views:MobileMainView].Shell.ShowSongActionsCommand}"
-                    CommandParameter="{Binding Player.CurrentPlayingSong}"
-                    IsEnabled="{Binding Player.CurrentPlayingSong, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Button Grid.Column="2" Classes="ghost player-icon" AutomationProperties.Name="更多操作（联机功能、电视投屏）"
+                    Click="OnPlayerMoreClick">
               <PathIcon Data="{x:Static player:PlayerIcons.More}" Width="24" Height="6" />
             </Button>
           </Grid>
